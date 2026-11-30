@@ -14,6 +14,7 @@ import {
   FaBars,
   FaTimes,
   FaSignOutAlt,
+  FaChevronRight,
 } from "react-icons/fa";
 
 const links = [
@@ -65,20 +66,20 @@ export default function UserSidebar() {
   return (
     <>
       {/* Mobile & Tablet Top Bar (Visible only on < lg screens) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-xl border-b border-pink-100/70 z-40 px-4 flex items-center justify-between shadow-sm">
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-xl border-b border-slate-100 z-40 px-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setOpen(!open)}
             aria-label="Toggle navigation menu"
-            className="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 hover:bg-pink-100 flex items-center justify-center transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-300"
+            className="w-10 h-10 rounded-xl bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-300"
           >
             {open ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
           </button>
           <Link to="/dashboard" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 via-pink-400 to-sky-400 flex items-center justify-center text-white shadow-md">
-              <FaHeartbeat className="text-base animate-pulse" />
+            <div className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-sm shadow-emerald-200">
+              <FaHeartbeat className="text-sm" />
             </div>
-            <span className="text-xl font-extrabold bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="text-lg font-extrabold text-slate-800">
               GlowCare
             </span>
           </Link>
@@ -86,7 +87,7 @@ export default function UserSidebar() {
 
         <Link
           to="/profile"
-          className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow-md"
+          className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-xs shadow-sm"
         >
           {currentUser?.name?.charAt(0).toUpperCase() || "U"}
         </Link>
@@ -103,49 +104,43 @@ export default function UserSidebar() {
 
       {/* Navigation Drawer (Slide-out on mobile/tablet, fixed docked rail on desktop) */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-72 lg:w-64 flex-col border-r border-pink-100/70 bg-white/95 lg:bg-white/85 p-5 shadow-2xl backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-72 lg:w-64 flex-col border-r border-white/80 bg-white/90 lg:bg-white/85 p-5 shadow-xl lg:shadow-none backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-pink-100/50">
+        {/* Drawer Header (Reference 1 Top Brand) */}
+        <div className="flex items-center justify-between pb-3">
           <Link to="/dashboard" onClick={() => setOpen(false)} className="block">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 via-pink-400 to-sky-400 flex items-center justify-center text-white shadow-md">
-                <FaHeartbeat className="text-lg animate-pulse" />
+              <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-sm shadow-emerald-200">
+                <FaHeartbeat className="text-sm" />
               </div>
               <div>
-                <h1 className="text-xl font-extrabold bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 bg-clip-text text-transparent">
+                <h1 className="text-sm font-extrabold tracking-tight text-slate-900 uppercase">
                   GlowCare
                 </h1>
-                <p className="text-[11px] text-gray-500 font-medium">Maternal Health System</p>
+                <p className="text-[10px] text-slate-400 font-medium">Maternal Platform</p>
               </div>
             </div>
           </Link>
           <button
             onClick={() => setOpen(false)}
             aria-label="Close menu"
-            className="lg:hidden w-8 h-8 rounded-lg bg-pink-50 text-pink-600 hover:bg-pink-100 flex items-center justify-center"
+            className="lg:hidden w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center"
           >
             <FaTimes />
           </button>
         </div>
 
-        {/* User Mini Profile */}
-        <div className="my-3 p-3 rounded-2xl bg-gradient-to-r from-pink-50/80 to-sky-50/80 border border-pink-100/40 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow">
-            {currentUser?.name?.charAt(0).toUpperCase() || "U"}
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-gray-800 truncate">
-              {currentUser?.name || "Patient"}
-            </p>
-            <p className="text-xs text-gray-500 truncate">{currentUser?.email || "User Portal"}</p>
-          </div>
+        {/* Section Header: DASHBOARD (Reference 1) */}
+        <div className="mt-4 mb-2">
+          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+            Dashboard
+          </p>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="flex-1 space-y-1.5 overflow-y-auto py-2 pr-1">
+        {/* Navigation Links with Chevron & Pill Styles (Reference 1) */}
+        <nav className="flex-1 space-y-1 overflow-y-auto py-1 pr-1">
           {links.map(([label, path, Icon]) => {
             const isActive = pathname === path;
             return (
@@ -153,24 +148,40 @@ export default function UserSidebar() {
                 key={path}
                 to={path}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                className={`group flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-md shadow-pink-200"
-                    : "text-gray-700 hover:bg-pink-50/80 hover:text-pink-600"
+                    ? "bg-emerald-500 text-white shadow-md shadow-emerald-200/60 font-bold"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
-                <Icon className={`text-base ${isActive ? "text-white" : "text-pink-500"}`} />
-                <span>{label}</span>
+                <div className="flex items-center gap-2.5">
+                  <FaChevronRight
+                    className={`text-[9px] transition-transform ${
+                      isActive
+                        ? "text-white"
+                        : "text-slate-300 group-hover:translate-x-0.5 group-hover:text-slate-500"
+                    }`}
+                  />
+                  <span>{label}</span>
+                </div>
+                <Icon
+                  className={`text-xs ${
+                    isActive ? "text-white" : "text-slate-400 group-hover:text-emerald-500"
+                  }`}
+                />
               </Link>
             );
           })}
         </nav>
 
-        {/* Drawer Footer with Logout */}
-        <div className="pt-3 border-t border-pink-100/60 mt-auto">
+        {/* Subtle Ambient Glow at Bottom of Sidebar (Reference 1) */}
+        <div className="w-32 h-32 rounded-full bg-emerald-200/30 blur-2xl pointer-events-none absolute bottom-12 left-6"></div>
+
+        {/* Drawer Footer with User & Logout */}
+        <div className="pt-3 border-t border-slate-100 mt-auto relative z-10">
           <button
             onClick={logout}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-pink-50 px-4 py-2.5 text-sm font-bold text-pink-600 hover:bg-pink-100 transition-colors shadow-sm"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition-colors shadow-sm"
           >
             <FaSignOutAlt />
             <span>Logout</span>
