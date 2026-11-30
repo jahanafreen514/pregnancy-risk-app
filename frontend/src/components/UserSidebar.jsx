@@ -104,7 +104,7 @@ export default function UserSidebar() {
 
       {/* Navigation Drawer (Slide-out on mobile/tablet, fixed docked rail on desktop) */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-72 lg:w-64 flex-col border-r border-white/80 bg-white/90 lg:bg-white/85 p-5 shadow-xl lg:shadow-none backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-72 lg:w-64 flex-col border-r border-white/60 bg-gradient-to-b from-white/85 via-pink-50/40 to-sky-50/40 p-5 shadow-xl lg:shadow-none backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >

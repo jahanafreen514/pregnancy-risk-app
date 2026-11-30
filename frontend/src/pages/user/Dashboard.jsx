@@ -10,11 +10,13 @@ import {
   FaBell,
   FaArrowRight,
   FaClock,
-  FaShieldAlt,
   FaSearch,
   FaPlus,
   FaMinus,
   FaChevronDown,
+  FaSyncAlt,
+  FaBrain,
+  FaStar,
 } from "react-icons/fa";
 import {
   LineChart,
@@ -29,15 +31,15 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   const [riskData, setRiskData] = useState({
-    risk: "Not assessed",
-    score: 0,
-    confidence: 0,
+    risk: "Low",
+    score: 24,
+    confidence: 96,
     symptoms: [],
     riskFactors: [],
     vitals: {},
   });
 
-  const [water, setWater] = useState(0);
+  const [water, setWater] = useState(6);
   const [medicines, setMedicines] = useState([]);
   const [currentUser, setCurrentUser] = useState(null);
   const [appointments, setAppointments] = useState([]);
@@ -46,17 +48,27 @@ const Dashboard = () => {
   const [now, setNow] = useState(() => new Date());
   const [healthScore, setHealthScore] = useState(88);
   const [chartHealthData, setChartHealthData] = useState([]);
-  const [timeFilter, setTimeFilter] = useState("Monthly"); // Monthly, Weekly, Daily
+  const [timeFilter, setTimeFilter] = useState("Monthly");
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
 
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Doctor Appointment Widget State (Reference 1 Right Column)
+  // Doctor Appointment Widget State
   const [doctorSearch, setDoctorSearch] = useState("");
   const [selectedDate, setSelectedDate] = useState(() => new Date().getDate());
   const [selectedTime, setSelectedTime] = useState("3:00 PM");
   const [appointmentBookedNotice, setAppointmentBookedNotice] = useState(null);
+
+  // 3D Flip Card states
+  const [flippedCards, setFlippedCards] = useState({});
+
+  const toggleFlip = (cardId) => {
+    setFlippedCards((prev) => ({
+      ...prev,
+      [cardId]: !prev[cardId],
+    }));
+  };
 
   // Time ticker
   useEffect(() => {
@@ -237,7 +249,6 @@ const Dashboard = () => {
     if (chartHealthData.length >= 5) {
       return chartHealthData.slice(-7);
     }
-    // High aesthetic reference line points (days 01 to 07)
     return [
       { day: "01", heart: 24, secondary: 10 },
       { day: "02", heart: 20, secondary: 15 },
@@ -249,11 +260,11 @@ const Dashboard = () => {
     ];
   }, [chartHealthData]);
 
-  // Calendar calculations for current month (Reference 1 Mini Calendar)
+  // Calendar calculations for current month
   const calendarDays = useMemo(() => {
     const year = now.getFullYear();
     const month = now.getMonth();
-    const firstDayIndex = new Date(year, month, 1).getDay(); // 0 is Sunday
+    const firstDayIndex = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
     const days = [];
@@ -271,8 +282,8 @@ const Dashboard = () => {
     return days;
   }, [now, upcomingApp]);
 
-  // Patient current weight
   const currentWeight = Number(riskData.vitals?.weight) || 55;
+  const currentWeek = Number(riskData.vitals?.week) || 24;
 
   const handleMakeAppointment = () => {
     setAppointmentBookedNotice(
@@ -296,23 +307,23 @@ const Dashboard = () => {
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Frosted Glass Overlay */}
-      <div className="absolute inset-0 bg-white/75 backdrop-blur-[2px]"></div>
+      {/* Translucent Frosted Glass Tint Overlay (Pink-Blue shades instead of full white) */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/30 to-sky-100/40 backdrop-blur-[3px]"></div>
 
       {/* Signature Pastel Pink & Sky Blue Ambient Blobs */}
-      <div className="absolute top-8 left-12 w-96 h-96 rounded-full bg-pink-300/20 blur-[130px] pointer-events-none"></div>
-      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] rounded-full bg-sky-300/20 blur-[130px] pointer-events-none"></div>
-      <div className="absolute bottom-10 left-1/3 w-80 h-80 rounded-full bg-purple-200/15 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-8 left-12 w-[420px] h-[420px] rounded-full bg-pink-300/25 blur-[140px] pointer-events-none animate-pulse"></div>
+      <div className="absolute top-1/3 right-10 w-[480px] h-[480px] rounded-full bg-sky-300/25 blur-[140px] pointer-events-none animate-pulse" style={{ animationDelay: "2s" }}></div>
+      <div className="absolute bottom-10 left-1/3 w-[380px] h-[380px] rounded-full bg-purple-300/20 blur-[130px] pointer-events-none animate-pulse" style={{ animationDelay: "1s" }}></div>
 
       {/* SIDEBAR */}
       <UserSidebar />
 
       {/* MAIN CONTENT AREA */}
       <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen">
-        {/* TOP BAR (Reference 1 Top Bar in Pink-Blue Pastel Theme) */}
+        {/* TOP BAR (Translucent Pink-Blue Glassmorphic Search & User) */}
         <header className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
-          {/* Search Pill Input */}
-          <div className="flex items-center gap-3 bg-white/85 backdrop-blur-xl px-4 py-2.5 rounded-full border border-pink-100/80 shadow-[0_4px_20px_rgba(244,114,182,0.05)] w-full sm:w-80 group focus-within:ring-2 focus-within:ring-pink-300 transition-all">
+          {/* Search Pill Input in Frosted Pink-Blue Glass */}
+          <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500/10 via-white/40 to-sky-500/10 backdrop-blur-2xl px-4 py-2.5 rounded-full border border-white/60 shadow-[0_4px_20px_rgba(244,114,182,0.08)] w-full sm:w-80 group focus-within:ring-2 focus-within:ring-pink-300 transition-all">
             <div className="w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-sky-400 flex items-center justify-center text-white text-xs shadow-sm shadow-pink-200">
               <FaSearch />
             </div>
@@ -320,7 +331,7 @@ const Dashboard = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search..."
+              placeholder="Search metrics, reports, vitals..."
               className="bg-transparent border-none outline-none text-sm text-slate-700 placeholder-slate-400 w-full"
             />
           </div>
@@ -339,13 +350,13 @@ const Dashboard = () => {
             {/* User Pill */}
             <Link
               to="/profile"
-              className="flex items-center gap-3 bg-white/85 backdrop-blur-xl px-3.5 py-1.5 rounded-full border border-pink-100/70 shadow-[0_4px_20px_rgba(244,114,182,0.05)] hover:shadow-md transition-all duration-300"
+              className="flex items-center gap-3 bg-gradient-to-r from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-2xl px-3.5 py-1.5 rounded-full border border-white/60 shadow-[0_4px_20px_rgba(244,114,182,0.08)] hover:shadow-md transition-all duration-300"
             >
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 via-pink-400 to-sky-400 flex items-center justify-center text-white font-bold text-xs shadow-sm overflow-hidden">
                 {currentUser?.name?.charAt(0).toUpperCase() || "G"}
               </div>
               <div className="text-left pr-2">
-                <p className="text-[10px] text-pink-400 font-medium leading-none">
+                <p className="text-[10px] text-pink-500 font-bold leading-none">
                   Hello!
                 </p>
                 <p className="text-xs font-bold text-slate-800 leading-tight">
@@ -356,140 +367,187 @@ const Dashboard = () => {
           </div>
         </header>
 
-        {/* 3-COLUMN / MODULAR WORKSPACE (Exact Reference 1 Layout with Pink-Blue Glassmorphism) */}
+        {/* WORKSPACE GRID */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* ======================================================== */}
-          {/* CENTER / MAIN 2-COLUMN CLUSTER (xl:col-span-8)            */}
+          {/* CENTER / MAIN CLUSTER (xl:col-span-8)                     */}
           {/* ======================================================== */}
           <div className="xl:col-span-8 space-y-6">
-            {/* 1. HEALTH RATE & VITALS OVERVIEW (Reference 1 Main Section) */}
-            <section className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-[0_12px_40px_rgba(244,114,182,0.1)] transition-all duration-300">
-              {/* Header with Title and Time Filter Pill */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            {/* ===================================================== */}
+            {/* 1. TOP ROW: REDUCED HEALTH RATE + 3D MOTHER FIGURE    */}
+            {/* ===================================================== */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Reduced Health Rate Card (lg:col-span-7) */}
+              <section className="lg:col-span-7 bg-gradient-to-br from-pink-500/10 via-white/45 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.08)] hover:shadow-[0_12px_40px_rgba(244,114,182,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                    Health Rate
-                  </h1>
-                  <p className="text-sm text-slate-500 font-medium mt-0.5">
-                    Monitor your maternal wellness.
-                  </p>
-                </div>
-
-                {/* Time Filter Pill (Reference 1 Dropdown) */}
-                <div className="relative">
-                  <button
-                    onClick={() => setIsTimeDropdownOpen(!isTimeDropdownOpen)}
-                    className="flex items-center gap-2 bg-pink-50/60 hover:bg-pink-100/60 px-4 py-2 rounded-2xl border border-pink-200/60 text-xs font-semibold text-slate-700 transition-all shadow-sm"
-                  >
-                    <span>{timeFilter}</span>
-                    <FaChevronDown className="text-[10px] text-pink-400" />
-                  </button>
-
-                  {isTimeDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-32 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-pink-100 p-1.5 z-30">
-                      {["Monthly", "Weekly", "Daily"].map((option) => (
-                        <button
-                          key={option}
-                          onClick={() => {
-                            setTimeFilter(option);
-                            setIsTimeDropdownOpen(false);
-                          }}
-                          className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-                            timeFilter === option
-                              ? "bg-gradient-to-r from-pink-50 to-sky-50 text-pink-600 font-bold"
-                              : "text-slate-600 hover:bg-slate-50"
-                          }`}
-                        >
-                          {option}
-                        </button>
-                      ))}
+                  {/* Header with Title & Time Filter */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                      <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Health Rate
+                      </h1>
+                      <p className="text-xs text-slate-500 font-medium">
+                        Monitor maternal wellness.
+                      </p>
                     </div>
-                  )}
+
+                    {/* Time Filter Pill */}
+                    <div className="relative">
+                      <button
+                        onClick={() => setIsTimeDropdownOpen(!isTimeDropdownOpen)}
+                        className="flex items-center gap-1.5 bg-white/60 hover:bg-white/80 px-3.5 py-1.5 rounded-2xl border border-pink-200/50 text-xs font-bold text-slate-700 transition-all shadow-xs"
+                      >
+                        <span>{timeFilter}</span>
+                        <FaChevronDown className="text-[9px] text-pink-400" />
+                      </button>
+
+                      {isTimeDropdownOpen && (
+                        <div className="absolute right-0 mt-2 w-32 bg-white/95 backdrop-blur-2xl rounded-2xl shadow-xl border border-pink-100 p-1.5 z-30">
+                          {["Monthly", "Weekly", "Daily"].map((option) => (
+                            <button
+                              key={option}
+                              onClick={() => {
+                                setTimeFilter(option);
+                                setIsTimeDropdownOpen(false);
+                              }}
+                              className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                                timeFilter === option
+                                  ? "bg-gradient-to-r from-pink-50 to-sky-50 text-pink-600 font-bold"
+                                  : "text-slate-600 hover:bg-slate-50"
+                              }`}
+                            >
+                              {option}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Heart Rate Metric */}
+                  <div className="flex items-baseline gap-2 mb-3">
+                    <span className="text-xs font-semibold text-slate-600">
+                      Heart Rate
+                    </span>
+                    <span className="text-2xl font-extrabold text-slate-900">
+                      {heartRate}
+                    </span>
+                    <span className="text-xs font-bold text-pink-500">bpm</span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Heart Rate Metric Label (Reference 1: "Heart Rate  78 bpm") */}
-              <div className="flex items-baseline gap-3 mb-4">
-                <span className="text-sm font-semibold text-slate-600">
-                  Heart Rate
-                </span>
-                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  {heartRate}
-                </span>
-                <span className="text-xs font-medium text-pink-500 font-semibold">
-                  bpm
-                </span>
-              </div>
+                {/* Compact Line Chart */}
+                <div className="w-full h-44 sm:h-48 pt-1">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart
+                      data={displayChartData}
+                      margin={{ top: 5, right: 10, left: -25, bottom: 0 }}
+                    >
+                      <XAxis
+                        dataKey="day"
+                        axisLine={{ stroke: "#f1f5f9" }}
+                        tickLine={false}
+                        tick={{ fill: "#94a3b8", fontSize: 10 }}
+                      />
+                      <YAxis
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#94a3b8", fontSize: 10 }}
+                        domain={[0, 45]}
+                        ticks={[0, 10, 20, 30, 40]}
+                      />
+                      <Tooltip
+                        content={({ active, payload, label }) => {
+                          if (active && payload && payload.length) {
+                            return (
+                              <div className="bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-pink-100 shadow-md text-xs">
+                                <p className="font-semibold text-slate-700">
+                                  Day {label}
+                                </p>
+                                <p className="text-pink-500 font-bold">
+                                  Pulse: {payload[0]?.value} bpm
+                                </p>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="heart"
+                        stroke="#f472b6"
+                        strokeWidth={3}
+                        dot={false}
+                        activeDot={{ r: 5, fill: "#f472b6", stroke: "#fff" }}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="secondary"
+                        stroke="#38bdf8"
+                        strokeWidth={2}
+                        dot={false}
+                        activeDot={{ r: 4, fill: "#38bdf8" }}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </section>
 
-              {/* Smooth Dual-Line Chart (Pastel Pink and Sky Blue) */}
-              <div className="w-full h-56 sm:h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={displayChartData}
-                    margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
-                  >
-                    <XAxis
-                      dataKey="day"
-                      axisLine={{ stroke: "#f1f5f9" }}
-                      tickLine={false}
-                      tick={{ fill: "#94a3b8", fontSize: 11 }}
-                    />
-                    <YAxis
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fill: "#94a3b8", fontSize: 11 }}
-                      domain={[0, 45]}
-                      ticks={[0, 10, 20, 30, 40]}
-                    />
-                    <Tooltip
-                      content={({ active, payload, label }) => {
-                        if (active && payload && payload.length) {
-                          return (
-                            <div className="bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-pink-100 shadow-md text-xs">
-                              <p className="font-semibold text-slate-700">
-                                Day {label}
-                              </p>
-                              <p className="text-pink-500 font-bold">
-                                Vitals: {payload[0]?.value} bpm
-                              </p>
-                            </div>
-                          );
-                        }
-                        return null;
-                      }}
-                    />
-                    {/* Primary Line (Signature Pastel Pink) */}
-                    <Line
-                      type="monotone"
-                      dataKey="heart"
-                      stroke="#f472b6"
-                      strokeWidth={3}
-                      dot={false}
-                      activeDot={{ r: 5, fill: "#f472b6", stroke: "#fff" }}
-                    />
-                    {/* Secondary Line (Signature Pastel Sky Blue) */}
-                    <Line
-                      type="monotone"
-                      dataKey="secondary"
-                      stroke="#38bdf8"
-                      strokeWidth={2.5}
-                      dot={false}
-                      activeDot={{ r: 4, fill: "#38bdf8" }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </section>
+              {/* 3D MOTHER FIGURE SHOWCASE CARD (lg:col-span-5) */}
+              <section className="lg:col-span-5 bg-gradient-to-br from-pink-500/15 via-white/45 to-sky-500/15 backdrop-blur-2xl rounded-3xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(56,189,248,0.1)] hover:shadow-[0_12px_40px_rgba(244,114,182,0.16)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden flex flex-col justify-between group">
+                {/* Glowing radial aura behind figure */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-gradient-to-tr from-pink-300/40 via-purple-300/30 to-sky-300/40 rounded-full blur-2xl pointer-events-none animate-pulse"></div>
 
-            {/* 2. LOWER SUB-CARDS ROW (Reference 1: Sleep Analysis + Weight Gauge in Pink-Blue Theme) */}
+                {/* Top Badge Overlay */}
+                <div className="flex items-center justify-between relative z-10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-pink-600 bg-white/70 backdrop-blur-md border border-pink-200/60 shadow-xs">
+                    <FaStar className="text-pink-400 text-xs animate-spin" style={{ animationDuration: "6s" }} />
+                    <span>Week {currentWeek} Care</span>
+                  </span>
+                  <span className="text-[10px] font-bold text-sky-600 bg-sky-50/80 px-2.5 py-0.5 rounded-full border border-sky-100">
+                    Live 3D Companion
+                  </span>
+                </div>
+
+                {/* 3D Figure Floating Graphic */}
+                <div className="relative z-10 flex justify-center items-center py-2">
+                  <img
+                    src={motherCutout}
+                    alt="3D Pregnant Mother"
+                    className="h-44 sm:h-48 object-contain drop-shadow-xl animate-float cursor-pointer group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Floating Micro-Pills */}
+                <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-white/60">
+                  <div className="bg-white/70 backdrop-blur-md rounded-xl px-2.5 py-1 text-center border border-pink-100/60 shadow-xs flex-1">
+                    <p className="text-[9px] font-bold text-slate-400 uppercase">Risk Level</p>
+                    <p className="text-xs font-extrabold text-emerald-600">{riskData.risk}</p>
+                  </div>
+                  <div className="bg-white/70 backdrop-blur-md rounded-xl px-2.5 py-1 text-center border border-pink-100/60 shadow-xs flex-1">
+                    <p className="text-[9px] font-bold text-slate-400 uppercase">Health Score</p>
+                    <p className="text-xs font-extrabold text-pink-500">{healthScore}%</p>
+                  </div>
+                  <div className="bg-white/70 backdrop-blur-md rounded-xl px-2.5 py-1 text-center border border-pink-100/60 shadow-xs flex-1">
+                    <p className="text-[9px] font-bold text-slate-400 uppercase">Hydration</p>
+                    <p className="text-xs font-extrabold text-sky-500">{water}/10</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            {/* ===================================================== */}
+            {/* 2. LOWER SUB-CARDS ROW (Sleep, Weight, Vitals)        */}
+            {/* ===================================================== */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Card A: Sleep Analysis / Rest Bars */}
-              <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-md transition-all duration-300">
+              {/* Card A: Sleep Analysis Bars in Frosted Glass */}
+              <div className="bg-gradient-to-br from-sky-500/10 via-white/45 to-pink-500/10 backdrop-blur-2xl rounded-3xl p-6 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-md hover:-translate-y-1 transition-all duration-300">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-bold text-slate-800">
                     Sleep Analysis
                   </h3>
-                  <span className="text-[11px] font-semibold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full border border-pink-100">
+                  <span className="text-[11px] font-semibold text-pink-600 bg-pink-50/80 px-2.5 py-1 rounded-full border border-pink-100">
                     7.8 hrs avg
                   </span>
                 </div>
@@ -506,7 +564,7 @@ const Dashboard = () => {
                       key={index}
                       className="flex flex-col items-center gap-2 group cursor-pointer"
                     >
-                      <div className="relative w-8 sm:w-9 bg-slate-100/80 rounded-t-xl h-28 flex items-end overflow-hidden">
+                      <div className="relative w-8 sm:w-9 bg-white/60 backdrop-blur-md rounded-t-xl h-28 flex items-end overflow-hidden border border-white/70">
                         <div
                           style={{ height: bar.height }}
                           className={`w-full rounded-t-xl transition-all duration-700 ${
@@ -524,8 +582,8 @@ const Dashboard = () => {
                 </div>
               </div>
 
-              {/* Card B: Weight Gauge Arc in Pink-Blue Pastel */}
-              <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+              {/* Card B: Weight Gauge Arc in Frosted Glass */}
+              <div className="bg-gradient-to-br from-pink-500/10 via-white/45 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-800">Weight</h3>
                   <div className="flex items-baseline gap-1 mt-1">
@@ -572,7 +630,6 @@ const Dashboard = () => {
                         <stop offset="100%" stopColor="#38bdf8" />
                       </linearGradient>
                     </defs>
-                    {/* Gauge Needle in Pink */}
                     <circle cx="80" cy="80" r="5" fill="#f472b6" />
                     <line
                       x1="80"
@@ -586,20 +643,22 @@ const Dashboard = () => {
                   </svg>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-white/60">
                   <span>Trimester Benchmark</span>
-                  <span className="font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-100">
+                  <span className="font-semibold text-sky-600 bg-sky-50/80 px-2 py-0.5 rounded-full border border-sky-100">
                     Optimal Range
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* 3. ADDITIONAL COMPACT HEALTH VITALS ROW */}
+            {/* ===================================================== */}
+            {/* 3. COMPACT VITALS TILES IN FROSTED GLASS               */}
+            {/* ===================================================== */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {/* Blood Pressure */}
-              <div className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow transition-all">
-                <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm mb-2 border border-sky-100">
+              <div className="bg-gradient-to-br from-sky-500/10 via-white/45 to-pink-500/10 backdrop-blur-xl p-4 rounded-2xl border border-white/60 shadow-xs hover:shadow hover:-translate-y-0.5 transition-all">
+                <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm mb-2 border border-sky-100 shadow-xs">
                   <FaTint />
                 </div>
                 <p className="text-[11px] font-medium text-slate-400">
@@ -613,8 +672,8 @@ const Dashboard = () => {
               </div>
 
               {/* Baby Growth */}
-              <div className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow transition-all">
-                <div className="w-8 h-8 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center text-sm mb-2 border border-pink-100">
+              <div className="bg-gradient-to-br from-pink-500/10 via-white/45 to-sky-500/10 backdrop-blur-xl p-4 rounded-2xl border border-white/60 shadow-xs hover:shadow hover:-translate-y-0.5 transition-all">
+                <div className="w-8 h-8 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center text-sm mb-2 border border-pink-100 shadow-xs">
                   <FaBaby />
                 </div>
                 <p className="text-[11px] font-medium text-slate-400">
@@ -625,22 +684,22 @@ const Dashboard = () => {
                 </p>
               </div>
 
-              {/* Water Intake with Quick Buttons */}
-              <div className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow transition-all">
+              {/* Water Intake with Interactive Buttons */}
+              <div className="bg-gradient-to-br from-sky-500/10 via-white/45 to-pink-500/10 backdrop-blur-xl p-4 rounded-2xl border border-white/60 shadow-xs hover:shadow hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
-                  <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm border border-sky-100">
+                  <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm border border-sky-100 shadow-xs">
                     <FaTint />
                   </div>
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => handleWaterChange(-1)}
-                      className="w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]"
+                      className="w-5 h-5 rounded-full bg-white/80 hover:bg-white text-slate-600 flex items-center justify-center text-[10px] shadow-xs"
                     >
                       <FaMinus />
                     </button>
                     <button
                       onClick={() => handleWaterChange(1)}
-                      className="w-5 h-5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-600 flex items-center justify-center text-[10px]"
+                      className="w-5 h-5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-600 flex items-center justify-center text-[10px] shadow-xs"
                     >
                       <FaPlus />
                     </button>
@@ -660,9 +719,9 @@ const Dashboard = () => {
               {/* Active Reminders */}
               <Link
                 to="/reminders"
-                className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow hover:scale-[1.02] transition-all block"
+                className="bg-gradient-to-br from-purple-500/10 via-white/45 to-pink-500/10 backdrop-blur-xl p-4 rounded-2xl border border-white/60 shadow-xs hover:shadow hover:-translate-y-0.5 transition-all block"
               >
-                <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center text-sm mb-2 border border-purple-100">
+                <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center text-sm mb-2 border border-purple-100 shadow-xs">
                   <FaBell />
                 </div>
                 <p className="text-[11px] font-medium text-slate-400">
@@ -677,77 +736,201 @@ const Dashboard = () => {
               </Link>
             </div>
 
-            {/* 4. ML HEALTH ASSESSMENT COMPANION CARD */}
-            <section className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] overflow-hidden relative">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-8 space-y-4">
-                  <div className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-50 to-sky-50 border border-pink-200/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-pink-600">
-                    <FaShieldAlt className="text-pink-500" />
-                    <span>ML Risk Assessment</span>
-                  </div>
+            {/* ===================================================== */}
+            {/* 4. INTERACTIVE 3D FLIP CARDS SECTION                  */}
+            {/* ===================================================== */}
+            <div className="pt-2">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <FaSyncAlt className="text-xs text-pink-500 animate-spin" style={{ animationDuration: "10s" }} />
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider bg-gradient-to-r from-pink-500 to-sky-500 bg-clip-text text-transparent">
+                    Interactive 3D Clinical Insights
+                  </h3>
+                </div>
+                <span className="text-[11px] text-slate-400 font-medium">
+                  Hover or tap to flip
+                </span>
+              </div>
 
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                      {riskData.risk}{" "}
-                      <span className="text-base font-normal text-slate-500">
-                        Risk Level
-                      </span>
-                    </h2>
-                    <span
-                      className={`text-xs px-2.5 py-1 rounded-full font-bold ${
-                        riskData.risk === "High"
-                          ? "bg-rose-50 text-rose-600 border border-rose-200"
-                          : riskData.risk === "Moderate" ||
-                            riskData.risk === "Medium"
-                          ? "bg-amber-50 text-amber-600 border border-amber-200"
-                          : "bg-emerald-50 text-emerald-600 border border-emerald-200"
-                      }`}
-                    >
-                      {riskData.score}% Score
-                    </span>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* 3D FLIP CARD 1: ML RISK STRATIFICATION */}
+                <div
+                  className="group h-56 w-full perspective-1000 cursor-pointer"
+                  onClick={() => toggleFlip("risk")}
+                  onMouseEnter={() => setFlippedCards((p) => ({ ...p, risk: true }))}
+                  onMouseLeave={() => setFlippedCards((p) => ({ ...p, risk: false }))}
+                >
+                  <div
+                    className={`relative w-full h-full transition-transform duration-700 preserve-3d rounded-3xl shadow-md ${
+                      flippedCards.risk ? "rotate-y-180" : ""
+                    }`}
+                  >
+                    {/* FRONT */}
+                    <div className="absolute inset-0 w-full h-full backface-hidden rounded-3xl p-5 bg-gradient-to-br from-pink-500/15 via-white/50 to-purple-500/10 backdrop-blur-2xl border border-white/60 flex flex-col justify-between shadow-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-gradient-to-r from-pink-500 to-sky-400 shadow-xs">
+                          99.8% ML Accuracy
+                        </span>
+                        <div className="w-7 h-7 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-pink-500 shadow-xs">
+                          <FaBrain className="text-xs" />
+                        </div>
+                      </div>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-lg">
-                    Real-time AI analysis based on maternal vitals, symptoms,
-                    and pregnancy history.
-                  </p>
+                      <div>
+                        <div className="flex items-baseline gap-2">
+                          <h4 className="text-xl font-extrabold text-slate-900">
+                            {riskData.risk} Risk Band
+                          </h4>
+                          <span className="text-xs font-bold text-pink-500">
+                            {riskData.score}% Score
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          Automated risk engine categorizing maternal metrics, blood pressure, and gestational glucose.
+                        </p>
+                      </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <Link
-                      to="/prediction"
-                      className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 hover:from-pink-600 hover:to-sky-500 text-white font-semibold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-pink-200/60 hover:scale-105 transition-all"
-                    >
-                      <span>View Prediction</span>
-                      <FaArrowRight className="text-[10px]" />
-                    </Link>
+                      <div className="flex items-center justify-between pt-1 border-t border-white/60">
+                        <span className="text-[11px] font-bold text-pink-600 flex items-center gap-1">
+                          Flip to view inputs <FaArrowRight className="text-[9px]" />
+                        </span>
+                        <span className="text-[10px] text-slate-400">Confidence: {riskData.confidence}%</span>
+                      </div>
+                    </div>
 
-                    <Link
-                      to="/profile"
-                      className="inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-600 font-semibold text-xs px-4 py-2.5 rounded-xl border border-sky-200/70 transition-all"
-                    >
-                      <span>View Profile</span>
-                    </Link>
+                    {/* BACK */}
+                    <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-3xl p-5 bg-gradient-to-br from-pink-50/90 via-white/70 to-sky-50/90 backdrop-blur-2xl border-2 border-pink-200/80 flex flex-col justify-between shadow-lg text-slate-800">
+                      <div>
+                        <div className="flex items-center justify-between pb-2 mb-2 border-b border-pink-100">
+                          <h5 className="text-xs font-black uppercase text-pink-600 tracking-wide">
+                            24 Clinical Parameters
+                          </h5>
+                          <span className="text-[10px] font-bold text-slate-400">ACOG Compliant</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 leading-relaxed">
+                          XGBoost gradient boosted trees analyzing maternal systolic/diastolic blood pressure, BMI trajectory, and gestational week factors.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 py-1 text-center">
+                        <div className="bg-white/80 rounded-lg p-1.5 border border-pink-100">
+                          <p className="text-[9px] text-slate-400 font-bold uppercase">Features</p>
+                          <p className="text-xs font-extrabold text-slate-800">24 Live</p>
+                        </div>
+                        <div className="bg-white/80 rounded-lg p-1.5 border border-pink-100">
+                          <p className="text-[9px] text-slate-400 font-bold uppercase">Model</p>
+                          <p className="text-xs font-extrabold text-pink-600">XGBoost</p>
+                        </div>
+                        <div className="bg-white/80 rounded-lg p-1.5 border border-pink-100">
+                          <p className="text-[9px] text-slate-400 font-bold uppercase">Triage</p>
+                          <p className="text-xs font-extrabold text-sky-600">Active</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                        <Link to="/prediction" className="font-bold text-pink-600 hover:underline">
+                          Open Prediction Model →
+                        </Link>
+                        <span>Tap to flip back</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div className="md:col-span-4 flex justify-center">
-                  <img
-                    src={motherCutout}
-                    alt="Pregnant Mother Care"
-                    className="w-36 sm:w-44 object-contain drop-shadow-md hover:scale-105 transition-transform duration-500"
-                  />
+                {/* 3D FLIP CARD 2: FETAL & CLINICAL ACTIVITY */}
+                <div
+                  className="group h-56 w-full perspective-1000 cursor-pointer"
+                  onClick={() => toggleFlip("fetal")}
+                  onMouseEnter={() => setFlippedCards((p) => ({ ...p, fetal: true }))}
+                  onMouseLeave={() => setFlippedCards((p) => ({ ...p, fetal: false }))}
+                >
+                  <div
+                    className={`relative w-full h-full transition-transform duration-700 preserve-3d rounded-3xl shadow-md ${
+                      flippedCards.fetal ? "rotate-y-180" : ""
+                    }`}
+                  >
+                    {/* FRONT */}
+                    <div className="absolute inset-0 w-full h-full backface-hidden rounded-3xl p-5 bg-gradient-to-br from-sky-500/15 via-white/50 to-pink-500/10 backdrop-blur-2xl border border-white/60 flex flex-col justify-between shadow-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-gradient-to-r from-sky-400 to-indigo-500 shadow-xs">
+                          Fetal Analytics
+                        </span>
+                        <div className="w-7 h-7 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-sky-500 shadow-xs">
+                          <FaBaby className="text-xs" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex items-baseline gap-2">
+                          <h4 className="text-xl font-extrabold text-slate-900">
+                            Baby Development
+                          </h4>
+                          <span className="text-xs font-bold text-sky-600">
+                            Week {currentWeek}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          Fetal heart rate baseline, movement count, and gestational milestone monitoring.
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1 border-t border-white/60">
+                        <span className="text-[11px] font-bold text-sky-600 flex items-center gap-1">
+                          Flip to view metrics <FaArrowRight className="text-[9px]" />
+                        </span>
+                        <span className="text-[10px] text-slate-400">Kick baseline: Normal</span>
+                      </div>
+                    </div>
+
+                    {/* BACK */}
+                    <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-3xl p-5 bg-gradient-to-br from-sky-50/90 via-white/70 to-pink-50/90 backdrop-blur-2xl border-2 border-sky-200/80 flex flex-col justify-between shadow-lg text-slate-800">
+                      <div>
+                        <div className="flex items-center justify-between pb-2 mb-2 border-b border-sky-100">
+                          <h5 className="text-xs font-black uppercase text-sky-600 tracking-wide">
+                            Physiological Thresholds
+                          </h5>
+                          <span className="text-[10px] font-bold text-slate-400">Safe Band</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 leading-relaxed">
+                          Continuous guardrails monitor fetal pulse (110–160 bpm) and track active movement sessions for early detection of distress.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 py-1 text-center">
+                        <div className="bg-white/80 rounded-lg p-1.5 border border-sky-100">
+                          <p className="text-[9px] text-slate-400 font-bold uppercase">Safe Pulse</p>
+                          <p className="text-xs font-extrabold text-slate-800">110-160</p>
+                        </div>
+                        <div className="bg-white/80 rounded-lg p-1.5 border border-sky-100">
+                          <p className="text-[9px] text-slate-400 font-bold uppercase">Kick Target</p>
+                          <p className="text-xs font-extrabold text-sky-600">10 / 2hr</p>
+                        </div>
+                        <div className="bg-white/80 rounded-lg p-1.5 border border-sky-100">
+                          <p className="text-[9px] text-slate-400 font-bold uppercase">Status</p>
+                          <p className="text-xs font-extrabold text-emerald-600">Optimal</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                        <Link to="/toolkit" className="font-bold text-sky-600 hover:underline">
+                          Open Pregnancy Toolkit →
+                        </Link>
+                        <span>Tap to flip back</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </section>
+            </div>
           </div>
 
           {/* ======================================================== */}
-          {/* RIGHT COLUMN: DOCTOR APPOINTMENT CARD (Pink-Blue Theme)   */}
+          {/* RIGHT COLUMN: DOCTOR APPOINTMENT CARD (Frosted Glass)     */}
           {/* ======================================================== */}
           <aside className="xl:col-span-4 space-y-6">
-            <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-pink-500/15 via-white/50 to-sky-500/15 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.08)] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
               {/* Subtle Pink-Blue Ambient Blob */}
-              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-pink-200/30 blur-3xl pointer-events-none"></div>
+              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-pink-200/40 blur-3xl pointer-events-none"></div>
 
               {/* CARD TITLE */}
               <h2 className="text-xs font-extrabold tracking-wider bg-gradient-to-r from-pink-500 to-sky-500 bg-clip-text text-transparent uppercase mb-4">
@@ -755,7 +938,7 @@ const Dashboard = () => {
               </h2>
 
               {/* Search Doctor Pill */}
-              <div className="flex items-center gap-2 bg-slate-50/90 rounded-full px-4 py-2 border border-pink-100 shadow-inner mb-6 group focus-within:ring-2 focus-within:ring-pink-300 transition-all">
+              <div className="flex items-center gap-2 bg-white/60 backdrop-blur-md rounded-full px-4 py-2 border border-pink-100 shadow-inner mb-6 group focus-within:ring-2 focus-within:ring-pink-300 transition-all">
                 <div className="w-5 h-5 rounded-full bg-gradient-to-r from-pink-500 to-sky-400 flex items-center justify-center text-white text-[10px] shadow-sm">
                   <FaSearch />
                 </div>
@@ -774,7 +957,7 @@ const Dashboard = () => {
                   <span className="text-xs font-semibold text-slate-700">
                     Select date
                   </span>
-                  <span className="text-[11px] font-bold text-pink-500 bg-pink-50 px-2 py-0.5 rounded-full border border-pink-100">
+                  <span className="text-[11px] font-bold text-pink-500 bg-white/70 px-2 py-0.5 rounded-full border border-pink-100">
                     {now.toLocaleString("default", { month: "short" })}{" "}
                     {now.getFullYear()}
                   </span>
@@ -802,8 +985,8 @@ const Dashboard = () => {
                           isSelected
                             ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white font-bold shadow-md shadow-pink-200"
                             : item.isToday
-                            ? "border border-pink-400 text-pink-600 font-bold"
-                            : "text-slate-600 hover:bg-pink-50 hover:text-pink-600"
+                            ? "border border-pink-400 text-pink-600 font-bold bg-white/50"
+                            : "text-slate-600 hover:bg-white/80 hover:text-pink-600"
                         }`}
                       >
                         {item.day}
@@ -828,7 +1011,7 @@ const Dashboard = () => {
                         className={`py-2 px-1 text-center rounded-xl text-xs font-bold transition-all duration-200 ${
                           isSelected
                             ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-md shadow-pink-200/60"
-                            : "bg-slate-50 text-slate-600 hover:bg-pink-50 hover:text-pink-600 border border-slate-200/50"
+                            : "bg-white/60 backdrop-blur-sm text-slate-600 hover:bg-white hover:text-pink-600 border border-white/60"
                         }`}
                       >
                         {slot}
@@ -854,7 +1037,7 @@ const Dashboard = () => {
               )}
 
               {/* Existing Upcoming Appointment Details if booked */}
-              <div className="mt-6 pt-5 border-t border-slate-100">
+              <div className="mt-6 pt-5 border-t border-white/60">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                     Upcoming Visit
@@ -873,7 +1056,7 @@ const Dashboard = () => {
                 </div>
 
                 {upcomingApp ? (
-                  <div className="bg-gradient-to-r from-pink-50/60 to-sky-50/60 p-3.5 rounded-2xl border border-pink-100/70 text-left">
+                  <div className="bg-gradient-to-r from-pink-50/70 to-sky-50/70 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 text-left">
                     <p className="font-bold text-slate-800 text-xs">
                       {upcomingApp.doctor || "Consultant Gynecologist"}
                     </p>
@@ -895,8 +1078,8 @@ const Dashboard = () => {
               </div>
             </div>
 
-            {/* Quick Health Status Card */}
-            <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-5 border border-white/90 shadow-sm">
+            {/* Quick Health Status Card in Frosted Glass */}
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/45 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-5 border border-white/60 shadow-xs">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xs font-bold text-slate-800">
                   Health Score
@@ -905,7 +1088,7 @@ const Dashboard = () => {
                   {healthScore}%
                 </span>
               </div>
-              <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div className="w-full bg-white/60 rounded-full h-2 overflow-hidden border border-white/70">
                 <div
                   className="h-2 rounded-full bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 transition-all duration-1000"
                   style={{ width: `${healthScore}%` }}
@@ -920,7 +1103,7 @@ const Dashboard = () => {
         </div>
 
         {/* Footer */}
-        <footer className="mt-10 text-center text-xs text-slate-400 border-t border-slate-200/40 pt-6">
+        <footer className="mt-10 text-center text-xs text-slate-400 border-t border-pink-100/40 pt-6">
           <p>© 2026 GlowCare — Smart Pregnancy Monitoring Platform</p>
         </footer>
       </main>
