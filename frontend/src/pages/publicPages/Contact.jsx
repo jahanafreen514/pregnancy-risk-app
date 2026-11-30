@@ -22,7 +22,6 @@ import { apiUrl } from "../../config/runtime";
 
 // React Bits
 import GradientText from "../../components/reactbits/GradientText";
-import SpotlightCard from "../../components/reactbits/SpotlightCard";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -147,66 +146,66 @@ const Contact = () => {
       }}
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-white/65 backdrop-blur-[2px]"></div>
+      <div className="absolute inset-0 bg-white/50 backdrop-blur-[3px]"></div>
 
-      {/* Floating Blobs */}
-      <div className="pointer-events-none absolute top-12 left-8 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-pink-400/20 blur-[130px] animate-pulse"></div>
+      {/* Floating Animated Gradient Blobs */}
+      <div className="pointer-events-none absolute top-10 left-6 w-96 h-96 rounded-full bg-pink-400/25 blur-[140px] animate-pulse"></div>
       <div
-        className="pointer-events-none absolute bottom-12 right-8 w-80 sm:w-[500px] h-80 sm:h-[500px] rounded-full bg-sky-400/20 blur-[140px] animate-pulse"
+        className="pointer-events-none absolute bottom-10 right-6 w-[550px] h-[550px] rounded-full bg-sky-400/25 blur-[150px] animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-purple-400/15 blur-[120px] animate-pulse"
+        className="pointer-events-none absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-purple-400/20 blur-[130px] animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-12">
+      <div className="relative z-10 w-full max-w-[96%] xl:max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16">
         {/* Header */}
-        <div className="text-center mb-10 sm:mb-12">
+        <div className="text-center mb-10 sm:mb-14">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-pink-300 blur-2xl opacity-60 animate-pulse"></div>
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center shadow-2xl animate-float">
+              <div className="absolute inset-0 rounded-full bg-pink-400 blur-2xl opacity-60 animate-pulse"></div>
+              <div className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center shadow-2xl animate-float">
                 <FaHeadset className="text-white text-3xl animate-pulse" />
               </div>
             </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-800">
+          <h1 className="text-4xl sm:text-6xl font-black text-slate-800 tracking-tight">
             Contact{" "}
             <GradientText colors={["#ec4899", "#a855f7", "#38bdf8"]}>
               GlowCare
             </GradientText>
           </h1>
-          <p className="text-slate-600 text-lg mt-3">
+          <p className="text-slate-600 text-lg sm:text-xl mt-3 max-w-2xl mx-auto font-medium">
             We'd love to hear from you. Reach out to our medical & technical support team anytime.
           </p>
         </div>
 
-        {/* Contact Grid */}
-        <div className="grid lg:grid-cols-5 gap-6 sm:gap-8">
+        {/* Contact Grid – Pure Frosted Glassmorphism */}
+        <div className="grid lg:grid-cols-5 gap-7 sm:gap-8">
           {/* Left - Contact Info (2 Cols) */}
           <div className="lg:col-span-2 space-y-5">
             {contactInfo.map((item, index) => (
-              <SpotlightCard
+              <div
                 key={index}
-                className="p-5 sm:p-6 border border-white/80 hover:shadow-2xl transition-all duration-300"
+                className="bg-white/35 backdrop-blur-3xl rounded-[28px] p-6 border-2 border-white/80 shadow-xl hover:bg-white/55 hover:shadow-pink-200/50 hover:-translate-y-1.5 transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-100 to-purple-100 flex items-center justify-center text-pink-500 text-xl shadow-sm flex-shrink-0">
+                  <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-pink-100 to-purple-100 flex items-center justify-center text-pink-500 text-2xl shadow-sm flex-shrink-0 p-3">
                     {item.icon}
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-800 text-base">{item.title}</h3>
-                    <p className="text-slate-700 text-sm font-semibold mt-0.5">{item.info}</p>
-                    <p className="text-slate-400 text-xs mt-0.5">{item.subInfo}</p>
+                    <h3 className="font-extrabold text-slate-800 text-base">{item.title}</h3>
+                    <p className="text-slate-700 text-sm font-bold mt-0.5">{item.info}</p>
+                    <p className="text-slate-500 text-xs mt-0.5 font-medium">{item.subInfo}</p>
                   </div>
                 </div>
-              </SpotlightCard>
+              </div>
             ))}
 
-            {/* Social Links Card */}
-            <div className="bg-white/75 backdrop-blur-2xl rounded-3xl p-6 border border-white/80 shadow-xl">
-              <h3 className="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">
+            {/* Social Links Card – Pure Glassmorphism */}
+            <div className="bg-white/35 backdrop-blur-3xl rounded-[28px] p-6 border-2 border-white/80 shadow-xl hover:bg-white/50 transition-all duration-300">
+              <h3 className="font-extrabold text-slate-800 mb-4 text-xs uppercase tracking-wider">
                 Connect With Us
               </h3>
               <div className="flex flex-wrap gap-3">
@@ -214,7 +213,7 @@ const Contact = () => {
                   <a
                     key={index}
                     href={social.link}
-                    className={`w-11 h-11 rounded-2xl bg-gradient-to-r ${social.color} flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all duration-300 shadow-md`}
+                    className={`w-12 h-12 rounded-2xl bg-gradient-to-r ${social.color} flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all duration-300 shadow-md`}
                     aria-label={social.name}
                   >
                     {social.icon}
@@ -223,31 +222,31 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Quick Response Banner */}
-            <div className="bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 rounded-3xl p-6 text-white shadow-xl">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl">
+            {/* Quick Response Banner – Translucent Glassmorphism */}
+            <div className="bg-gradient-to-r from-pink-500/75 via-purple-500/75 to-sky-400/75 backdrop-blur-3xl border-2 border-white/80 rounded-[28px] p-6 text-white shadow-xl hover:scale-[1.02] transition-all duration-300">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl">
                   <FaCheckCircle />
                 </div>
                 <div>
-                  <h4 className="font-extrabold text-base">Quick Response Priority</h4>
-                  <p className="text-xs text-white/90 mt-0.5">We typically respond within 24 business hours</p>
+                  <h4 className="font-black text-base">Quick Response Priority</h4>
+                  <p className="text-xs text-white/95 mt-0.5 font-medium">We typically respond within 24 business hours</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right - Contact Form (3 Cols) */}
+          {/* Right - Contact Form (3 Cols) – Pure Frosted Glassmorphism */}
           <div className="lg:col-span-3">
-            <div className="bg-white/75 backdrop-blur-2xl rounded-[32px] p-6 sm:p-10 border border-white/80 shadow-2xl">
-              <h2 className="text-2xl font-bold text-slate-800 mb-1">Send Us a Message</h2>
-              <p className="text-slate-500 text-sm mb-6">
+            <div className="bg-white/35 backdrop-blur-3xl rounded-[36px] p-7 sm:p-11 border-2 border-white/80 shadow-2xl hover:bg-white/50 transition-all duration-500">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-1 tracking-tight">Send Us a Message</h2>
+              <p className="text-slate-600 text-sm mb-7 font-medium">
                 Have clinical or technical questions? We are here to support your pregnancy journey.
               </p>
 
               {/* Success Message */}
               {success && (
-                <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 text-emerald-700 animate-fadeIn">
+                <div className="mb-6 p-4 bg-emerald-50/90 border border-emerald-200 rounded-2xl flex items-center gap-3 text-emerald-700 animate-fadeIn shadow-sm">
                   <FaCheckCircle className="text-xl flex-shrink-0 text-emerald-500" />
                   <div>
                     <span className="font-bold text-sm">Message sent successfully!</span>
@@ -258,7 +257,7 @@ const Contact = () => {
 
               {/* Error Message */}
               {error && (
-                <div className="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-center gap-3 text-rose-700 animate-fadeIn">
+                <div className="mb-6 p-4 bg-rose-50/90 border border-rose-200 rounded-2xl flex items-center gap-3 text-rose-700 animate-fadeIn shadow-sm">
                   <FaTimesCircle className="text-xl flex-shrink-0 text-rose-500" />
                   <span className="font-semibold text-sm">{error}</span>
                 </div>
@@ -267,7 +266,7 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                     Full Name *
                   </label>
                   <div className="relative group">
@@ -279,18 +278,18 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Enter your full name"
                       className={`w-full rounded-2xl border ${
-                        formErrors.name ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
-                      } bg-white/90 pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200`}
+                        formErrors.name ? "border-red-400 ring-2 ring-red-100" : "border-white/90"
+                      } bg-white/60 backdrop-blur-xl pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:bg-white/90 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 hover:bg-white/75`}
                     />
                   </div>
                   {formErrors.name && (
-                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.name}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-bold">{formErrors.name}</p>
                   )}
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                     Email Address *
                   </label>
                   <div className="relative group">
@@ -302,18 +301,18 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Enter your email address"
                       className={`w-full rounded-2xl border ${
-                        formErrors.email ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
-                      } bg-white/90 pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200`}
+                        formErrors.email ? "border-red-400 ring-2 ring-red-100" : "border-white/90"
+                      } bg-white/60 backdrop-blur-xl pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:bg-white/90 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 hover:bg-white/75`}
                     />
                   </div>
                   {formErrors.email && (
-                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.email}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-bold">{formErrors.email}</p>
                   )}
                 </div>
 
                 {/* Subject */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                     Subject *
                   </label>
                   <div className="relative group">
@@ -325,18 +324,18 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="What is this regarding?"
                       className={`w-full rounded-2xl border ${
-                        formErrors.subject ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
-                      } bg-white/90 pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200`}
+                        formErrors.subject ? "border-red-400 ring-2 ring-red-100" : "border-white/90"
+                      } bg-white/60 backdrop-blur-xl pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:bg-white/90 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 hover:bg-white/75`}
                     />
                   </div>
                   {formErrors.subject && (
-                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.subject}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-bold">{formErrors.subject}</p>
                   )}
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                     Message *
                   </label>
                   <div className="relative group">
@@ -347,17 +346,17 @@ const Contact = () => {
                       placeholder="Write your message here..."
                       rows="4"
                       className={`w-full rounded-2xl border ${
-                        formErrors.message ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
-                      } bg-white/90 px-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200 resize-none`}
+                        formErrors.message ? "border-red-400 ring-2 ring-red-100" : "border-white/90"
+                      } bg-white/60 backdrop-blur-xl px-4 py-3.5 text-sm outline-none transition-all duration-300 focus:bg-white/90 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 hover:bg-white/75 resize-none`}
                     />
                   </div>
                   {formErrors.message && (
-                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.message}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-bold">{formErrors.message}</p>
                   )}
                   <div className="flex justify-end mt-1">
                     <span
-                      className={`text-xs ${
-                        formData.message.length >= 10 ? "text-emerald-500" : "text-slate-400"
+                      className={`text-xs font-medium ${
+                        formData.message.length >= 10 ? "text-emerald-600" : "text-slate-400"
                       }`}
                     >
                       {formData.message.length}/10+ characters
@@ -369,7 +368,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 py-4 text-base font-bold text-white shadow-xl hover:shadow-pink-300 hover:scale-[1.02] active:scale-95 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                  className="w-full rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 py-4 text-base font-extrabold text-white shadow-xl hover:shadow-pink-400/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                 >
                   {isLoading ? (
                     <>
@@ -385,18 +384,18 @@ const Contact = () => {
                 </button>
 
                 {/* Trust Badges */}
-                <div className="flex items-center justify-center gap-4 text-xs text-slate-400 mt-4">
-                  <span className="flex items-center gap-1.5 font-medium">
+                <div className="flex items-center justify-center gap-4 text-xs text-slate-500 mt-4 font-semibold">
+                  <span className="flex items-center gap-1.5">
                     <FaCheckCircle className="text-emerald-500" />
                     HIPAA / Secure
                   </span>
                   <span className="w-px h-3 bg-slate-300"></span>
-                  <span className="flex items-center gap-1.5 font-medium">
+                  <span className="flex items-center gap-1.5">
                     <FaCheckCircle className="text-emerald-500" />
                     256-bit Encrypted
                   </span>
                   <span className="w-px h-3 bg-slate-300"></span>
-                  <span className="flex items-center gap-1.5 font-medium">
+                  <span className="flex items-center gap-1.5">
                     <FaCheckCircle className="text-emerald-500" />
                     Privacy Protected
                   </span>
@@ -407,7 +406,7 @@ const Contact = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-12 text-center text-sm text-slate-400 border-t border-pink-100/60 pt-6">
+        <div className="mt-14 text-center text-sm text-slate-400 border-t border-pink-100/60 pt-6">
           <p>© 2026 GlowCare — Safe Pregnancy, Smart Monitoring 🤰</p>
         </div>
       </div>

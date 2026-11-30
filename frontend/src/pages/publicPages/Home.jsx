@@ -8,17 +8,15 @@ import {
   FaShieldAlt,
   FaChartLine,
   FaBell,
-  FaHeartbeat,
+  FaBrain,
 } from "react-icons/fa";
-import { Search, Bot, Activity } from "lucide-react";
+import { Search, Bot, Activity, ShieldCheck, Sparkles } from "lucide-react";
 
 import bg from "../../assets/images/bg.png";
-import hero from "../../assets/images/hero-mother.png";
 
 // React Bits Animations & Effects
 import GradientText from "../../components/reactbits/GradientText";
 import ShinyText from "../../components/reactbits/ShinyText";
-import SpotlightCard from "../../components/reactbits/SpotlightCard";
 import TiltedCard from "../../components/reactbits/TiltedCard";
 import Magnet from "../../components/reactbits/Magnet";
 import CountUp from "../../components/reactbits/CountUp";
@@ -33,45 +31,46 @@ const Home = () => {
       className="min-h-screen relative overflow-hidden"
       style={{ backgroundImage: `url(${bg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
-      {/* Background Video / Graphic Overlay - PRESERVED & ENHANCED */}
-      <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px]"></div>
+      {/* Background Video / Graphic Overlay - Preserved */}
+      <div className="absolute inset-0 bg-white/50 backdrop-blur-[3px]"></div>
 
-      {/* Floating Animated Gradient Blobs (Pink, Sky Blue, Purple) */}
-      <div className="pointer-events-none absolute top-12 left-6 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-pink-400/25 blur-[120px] animate-pulse"></div>
+      {/* Floating Animated Gradient Blobs – Vibrant & Expansive */}
+      <div className="pointer-events-none absolute top-8 left-4 w-96 h-96 rounded-full bg-pink-400/30 blur-[140px] animate-pulse"></div>
       <div
-        className="pointer-events-none absolute bottom-12 right-6 w-80 sm:w-[520px] h-80 sm:h-[520px] rounded-full bg-sky-400/25 blur-[140px] animate-pulse"
+        className="pointer-events-none absolute bottom-8 right-4 w-[600px] h-[600px] rounded-full bg-sky-400/30 blur-[160px] animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
       <div
-        className="pointer-events-none absolute top-1/2 left-1/3 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-purple-400/20 blur-[130px] animate-pulse"
+        className="pointer-events-none absolute top-1/2 left-1/3 w-[500px] h-[500px] rounded-full bg-purple-400/25 blur-[150px] animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
 
-      <div className="relative z-10">
+      <div className="relative z-10 w-full px-3 sm:px-6 lg:px-8">
         {/* ========================================================================= */}
-        {/* 1. HERO SECTION – ULTRA-PREMIUM GLASSMORPHISM DESIGN (Reference Image 1) */}
+        {/* 1. HERO SECTION – HIGH OCCUPANCY EXPANSIVE GLASSMORPHISM (Ref Image 1)   */}
         {/* ========================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12">
-          {/* Main Floating Glassmorphic Container */}
-          <div className="relative rounded-[36px] sm:rounded-[48px] bg-white/45 backdrop-blur-2xl border border-white/80 p-6 sm:p-10 md:p-14 shadow-2xl overflow-hidden">
-            {/* Soft inner ambient lights */}
-            <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-gradient-to-br from-pink-400/30 to-purple-400/20 blur-3xl"></div>
-            <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-tr from-sky-400/30 to-indigo-400/20 blur-3xl"></div>
+        <section className="w-full max-w-[96%] xl:max-w-7xl mx-auto pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-16">
+          {/* Main Floating Glassmorphic Container – High Occupancy & Frosted Sheen */}
+          <div className="relative rounded-[36px] sm:rounded-[52px] bg-white/35 backdrop-blur-3xl border-2 border-white/80 p-6 sm:p-12 lg:p-16 shadow-2xl overflow-hidden min-h-[580px] flex items-center">
+            {/* Glowing Internal Gradient Spheres (Like Reference Image 1) */}
+            <div className="pointer-events-none absolute -top-20 -left-20 w-80 h-80 rounded-full bg-gradient-to-br from-pink-400/40 via-purple-400/30 to-transparent blur-3xl"></div>
+            <div className="pointer-events-none absolute -bottom-28 -right-28 w-[450px] h-[450px] rounded-full bg-gradient-to-tr from-sky-400/40 via-purple-400/30 to-pink-400/30 blur-3xl"></div>
 
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-              {/* LEFT CONTENT (7 Cols) */}
-              <div className="lg:col-span-7 text-center lg:text-left">
-                {/* Platform Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/75 backdrop-blur-md border border-pink-200/80 shadow-sm mb-6">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center relative z-10 w-full">
+              {/* LEFT CONTENT – Big Bold Typography Occupying Space (7 Cols) */}
+              <div className="lg:col-span-7 text-center lg:text-left space-y-5 sm:space-y-6">
+                {/* Platform Pill Badge */}
+                <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/60 backdrop-blur-2xl border border-white/90 shadow-lg">
                   <span className="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
-                  <span className="text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                    AI-Powered Maternal Healthcare Platform
+                  <Sparkles className="w-4 h-4 text-pink-500" />
+                  <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-gradient-to-r from-pink-600 via-purple-600 to-sky-600 bg-clip-text text-transparent">
+                    Smart Maternal Healthcare Platform
                   </span>
                 </div>
 
-                {/* Main Heading */}
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-[1.12] tracking-tight">
-                  <span className="text-slate-800">Smart Pregnancy</span>
+                {/* Main Heading – Large & Immersive */}
+                <h1 className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-black leading-[1.08] tracking-tight text-slate-800">
+                  <span>Smart Pregnancy</span>
                   <br />
                   <GradientText
                     colors={["#ec4899", "#a855f7", "#38bdf8", "#ec4899"]}
@@ -83,28 +82,28 @@ const Home = () => {
                 </h1>
 
                 {/* Description */}
-                <p className="mt-4 sm:mt-6 text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p className="text-slate-600 text-base sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
                   Detect risks early, track maternal health in real-time, and connect
                   with doctors instantly using ML-powered insights designed for safe
                   motherhood.
                 </p>
 
-                {/* CTA Buttons with Magnetic Interactions */}
-                <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mt-6 sm:mt-8 justify-center lg:justify-start items-center">
-                  <Magnet strength={15}>
+                {/* Magnetic CTA Buttons */}
+                <div className="flex flex-col sm:flex-row gap-4 pt-2 justify-center lg:justify-start items-center">
+                  <Magnet strength={18}>
                     <Link
                       to="/starting"
-                      className="group flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-purple-500 text-white font-bold text-base sm:text-lg shadow-xl hover:shadow-pink-400/40 hover:scale-[1.03] active:scale-95 transition-all duration-300"
+                      className="group flex items-center justify-center gap-3 px-9 py-4 sm:py-4.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 text-white font-extrabold text-base sm:text-lg shadow-2xl hover:shadow-pink-400/50 hover:scale-105 active:scale-95 transition-all duration-300"
                     >
                       <ShinyText text="Get Started" speed={3} className="text-white" />
                       <FaArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
                     </Link>
                   </Magnet>
 
-                  <Magnet strength={12}>
+                  <Magnet strength={14}>
                     <Link
                       to="/about"
-                      className="flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl border-2 border-white/80 bg-white/70 backdrop-blur-md font-bold text-slate-700 hover:bg-white hover:border-pink-300 hover:text-pink-600 hover:shadow-lg transition-all duration-300 text-base sm:text-lg"
+                      className="flex items-center justify-center gap-2.5 px-8 py-4 sm:py-4.5 rounded-full border-2 border-white/90 bg-white/60 backdrop-blur-2xl font-bold text-slate-700 hover:bg-white hover:border-pink-300 hover:text-pink-600 hover:shadow-xl transition-all duration-300 text-base sm:text-lg"
                     >
                       <FaPlayCircle className="text-pink-500 text-xl" />
                       <span>Learn More</span>
@@ -112,96 +111,104 @@ const Home = () => {
                   </Magnet>
                 </div>
 
-                {/* Animated Stats Badges */}
-                <div className="mt-8 sm:mt-12 grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-slate-200/50">
-                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-white/60 shadow-sm">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-pink-600">
+                {/* Animated Statistics Row */}
+                <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-slate-200/60 max-w-xl mx-auto lg:mx-0">
+                  <div className="bg-white/45 backdrop-blur-2xl rounded-2xl p-3 sm:p-4 text-center border border-white/70 shadow-md hover:bg-white/60 transition-all">
+                    <div className="text-2xl sm:text-3xl font-black text-pink-600">
                       <CountUp to={24} duration={2} suffix="-Feature" />
                     </div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 font-semibold mt-0.5">
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">
                       XGBoost screening
                     </div>
                   </div>
 
-                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-white/60 shadow-sm">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-purple-600">
+                  <div className="bg-white/45 backdrop-blur-2xl rounded-2xl p-3 sm:p-4 text-center border border-white/70 shadow-md hover:bg-white/60 transition-all">
+                    <div className="text-2xl sm:text-3xl font-black text-purple-600">
                       <CountUp to={99.82} duration={2.2} decimals={1} suffix="%" />
                     </div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 font-semibold mt-0.5">
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">
                       Model accuracy
                     </div>
                   </div>
 
-                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-white/60 shadow-sm">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-sky-600">
+                  <div className="bg-white/45 backdrop-blur-2xl rounded-2xl p-3 sm:p-4 text-center border border-white/70 shadow-md hover:bg-white/60 transition-all">
+                    <div className="text-2xl sm:text-3xl font-black text-sky-600">
                       24/7
                     </div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 font-semibold mt-0.5">
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5">
                       Vitals monitoring
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* RIGHT CONTENT (5 Cols) – Tilted Glass Cards (Inspired by Reference Image 1) */}
-              <div className="lg:col-span-5 relative flex justify-center items-center mt-6 lg:mt-0">
-                {/* Glowing Orb Behind */}
-                <div className="absolute w-72 sm:w-96 h-72 sm:h-96 bg-gradient-to-tr from-pink-400/40 via-purple-400/30 to-sky-400/30 rounded-full blur-2xl"></div>
+              {/* RIGHT CONTENT – Sleek Floating Tilted Glass Cards (Ref Image 1 Design) */}
+              <div className="lg:col-span-5 relative flex flex-col justify-center items-center lg:items-end gap-6 mt-4 lg:mt-0">
+                {/* Large Background Glowing Orb */}
+                <div className="absolute w-[360px] sm:w-[460px] h-[360px] sm:h-[460px] bg-gradient-to-tr from-pink-500/40 via-purple-500/35 to-sky-400/35 rounded-full blur-3xl pointer-events-none"></div>
 
-                <div className="relative w-full max-w-md">
-                  {/* Mother Hero Image with subtle glow */}
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 group">
-                    <img
-                      src={hero}
-                      alt="Pregnant mother with glowing care"
-                      className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
-                  </div>
-
-                  {/* FLOATING TILTED GLASS CARD 1 (Top Right Badge - Reference Image 1 Inspired) */}
-                  <div className="absolute -top-4 -right-4 sm:-right-8 z-20">
-                    <TiltedCard maxTilt={12} scale={1.05}>
-                      <div className="px-4 py-3 rounded-2xl bg-white/85 backdrop-blur-2xl border border-white/90 shadow-2xl flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-400 flex items-center justify-center text-white shadow-md">
-                          <FaHeartbeat className="text-lg animate-pulse" />
-                        </div>
-                        <div>
-                          <p className="text-[10px] uppercase tracking-wider font-extrabold text-pink-600">
-                            LIVE VITALS
-                          </p>
-                          <p className="text-xs font-bold text-slate-800">
-                            118/78 mmHg • 98.6°F
-                          </p>
-                          <p className="text-[9px] text-emerald-600 font-bold flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Status: Normal
-                          </p>
+                {/* TILTED GLASS CARD 1 – Predictive AI Intelligence */}
+                <div className="w-full max-w-sm sm:max-w-md relative z-20">
+                  <TiltedCard maxTilt={14} scale={1.04}>
+                    <div className="p-6 rounded-3xl bg-white/45 backdrop-blur-3xl border-2 border-white/90 shadow-2xl space-y-3 hover:bg-white/60 transition-all duration-300">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-pink-600 bg-pink-100/70 px-3 py-1 rounded-full border border-pink-200">
+                          PREDICTIVE AI
+                        </span>
+                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-400 flex items-center justify-center text-white shadow-md">
+                          <FaBrain className="text-base" />
                         </div>
                       </div>
-                    </TiltedCard>
-                  </div>
 
-                  {/* FLOATING TILTED GLASS CARD 2 (Bottom Left Badge - Reference Image 1 Inspired) */}
-                  <div className="absolute -bottom-6 -left-4 sm:-left-8 z-20">
-                    <TiltedCard maxTilt={12} scale={1.05}>
-                      <div className="px-4 py-3 rounded-2xl bg-white/85 backdrop-blur-2xl border border-white/90 shadow-2xl flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-500 to-sky-400 flex items-center justify-center text-white shadow-md">
-                          <Bot className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <p className="text-[10px] uppercase tracking-wider font-extrabold text-purple-600">
-                            CLINICAL AI
-                          </p>
-                          <p className="text-xs font-bold text-slate-800">
-                            XGBoost 99.82% Confidence
-                          </p>
-                          <p className="text-[9px] text-purple-500 font-bold">
-                            Low Maternal Risk Tier
-                          </p>
+                      <div>
+                        <h3 className="text-xl font-black text-slate-800">
+                          XGBoost Risk Stratification
+                        </h3>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          Multi-variable gradient boosting evaluating blood pressure, blood glucose, and fetal kinetics in real-time.
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs">
+                        <span className="font-bold text-slate-500">Evaluation Speed</span>
+                        <span className="font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                          &lt; 25ms Real-time
+                        </span>
+                      </div>
+                    </div>
+                  </TiltedCard>
+                </div>
+
+                {/* TILTED GLASS CARD 2 – Clinical Doctor Verification */}
+                <div className="w-full max-w-sm sm:max-w-md relative z-20 -mt-2 lg:mr-6">
+                  <TiltedCard maxTilt={14} scale={1.04}>
+                    <div className="p-6 rounded-3xl bg-white/45 backdrop-blur-3xl border-2 border-white/90 shadow-2xl space-y-3 hover:bg-white/60 transition-all duration-300">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-purple-600 bg-purple-100/70 px-3 py-1 rounded-full border border-purple-200">
+                          CLINICAL TRUST
+                        </span>
+                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-500 to-sky-400 flex items-center justify-center text-white shadow-md">
+                          <ShieldCheck className="w-5 h-5" />
                         </div>
                       </div>
-                    </TiltedCard>
-                  </div>
+
+                      <div>
+                        <h3 className="text-xl font-black text-slate-800">
+                          Deep Learning OCR Verification
+                        </h3>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          Automated 5-stage screening validating medical council registration numbers, qualifications, and certificates.
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs">
+                        <span className="font-bold text-slate-500">Practitioner Standard</span>
+                        <span className="font-extrabold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
+                          100% Verified MDs
+                        </span>
+                      </div>
+                    </div>
+                  </TiltedCard>
                 </div>
               </div>
             </div>
@@ -209,136 +216,148 @@ const Home = () => {
         </section>
 
         {/* ========================================================================= */}
-        {/* 2. CIRCULAR MOTION CARDS – MAIN FEATURE (Interactive Healthcare Orbit)   */}
+        {/* 2. CIRCULAR MOTION CARDS – MAIN FEATURE (Expanded Healthcare Orbit)      */}
         {/* ========================================================================= */}
-        <section className="relative z-10 my-4 sm:my-8">
+        <section className="relative z-10 my-6 sm:my-10">
           <CircularOrbit />
         </section>
 
         {/* ========================================================================= */}
-        {/* 3. 3D FLIP CARDS SECTION (Reference Image 2 Inspired)                     */}
+        {/* 3. 3D FLIP CARDS SECTION (3D Interactive Cards - Ref Image 2)            */}
         {/* ========================================================================= */}
         <section className="relative z-10">
           <FlipCardsSection />
         </section>
 
         {/* ========================================================================= */}
-        {/* 4. FEATURES SECTION – EVERYTHING YOU NEED FOR SAFE PREGNANCY              */}
+        {/* 4. EVERYTHING YOU NEED FOR SAFE PREGNANCY – GLASSMORPHISM CARDS           */}
         {/* ========================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
-          <div className="text-center mb-10 sm:mb-14">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-800">
+        <section className="w-full max-w-[96%] xl:max-w-7xl mx-auto py-14 sm:py-20 relative z-10">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-800 tracking-tight">
               Everything You Need for{" "}
               <GradientText colors={["#ec4899", "#a855f7", "#38bdf8"]}>
                 Safe Pregnancy
               </GradientText>
             </h2>
-            <p className="text-slate-500 text-base sm:text-lg mt-3 max-w-xl mx-auto">
+            <p className="text-slate-600 text-base sm:text-lg mt-3 max-w-xl mx-auto">
               One platform. Complete maternal health monitoring.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            <SpotlightCard className="p-6 sm:p-7">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 to-sky-500 flex items-center justify-center text-white text-2xl shadow-lg mb-5">
-                <FaUserMd />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            {/* Feature 1 */}
+            <div className="group relative">
+              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-cyan-400 to-sky-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 to-sky-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <FaUserMd />
+                </div>
+                <h3 className="text-xl font-extrabold text-slate-800 mb-2">Doctor Support</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Connect with certified healthcare professionals instantly
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">Doctor Support</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Connect with certified healthcare professionals instantly
-              </p>
-            </SpotlightCard>
+            </div>
 
-            <SpotlightCard className="p-6 sm:p-7">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center text-white text-2xl shadow-lg mb-5">
-                <FaShieldAlt />
+            {/* Feature 2 */}
+            <div className="group relative">
+              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-emerald-400 to-teal-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <FaShieldAlt />
+                </div>
+                <h3 className="text-xl font-extrabold text-slate-800 mb-2">Secure Records</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Bank-grade encryption for your sensitive health data
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">Secure Records</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Bank-grade encryption for your sensitive health data
-              </p>
-            </SpotlightCard>
+            </div>
 
-            <SpotlightCard className="p-6 sm:p-7">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-white text-2xl shadow-lg mb-5">
-                <FaChartLine />
+            {/* Feature 3 */}
+            <div className="group relative">
+              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-purple-400 to-pink-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <FaChartLine />
+                </div>
+                <h3 className="text-xl font-extrabold text-slate-800 mb-2">ML Predictions</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Early risk detection using advanced machine learning
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">ML Predictions</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Early risk detection using advanced machine learning
-              </p>
-            </SpotlightCard>
+            </div>
 
-            <SpotlightCard className="p-6 sm:p-7">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center text-white text-2xl shadow-lg mb-5">
-                <FaBell />
+            {/* Feature 4 */}
+            <div className="group relative">
+              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-rose-400 to-pink-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <FaBell />
+                </div>
+                <h3 className="text-xl font-extrabold text-slate-800 mb-2">Instant Alerts</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Real-time notifications for critical health changes
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">Instant Alerts</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Real-time notifications for critical health changes
-              </p>
-            </SpotlightCard>
+            </div>
           </div>
         </section>
 
         {/* ========================================================================= */}
-        {/* 5. STORY / WHY GLOWCARE EXISTS SECTION                                    */}
+        {/* 5. WHY GLOWCARE EXISTS – LARGE GLASSMORPHISM CONTAINER                   */}
         {/* ========================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 relative z-10">
-          <div className="relative">
-            <div className="absolute -inset-1 rounded-3xl sm:rounded-[40px] bg-gradient-to-r from-pink-300 via-purple-300 to-sky-300 blur-xl opacity-30"></div>
+        <section className="w-full max-w-[96%] xl:max-w-7xl mx-auto py-12 sm:py-20 relative z-10">
+          <div className="relative rounded-[36px] sm:rounded-[52px] bg-white/35 backdrop-blur-3xl p-8 sm:p-14 lg:p-16 border-2 border-white/80 shadow-2xl hover:shadow-pink-200/50 transition-all duration-500">
+            <div className="flex items-start gap-8">
+              <div className="hidden md:block flex-shrink-0">
+                <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center shadow-xl text-white text-3xl">
+                  <FaQuoteLeft />
+                </div>
+              </div>
 
-            <div className="relative bg-white/80 backdrop-blur-2xl rounded-3xl sm:rounded-[40px] p-6 sm:p-10 md:p-14 border border-white/80 shadow-2xl">
-              <div className="flex items-start gap-6">
-                <div className="hidden md:block flex-shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center shadow-lg text-white text-2xl">
-                    <FaQuoteLeft />
-                  </div>
+              <div className="flex-1 space-y-5">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-800 tracking-tight">
+                  Why{" "}
+                  <GradientText colors={["#ec4899", "#a855f7", "#38bdf8"]}>
+                    GlowCare
+                  </GradientText>{" "}
+                  Exists
+                </h2>
+
+                <div className="space-y-4 text-slate-600 leading-relaxed text-base sm:text-lg">
+                  <p>
+                    Pregnancy complications often develop silently. GlowCare uses ML to
+                    continuously monitor health signals and detect early warning signs
+                    before they become critical.
+                  </p>
+                  <p>
+                    Our goal is to reduce maternal risk through early intervention and
+                    real-time monitoring. This system helps doctors make faster decisions
+                    and gives mothers peace of mind throughout their journey.
+                  </p>
                 </div>
 
-                <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800">
-                    Why{" "}
-                    <GradientText colors={["#ec4899", "#a855f7", "#38bdf8"]}>
-                      GlowCare
-                    </GradientText>{" "}
-                    Exists
-                  </h2>
-
-                  <div className="mt-4 sm:mt-6 space-y-4 text-slate-600 leading-relaxed text-base sm:text-lg">
-                    <p>
-                      Pregnancy complications often develop silently. GlowCare uses ML to
-                      continuously monitor health signals and detect early warning signs
-                      before they become critical.
-                    </p>
-                    <p>
-                      Our goal is to reduce maternal risk through early intervention and
-                      real-time monitoring. This system helps doctors make faster decisions
-                      and gives mothers peace of mind throughout their journey.
-                    </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                  <div className="flex items-center gap-3.5 bg-white/50 backdrop-blur-2xl rounded-2xl px-5 py-4 border border-white/90 shadow-md hover:bg-white/70 hover:scale-[1.02] transition-all">
+                    <Search className="w-5 h-5 text-pink-500" />
+                    <span className="font-extrabold text-slate-800 text-sm sm:text-base">
+                      Early Detection
+                    </span>
                   </div>
 
-                  <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                    <div className="flex items-center gap-3 bg-white/70 backdrop-blur-md rounded-2xl px-4 py-3.5 border border-pink-100 shadow-sm">
-                      <Search className="w-5 h-5 text-pink-500" />
-                      <span className="font-bold text-slate-700 text-sm sm:text-base">
-                        Early Detection
-                      </span>
-                    </div>
+                  <div className="flex items-center gap-3.5 bg-white/50 backdrop-blur-2xl rounded-2xl px-5 py-4 border border-white/90 shadow-md hover:bg-white/70 hover:scale-[1.02] transition-all">
+                    <Bot className="w-5 h-5 text-purple-500" />
+                    <span className="font-extrabold text-slate-800 text-sm sm:text-base">
+                      ML-Powered
+                    </span>
+                  </div>
 
-                    <div className="flex items-center gap-3 bg-white/70 backdrop-blur-md rounded-2xl px-4 py-3.5 border border-purple-100 shadow-sm">
-                      <Bot className="w-5 h-5 text-purple-500" />
-                      <span className="font-bold text-slate-700 text-sm sm:text-base">
-                        ML-Powered
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3 bg-white/70 backdrop-blur-md rounded-2xl px-4 py-3.5 border border-sky-100 shadow-sm">
-                      <Activity className="w-5 h-5 text-sky-500" />
-                      <span className="font-bold text-slate-700 text-sm sm:text-base">
-                        24/7 Support
-                      </span>
-                    </div>
+                  <div className="flex items-center gap-3.5 bg-white/50 backdrop-blur-2xl rounded-2xl px-5 py-4 border border-white/90 shadow-md hover:bg-white/70 hover:scale-[1.02] transition-all">
+                    <Activity className="w-5 h-5 text-sky-500" />
+                    <span className="font-extrabold text-slate-800 text-sm sm:text-base">
+                      24/7 Support
+                    </span>
                   </div>
                 </div>
               </div>
@@ -347,29 +366,32 @@ const Home = () => {
         </section>
 
         {/* ========================================================================= */}
-        {/* 6. CTA BANNER – READY TO START YOUR JOURNEY?                              */}
+        {/* 6. READY TO START YOUR JOURNEY? – GLOWING GLASSMORPHIC CTA               */}
         {/* ========================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-16 sm:pb-20 relative z-10">
-          <div className="relative overflow-hidden rounded-3xl sm:rounded-[44px] bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 p-8 sm:p-14 text-center shadow-2xl">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+        <section className="w-full max-w-[96%] xl:max-w-7xl mx-auto py-10 sm:py-16 pb-20 sm:pb-28 relative z-10">
+          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[52px] bg-gradient-to-r from-pink-500/70 via-purple-500/70 to-sky-400/70 backdrop-blur-3xl border-2 border-white/70 p-10 sm:p-16 text-center shadow-2xl hover:shadow-pink-300/60 transition-all duration-500">
+            {/* Soft inner ambient lights */}
+            <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-3xl"></div>
+            <div className="pointer-events-none absolute bottom-0 left-0 w-96 h-96 bg-white/20 rounded-full blur-3xl"></div>
 
-            <div className="relative z-10 max-w-3xl mx-auto">
-              <h3 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 sm:mb-5">
+            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+              <h3 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight">
                 🤰 Ready to Start Your Journey?
               </h3>
-              <p className="text-white/95 text-base sm:text-lg mb-8 leading-relaxed">
+              <p className="text-white/95 text-base sm:text-xl leading-relaxed font-medium">
                 Join thousands of mothers who trust GlowCare for their maternal health monitoring.
               </p>
-              <Magnet strength={15}>
-                <Link
-                  to="/starting"
-                  className="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl bg-white text-pink-600 font-extrabold text-base sm:text-lg shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300"
-                >
-                  <span>Get Started Now</span>
-                  <FaArrowRight />
-                </Link>
-              </Magnet>
+              <div className="pt-2">
+                <Magnet strength={20}>
+                  <Link
+                    to="/starting"
+                    className="inline-flex items-center justify-center gap-3 px-10 py-4.5 rounded-full bg-white text-pink-600 font-black text-base sm:text-lg shadow-2xl hover:shadow-white/50 hover:scale-105 active:scale-95 transition-all duration-300"
+                  >
+                    <span>Get Started Now</span>
+                    <FaArrowRight />
+                  </Link>
+                </Magnet>
+              </div>
             </div>
           </div>
         </section>

@@ -15,90 +15,90 @@ export const HEALTHCARE_ACTIVITIES = [
   {
     id: "maternal-health",
     title: "Maternal Health Monitoring",
-    short: "Vitals & Well-being",
-    tag: "Continuous Care",
-    icon: <FaHeartbeat className="text-pink-500 text-xl" />,
+    short: "Vitals & Physiological Care",
+    category: "Maternal Care",
+    icon: <FaHeartbeat className="text-pink-500 text-2xl" />,
     color: "from-pink-500 to-rose-400",
-    bgGlow: "bg-pink-400/20",
-    metric: "98.6°F Normal Vitals",
-    desc: "Real-time continuous tracking of maternal vital signs, biometrics, and physiological indicators.",
+    bgGlow: "bg-pink-500/15",
+    badge: "Continuous Vitals",
+    desc: "Tracks essential maternal vital signs, biometrics, and clinical parameters to safeguard the mother's daily well-being throughout pregnancy.",
   },
   {
     id: "risk-prediction",
     title: "Pregnancy Risk Prediction",
-    short: "XGBoost 99.8%",
-    tag: "Clinical AI",
-    icon: <FaBrain className="text-purple-500 text-xl" />,
+    short: "Machine Learning Triage",
+    category: "Predictive AI",
+    icon: <FaBrain className="text-purple-500 text-2xl" />,
     color: "from-purple-500 to-indigo-500",
-    bgGlow: "bg-purple-400/20",
-    metric: "24-Feature XGBoost",
-    desc: "Predictive intelligence evaluating 24 clinical markers to detect high-risk complications before onset.",
+    bgGlow: "bg-purple-500/15",
+    badge: "24-Feature ML",
+    desc: "Analyzes 24 clinical health markers using high-performance gradient boosting to identify potential high-risk complications before onset.",
   },
   {
     id: "fetal-health",
     title: "Fetal Health Monitoring",
-    short: "Baby Heartbeat & Growth",
-    tag: "Fetal Wellbeing",
-    icon: <FaBaby className="text-sky-500 text-xl" />,
+    short: "Baby Growth & Heartbeat",
+    category: "Fetal Wellness",
+    icon: <FaBaby className="text-sky-500 text-2xl" />,
     color: "from-sky-400 to-blue-500",
-    bgGlow: "bg-sky-400/20",
-    metric: "140 bpm Healthy Rate",
-    desc: "Tracking fetal heart rates, growth patterns, and gestational kick milestones across trimesters.",
+    bgGlow: "bg-sky-500/15",
+    badge: "Milestone Tracking",
+    desc: "Observes fetal heart rate patterns, gestational milestone development, and kick counts to support early detection of fetal distress.",
   },
   {
     id: "blood-pressure",
     title: "Blood Pressure Tracking",
-    short: "Systolic & Diastolic",
-    tag: "Preeclampsia Guard",
-    icon: <FaTachometerAlt className="text-emerald-500 text-xl" />,
+    short: "Hypertension Screening",
+    category: "Clinical Screening",
+    icon: <FaTachometerAlt className="text-emerald-500 text-2xl" />,
     color: "from-emerald-400 to-teal-500",
-    bgGlow: "bg-emerald-400/20",
-    metric: "118 / 78 mmHg",
-    desc: "Early detection of pregnancy-induced hypertension and preeclampsia risk bands.",
+    bgGlow: "bg-emerald-500/15",
+    badge: "Preeclampsia Guard",
+    desc: "Systematic recording and trending of systolic and diastolic blood pressure to identify preeclampsia warning bands promptly.",
   },
   {
     id: "heart-rate",
     title: "Heart Rate Monitoring",
-    short: "Resting & Active BPM",
-    tag: "Pulse Kinetics",
-    icon: <FaHeartbeat className="text-rose-500 text-xl" />,
+    short: "Cardiovascular Kinetics",
+    category: "Cardiac Health",
+    icon: <FaHeartbeat className="text-rose-500 text-2xl" />,
     color: "from-rose-500 to-pink-500",
-    bgGlow: "bg-rose-400/20",
-    metric: "74 BPM Active Beat",
-    desc: "Non-invasive optical and sensor pulse monitoring for accurate maternal cardiovascular health.",
+    bgGlow: "bg-rose-500/15",
+    badge: "Pulse Analytics",
+    desc: "Non-invasive tracking of resting and active pulse rates to monitor maternal cardiovascular adaptation during every trimester.",
   },
   {
     id: "medical-reports",
     title: "Medical Reports",
-    short: "Digital Health Vault",
-    tag: "Encrypted Records",
-    icon: <FaFileMedical className="text-amber-500 text-xl" />,
+    short: "Encrypted Health Vault",
+    category: "Digital Records",
+    icon: <FaFileMedical className="text-amber-500 text-2xl" />,
     color: "from-amber-400 to-orange-500",
-    bgGlow: "bg-amber-400/20",
-    metric: "Instant PDF Vault",
-    desc: "Centralized, bank-grade encrypted storage for ultrasound scans, lab diagnostics, and prescriptions.",
+    bgGlow: "bg-amber-500/15",
+    badge: "Bank-Grade Vault",
+    desc: "Organized digital storage for clinical ultrasound scans, blood test lab panels, doctor prescriptions, and downloadable diagnostic summaries.",
   },
   {
     id: "doctor-consult",
     title: "Doctor Consultation",
-    short: "Verified Specialists",
-    tag: "Instant Access",
-    icon: <FaUserMd className="text-cyan-500 text-xl" />,
+    short: "Verified Specialist Network",
+    category: "Telehealth Access",
+    icon: <FaUserMd className="text-cyan-500 text-2xl" />,
     color: "from-cyan-400 to-sky-500",
-    bgGlow: "bg-cyan-400/20",
-    metric: "100% Verified MDs",
-    desc: "Direct connection with obstetricians and gynecologists via secure digital teleconsultation.",
+    bgGlow: "bg-cyan-500/15",
+    badge: "Verified OB/GYNs",
+    desc: "Direct appointment booking and secure virtual consultations with accredited gynecologists and obstetricians for expert second opinions.",
   },
   {
     id: "recommendations",
     title: "Health Recommendations",
     short: "Nutrition & Lifestyle",
-    tag: "Personalized Advice",
-    icon: <FaHandHoldingHeart className="text-indigo-500 text-xl" />,
+    category: "Personalized Advice",
+    icon: <FaHandHoldingHeart className="text-indigo-500 text-2xl" />,
     color: "from-indigo-400 to-purple-500",
-    bgGlow: "bg-indigo-400/20",
-    metric: "Trimester Tailored",
-    desc: "Customized clinical nutrition, safe gestational exercises, hydration, and doctor-approved advice.",
+    bgGlow: "bg-indigo-500/15",
+    badge: "Clinical Guidance",
+    desc: "Curated, trimester-tailored dietary guidance, safe prenatal exercises, hydration goals, and doctor-approved self-care recommendations.",
   },
 ];
 
@@ -107,83 +107,83 @@ export default function CircularOrbit() {
   const [isPaused, setIsPaused] = useState(false);
   const [activeItem, setActiveItem] = useState(HEALTHCARE_ACTIVITIES[0]);
 
-  // Radius for desktop orbital arrangement
-  const radius = 270;
+  // Expanded radius for high screen occupancy on desktop
+  const radius = 345;
 
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
-      setRotationAngle((prev) => (prev + 0.3) % 360);
+      setRotationAngle((prev) => (prev + 0.25) % 360);
     }, 30);
     return () => clearInterval(interval);
   }, [isPaused]);
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto py-12 px-4 select-none">
-      {/* Background Orbital Rings & Glow */}
+    <div className="relative w-full max-w-7xl mx-auto py-16 px-4 select-none">
+      {/* Background Orbital Rings & Glow – Larger & More Immersive */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[620px] h-[620px] rounded-full border border-pink-200/40 animate-pulse"></div>
-        <div className="absolute w-[480px] h-[480px] rounded-full border border-dashed border-sky-200/50"></div>
-        <div className="absolute w-[340px] h-[340px] rounded-full border border-purple-200/40"></div>
-        <div className="absolute w-[500px] h-[500px] bg-gradient-to-tr from-pink-400/10 via-purple-400/10 to-sky-400/10 blur-3xl rounded-full"></div>
+        <div className="w-[820px] h-[820px] rounded-full border border-pink-200/40 animate-pulse"></div>
+        <div className="absolute w-[680px] h-[680px] rounded-full border border-dashed border-purple-200/50"></div>
+        <div className="absolute w-[460px] h-[460px] rounded-full border border-sky-200/40"></div>
+        <div className="absolute w-[650px] h-[650px] bg-gradient-to-tr from-pink-400/15 via-purple-400/15 to-sky-400/15 blur-3xl rounded-full"></div>
       </div>
 
       {/* Orbit Section Header */}
-      <div className="text-center relative z-10 mb-8 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-pink-200/60 shadow-sm mb-3">
+      <div className="text-center relative z-10 mb-10 sm:mb-14">
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/40 backdrop-blur-2xl border border-white/60 shadow-lg mb-4">
           <span className="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
-          <span className="text-xs font-bold uppercase tracking-wider text-pink-600">
-            Interactive Healthcare Orbit
+          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+            Continuous Healthcare Activity Orbit
           </span>
         </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-800">
-          Continuous Circular{" "}
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-800 tracking-tight">
+          Comprehensive{" "}
           <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 bg-clip-text text-transparent">
-            Care Activities
+            Maternal Health Modules
           </span>
         </h2>
-        <p className="mt-3 text-gray-600 text-sm sm:text-base max-w-xl mx-auto">
-          Hover over any floating activity card to inspect real-time monitoring details.
+        <p className="mt-3.5 text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Hover over any floating activity card to inspect its clinical scope, capabilities, and role in safe motherhood.
         </p>
       </div>
 
-      {/* Desktop Orbit View (Hidden on mobile/tablet for optimal UX) */}
-      <div className="hidden lg:block relative h-[680px] w-full">
+      {/* Desktop Orbit View – Expanded 860px Height with High Screen Occupancy */}
+      <div className="hidden lg:block relative h-[840px] w-full">
         {/* CENTER HUB */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
           <div className="relative group">
             {/* Pulsing ring */}
-            <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-pink-400 via-purple-400 to-sky-400 blur-xl opacity-40 group-hover:opacity-70 transition-opacity duration-500 animate-pulse"></div>
+            <div className="absolute -inset-6 rounded-full bg-gradient-to-r from-pink-400/40 via-purple-400/40 to-sky-400/40 blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-500 animate-pulse"></div>
 
-            {/* Core Card */}
-            <div className="relative w-56 h-56 rounded-full bg-white/85 backdrop-blur-2xl border-2 border-white p-5 flex flex-col items-center justify-center text-center shadow-2xl transition-transform duration-300 group-hover:scale-105">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center text-white text-2xl shadow-lg mb-2">
+            {/* Core Card – Larger & Beautifully Detailed */}
+            <div className="relative w-72 h-72 rounded-full bg-white/50 backdrop-blur-3xl border-2 border-white/80 p-6 flex flex-col items-center justify-center text-center shadow-2xl transition-transform duration-300 group-hover:scale-105">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center text-white text-3xl shadow-lg mb-3">
                 {activeItem.icon}
               </div>
-              <h4 className="text-sm font-extrabold text-gray-800 line-clamp-1">
+              <h4 className="text-base font-extrabold text-slate-800 line-clamp-1 px-2">
                 {activeItem.title}
               </h4>
-              <span className="text-[11px] font-bold text-pink-500 mt-0.5">
-                {activeItem.metric}
+              <span className="text-xs font-bold text-pink-600 mt-1 uppercase tracking-wider">
+                {activeItem.category}
               </span>
-              <p className="text-[10px] text-gray-500 mt-1 line-clamp-2 px-2">
+              <p className="text-xs text-slate-600 mt-2 line-clamp-3 px-3 leading-relaxed">
                 {activeItem.desc}
               </p>
 
               {/* Pause/Play controller */}
               <button
                 onClick={() => setIsPaused(!isPaused)}
-                className="mt-2 text-[10px] flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-600 font-bold transition"
+                className="mt-3 text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-pink-600 font-bold border border-pink-200/60 shadow-sm transition-all"
                 title={isPaused ? "Resume Orbit" : "Pause Orbit"}
               >
-                {isPaused ? <FaPlay className="text-[8px]" /> : <FaPause className="text-[8px]" />}
-                <span>{isPaused ? "Resume" : "Pause"}</span>
+                {isPaused ? <FaPlay className="text-[9px]" /> : <FaPause className="text-[9px]" />}
+                <span>{isPaused ? "Resume Rotation" : "Pause Rotation"}</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* ORBITING CARDS */}
+        {/* ORBITING CARDS – Expanded Size & Rich Glassmorphism */}
         {HEALTHCARE_ACTIVITIES.map((activity, index) => {
           const total = HEALTHCARE_ACTIVITIES.length;
           const currentAngleRad = ((rotationAngle + index * (360 / total)) * Math.PI) / 180;
@@ -209,25 +209,25 @@ export default function CircularOrbit() {
               }}
             >
               <div
-                className={`w-44 p-3.5 rounded-2xl backdrop-blur-xl border transition-all duration-300 shadow-lg ${
+                className={`w-52 p-4 rounded-3xl backdrop-blur-2xl border transition-all duration-300 shadow-xl ${
                   isSelected
-                    ? "bg-white/95 border-pink-400 scale-110 shadow-pink-200/80 -translate-y-2 ring-2 ring-pink-400/50"
-                    : "bg-white/70 border-white/60 hover:bg-white/90 hover:scale-105"
+                    ? "bg-white/90 border-pink-400 scale-110 shadow-pink-300/80 -translate-y-2 ring-2 ring-pink-400/60"
+                    : "bg-white/45 border-white/70 hover:bg-white/80 hover:scale-105 hover:shadow-2xl"
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-lg shadow-sm ${activity.bgGlow}`}>
+                <div className="flex items-center gap-3">
+                  <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-md ${activity.bgGlow}`}>
                     {activity.icon}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-gray-800 truncate">{activity.title}</p>
-                    <p className="text-[10px] text-pink-500 font-semibold">{activity.tag}</p>
+                    <p className="text-xs font-extrabold text-slate-800 truncate">{activity.title}</p>
+                    <p className="text-[11px] text-pink-600 font-bold">{activity.category}</p>
                   </div>
                 </div>
-                <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between text-[10px]">
-                  <span className="text-gray-400 font-medium">Status</span>
-                  <span className="font-bold text-gray-700 bg-gray-50 px-1.5 py-0.5 rounded">
-                    {activity.metric}
+                <div className="mt-3 pt-2.5 border-t border-slate-200/50 flex items-center justify-between text-[11px]">
+                  <span className="text-slate-400 font-medium">Capability</span>
+                  <span className="font-bold text-slate-700 bg-white/70 px-2 py-0.5 rounded-full border border-slate-200/50">
+                    {activity.badge}
                   </span>
                 </div>
               </div>
@@ -241,19 +241,19 @@ export default function CircularOrbit() {
         {HEALTHCARE_ACTIVITIES.map((activity) => (
           <div
             key={activity.id}
-            className="p-4 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/70 shadow-lg flex items-start gap-3.5 hover:shadow-xl transition-all"
+            className="p-5 rounded-3xl bg-white/45 backdrop-blur-2xl border border-white/70 shadow-xl flex items-start gap-4 hover:shadow-2xl transition-all"
           >
             <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shadow-md ${activity.bgGlow} flex-shrink-0`}>
               {activity.icon}
             </div>
             <div>
-              <span className="text-[10px] font-bold text-pink-500 uppercase tracking-wider">
-                {activity.tag}
+              <span className="text-[11px] font-extrabold text-pink-600 uppercase tracking-wider">
+                {activity.category}
               </span>
-              <h4 className="text-sm font-bold text-gray-800 mt-0.5">{activity.title}</h4>
-              <p className="text-xs text-gray-500 mt-1">{activity.desc}</p>
-              <div className="mt-2 inline-block text-[11px] font-bold text-gray-700 bg-pink-50 px-2 py-0.5 rounded-full border border-pink-100">
-                {activity.metric}
+              <h4 className="text-sm font-extrabold text-slate-800 mt-0.5">{activity.title}</h4>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">{activity.desc}</p>
+              <div className="mt-2.5 inline-block text-[11px] font-bold text-slate-700 bg-white/80 px-2.5 py-1 rounded-full border border-pink-100 shadow-sm">
+                {activity.badge}
               </div>
             </div>
           </div>
