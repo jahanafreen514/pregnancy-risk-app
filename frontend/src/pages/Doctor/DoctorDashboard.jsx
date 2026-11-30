@@ -26,7 +26,18 @@ import {
   FaEdit,
   FaCog,
 } from "react-icons/fa";
+import { 
+  Stethoscope, 
+  Sparkles, 
+  ShieldCheck, 
+  HeartPulse, 
+  Activity, 
+  Calendar, 
+  ArrowRight,
+  Radio
+} from "lucide-react";
 import bg from "../../assets/images/bg.png";
+import doctorCutout from "../../assets/images/doctor-cutout.png";
 
 const DoctorDashboard = () => {
   const navigate = useNavigate();
@@ -310,7 +321,7 @@ const DoctorDashboard = () => {
       <div className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-15 animate-pulse" style={{ animationDelay: "1s" }}></div>
 
       {/* MAIN CONTENT - Routes */}
-      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto">
+      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 xl:px-10 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto max-w-[1600px]">
         <Routes>
           <Route path="/" element={
             <DashboardOverview 
@@ -433,18 +444,18 @@ const DashboardOverview = ({ doctor, stats, appointments, patientUpdates, notifi
   return (
     <>
       {/* Top Bar */}
-      <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
+      <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/50 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/70 shadow-xs z-20">
         <div>
           <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex items-center gap-2">
             <FaUserMd className="text-pink-500" />
             Clinical Console & Overview
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Welcome back, <span className="font-bold text-pink-600">Dr. {doctor?.name}</span> 👋
+            Welcome back, <span className="font-bold text-pink-600">Dr. {doctor?.name}</span>
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-white/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/80 shadow-xs">
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/80 shadow-xs">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="text-xs font-bold text-gray-700">Online & Available</span>
           </div>
@@ -455,6 +466,60 @@ const DashboardOverview = ({ doctor, stats, appointments, patientUpdates, notifi
             <span className="text-xs font-bold text-gray-700 hidden sm:inline">
               Dr. {doctor?.name?.split(" ")[0] || "Doctor"}
             </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 3D Doctor Hero Card */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-white/90 via-pink-50/60 to-sky-50/70 backdrop-blur-2xl border border-white/80 shadow-xl p-6 sm:p-8 mb-6">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-sky-200/40 via-purple-200/30 to-pink-200/40 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+        
+        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex-1 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-pink-200 text-xs font-bold text-pink-600 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-pink-500" />
+              <span>GlowCare Clinical Practice</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-emerald-700 font-extrabold text-[11px]">Telemedicine Active</span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black bg-gradient-to-r from-gray-900 via-pink-700 to-sky-700 bg-clip-text text-transparent">
+              Welcome back, Dr. {doctor?.name || "Specialist"}
+            </h1>
+
+            <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed font-medium">
+              Your clinical dashboard is synchronized with real-time patient vitals, machine-learning triage forecasts, and scheduled maternal consultations.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                to="/doctor-patients"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-200 hover:shadow-lg hover:scale-105 active:scale-95 transition-all"
+              >
+                <span>Review Patient Queue</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/doctor-appointments"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white/80 hover:bg-white text-slate-700 border border-white/90 text-xs sm:text-sm font-bold shadow-xs hover:shadow transition-all"
+              >
+                <Calendar className="w-4 h-4 text-sky-500" />
+                <span>Today's Consultations</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* 3D Doctor Illustration with Illuminated Stage */}
+          <div className="relative flex-shrink-0 flex items-center justify-center">
+            {/* Illuminated Ambient Pedestal */}
+            <div className="absolute bottom-0 w-48 sm:w-56 h-12 bg-gradient-to-r from-pink-400/40 via-purple-300/40 to-sky-400/40 rounded-full blur-xl animate-pulse" />
+            <div className="absolute w-44 sm:w-52 h-44 sm:h-52 rounded-full bg-gradient-to-tr from-pink-200/60 via-purple-100/50 to-sky-200/60 blur-2xl pointer-events-none" />
+
+            <img
+              src={doctorCutout}
+              alt="Medical Doctor"
+              className="relative z-10 max-h-[190px] sm:max-h-[220px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 animate-float"
+            />
           </div>
         </div>
       </div>
@@ -585,8 +650,8 @@ const DashboardOverview = ({ doctor, stats, appointments, patientUpdates, notifi
       </div>
 
       {/* Footer */}
-      <div className="mt-8 text-center text-sm text-gray-400 border-t border-pink-100/50 pt-6">
-        <p>© 2026 GlowCare — Safe Pregnancy, Smart Monitoring 🤰</p>
+      <div className="mt-8 text-center text-sm text-gray-500 border-t border-pink-100/50 pt-6">
+        <p>© 2026 GlowCare Healthcare Systems — Intelligent Maternal Monitoring Platform</p>
       </div>
     </>
   );

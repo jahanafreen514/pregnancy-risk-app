@@ -710,7 +710,7 @@ const PregnancyToolkit = () => {
       <UserSidebar />
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto">
+      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 xl:px-10 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto max-w-[1600px]">
         {/* Top Bar */}
         <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div className="relative">

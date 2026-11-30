@@ -99,7 +99,7 @@ const DoctorSettings = () => {
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse" style={{ animationDelay: "2s" }}></div>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 flex-1 lg:ml-64 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-8 pb-16 min-h-screen overflow-y-auto">
+      <div className="relative z-10 flex-1 lg:ml-64 px-4 sm:px-6 lg:px-8 xl:px-10 pt-20 lg:pt-8 pb-16 min-h-screen overflow-y-auto max-w-[1600px]">
         <div className="flex flex-wrap justify-between items-center gap-4 mb-8 bg-white/70 backdrop-blur-xl p-5 rounded-3xl border border-white/60 shadow-lg">
           <div>
             <div className="flex items-center gap-3">

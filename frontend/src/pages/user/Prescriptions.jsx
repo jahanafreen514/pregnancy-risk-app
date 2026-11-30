@@ -97,8 +97,8 @@ export default function Prescriptions() {
 
       <UserSidebar />
 
-      <div className="relative z-10 flex-1 px-4 py-5 pt-20 sm:px-6 lg:ml-64 lg:px-8 lg:pt-8 min-h-screen overflow-y-auto">
-        <div className="mx-auto max-w-5xl">
+      <div className="relative z-10 flex-1 px-4 py-5 pt-20 sm:px-6 lg:ml-64 lg:px-8 xl:px-10 lg:pt-8 min-h-screen overflow-y-auto">
+        <div className="mx-auto max-w-[1550px]">
           {/* Header Bar */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/60 bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 p-6 shadow-[0_8px_32px_rgba(244,114,182,0.08)] backdrop-blur-2xl">
             <div>

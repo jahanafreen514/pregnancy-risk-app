@@ -1,22 +1,36 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiUrl } from "../../config/runtime";
-
+import { 
+  Activity, 
+  User, 
+  Calendar, 
+  Heart, 
+  ShieldCheck, 
+  Thermometer, 
+  ClipboardList, 
+  Baby, 
+  Ruler, 
+  Check, 
+  RotateCcw, 
+  Plus, 
+  Trash2, 
+  Sparkles,
+  Info,
+  HeartPulse
+} from "lucide-react";
 import {
-  FaHeartbeat,
+  FaClipboardList,
   FaUser,
   FaCalendarAlt,
   FaWeight,
   FaHeart,
-  FaTint,
-  FaThermometerHalf,
-  FaClipboardList,
-  FaShieldAlt,
-  FaBaby,
   FaUserMd,
   FaRuler,
-  FaCheck,
-  FaUndo,
+  FaTint,
+  FaThermometerHalf,
+  FaBaby,
+  FaHeartbeat,
 } from "react-icons/fa";
 
 import bg from "../../assets/images/bg.png";
@@ -43,6 +57,9 @@ function Symptoms() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState(null);
+  const [selectedPills, setSelectedPills] = useState([]);
+  const [customSymptoms, setCustomSymptoms] = useState([""]);
+  const symptomInputRefs = useRef([]);
 
   const [form, setForm] = useState({
     age: "",
@@ -78,15 +95,77 @@ function Symptoms() {
     }));
   };
 
+  const syncAllSymptoms = (pills, customs) => {
+    const validCustoms = customs.map(c => c.trim()).filter(Boolean);
+    const combined = Array.from(new Set([...pills, ...validCustoms]));
+    setForm(prev => ({ ...prev, symptoms: combined }));
+  };
+
   const toggleSymptom = (symptom) => {
-    if (form.symptoms.includes(symptom)) {
-      updateField(
-        "symptoms",
-        form.symptoms.filter((item) => item !== symptom)
-      );
+    let nextPills;
+    if (selectedPills.includes(symptom)) {
+      nextPills = selectedPills.filter((item) => item !== symptom);
     } else {
-      updateField("symptoms", [...form.symptoms, symptom]);
+      nextPills = [...selectedPills, symptom];
     }
+    setSelectedPills(nextPills);
+    syncAllSymptoms(nextPills, customSymptoms);
+  };
+
+  const handleCustomSymptomChange = (index, value) => {
+    const updated = [...customSymptoms];
+    updated[index] = value;
+    setCustomSymptoms(updated);
+    syncAllSymptoms(selectedPills, updated);
+  };
+
+  const handleCustomSymptomKeyDown = (e, index) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const currentVal = customSymptoms[index]?.trim();
+      if (!currentVal) return;
+
+      // Find next empty input or create one
+      const nextIndex = index + 1;
+      if (nextIndex < customSymptoms.length) {
+        symptomInputRefs.current[nextIndex]?.focus();
+      } else {
+        // Prevent duplicate empty inputs
+        if (customSymptoms[customSymptoms.length - 1]?.trim() === "") return;
+        
+        const updated = [...customSymptoms, ""];
+        setCustomSymptoms(updated);
+        syncAllSymptoms(selectedPills, updated);
+
+        // Auto-focus the newly created blank input
+        setTimeout(() => {
+          symptomInputRefs.current[nextIndex]?.focus();
+        }, 50);
+      }
+    }
+  };
+
+  const addCustomSymptomField = () => {
+    if (customSymptoms[customSymptoms.length - 1]?.trim() === "") {
+      symptomInputRefs.current[customSymptoms.length - 1]?.focus();
+      return;
+    }
+    const updated = [...customSymptoms, ""];
+    setCustomSymptoms(updated);
+    setTimeout(() => {
+      symptomInputRefs.current[updated.length - 1]?.focus();
+    }, 50);
+  };
+
+  const removeCustomSymptom = (index) => {
+    if (customSymptoms.length === 1) {
+      setCustomSymptoms([""]);
+      syncAllSymptoms(selectedPills, [""]);
+      return;
+    }
+    const updated = customSymptoms.filter((_, i) => i !== index);
+    setCustomSymptoms(updated);
+    syncAllSymptoms(selectedPills, updated);
   };
 
   const sendDoctorNotification = (symptoms) => {
@@ -415,38 +494,99 @@ function Symptoms() {
           </div>
         </section>
 
-        {/* Section 4: Interactive Symptoms Selection with 3D Hover Cards */}
-        <section className="bg-gradient-to-br from-pink-500/15 via-white/50 to-sky-500/15 backdrop-blur-2xl rounded-3xl p-6 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.06)] space-y-4">
-          <div className="flex items-center justify-between border-b border-white/60 pb-3">
-            <div className="flex items-center gap-2">
-              <FaHeartbeat className="text-pink-500 text-lg" />
-              <h2 className="text-base font-extrabold text-slate-900">
-                4. Select Patient Symptoms
-              </h2>
+        {/* Section 4: Interactive Symptoms Selection & Auto-Focus Entry */}
+        <section className="bg-gradient-to-br from-pink-500/15 via-white/50 to-sky-500/15 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.06)] space-y-6">
+          <div className="flex flex-wrap items-center justify-between border-b border-white/60 pb-4 gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-sky-400 flex items-center justify-center text-white shadow-md">
+                <HeartPulse className="w-5 h-5 animate-pulse" />
+              </div>
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  4. Patient Symptoms & Observations
+                </h2>
+                <p className="text-xs text-slate-500 font-medium">Type custom symptoms or click clinical tags below</p>
+              </div>
             </div>
-            <span className="text-xs font-bold text-pink-600 bg-white/70 px-3 py-1 rounded-full border border-pink-100 shadow-xs">
-              {form.symptoms.length} Selected
+            <span className="text-xs font-bold text-pink-600 bg-white/80 px-3.5 py-1.5 rounded-full border border-pink-200/80 shadow-xs">
+              {form.symptoms.length} Symptoms Active
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {symptomsList.map((symptom) => {
-              const isSelected = form.symptoms.includes(symptom);
-              return (
-                <button
-                  key={symptom}
-                  onClick={() => toggleSymptom(symptom)}
-                  className={`p-3.5 rounded-2xl text-xs font-bold transition-all duration-300 flex items-center justify-between border ${
-                    isSelected
-                      ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-md shadow-pink-200/60 scale-[1.02] border-transparent"
-                      : "bg-white/60 backdrop-blur-md text-slate-700 hover:bg-white/90 hover:scale-[1.01] hover:shadow-xs border-white/80"
-                  }`}
-                >
-                  <span>{symptom}</span>
-                  {isSelected && <FaCheck className="text-[11px]" />}
-                </button>
-              );
-            })}
+          {/* Quick-Select Clinical Symptom Pills */}
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-pink-500" /> Common Maternal Symptoms
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              {symptomsList.map((symptom) => {
+                const isSelected = selectedPills.includes(symptom);
+                return (
+                  <button
+                    key={symptom}
+                    type="button"
+                    onClick={() => toggleSymptom(symptom)}
+                    className={`p-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-between border ${
+                      isSelected
+                        ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-md shadow-pink-200/60 scale-[1.02] border-transparent"
+                        : "bg-white/70 backdrop-blur-md text-slate-700 hover:bg-white hover:scale-[1.01] hover:shadow-xs border-white/80"
+                    }`}
+                  >
+                    <span>{symptom}</span>
+                    {isSelected && <Check className="w-4 h-4 text-white" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Dynamic Symptom Entry with Auto-Next-Focus on Enter */}
+          <div className="pt-2 border-t border-white/60">
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <h3 className="text-sm font-bold text-slate-800">
+                  Additional Symptoms Entry (Continuous Typing)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Type a symptom and press <kbd className="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600">Enter ↵</kbd> to jump automatically to the next empty input.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={addCustomSymptomField}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 text-pink-600 hover:bg-pink-100 text-xs font-bold transition-all"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Input
+              </button>
+            </div>
+
+            <div className="space-y-2.5">
+              {customSymptoms.map((symptomVal, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <input
+                      ref={(el) => (symptomInputRefs.current[idx] = el)}
+                      type="text"
+                      value={symptomVal}
+                      onChange={(e) => handleCustomSymptomChange(idx, e.target.value)}
+                      onKeyDown={(e) => handleCustomSymptomKeyDown(e, idx)}
+                      placeholder={idx === 0 ? "Enter symptom (e.g. Mild cramping, lower back ache) and hit Enter ↵" : `Symptom ${idx + 1}...`}
+                      className="w-full rounded-2xl border border-pink-100 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-100/60 text-slate-800 placeholder-slate-400"
+                    />
+                  </div>
+                  {customSymptoms.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeCustomSymptom(idx)}
+                      title="Remove symptom field"
+                      className="p-3 rounded-2xl bg-white/70 text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors border border-white/80"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -455,23 +595,25 @@ function Symptoms() {
           <button
             onClick={analyzeRisk}
             disabled={isLoading || form.symptoms.length === 0}
-            className="flex-1 min-w-[260px] py-4 px-8 rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 hover:from-pink-600 hover:to-sky-500 active:scale-[0.98] text-white font-extrabold text-sm tracking-wide shadow-lg shadow-pink-200/70 hover:shadow-xl hover:scale-[1.01] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+            className="flex-1 min-w-[260px] py-4 px-8 rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 hover:from-pink-600 hover:to-sky-500 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-pink-200/70 hover:shadow-xl hover:scale-[1.01] transition-all disabled:opacity-50 flex items-center justify-center gap-2.5"
           >
             {isLoading ? (
               <>
-                <span className="animate-spin text-base">⏳</span>
-                <span>Running XGBoost Telemetry...</span>
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <span>Processing XGBoost Telemetry...</span>
               </>
             ) : (
               <>
-                <FaShieldAlt className="text-base" />
-                <span>Analyze Pregnancy Risk with AI</span>
+                <ShieldCheck className="w-5 h-5" />
+                <span>Analyze Maternal Risk with AI</span>
               </>
             )}
           </button>
 
           <button
-            onClick={() =>
+            onClick={() => {
+              setSelectedPills([]);
+              setCustomSymptoms([""]);
               setForm({
                 age: "",
                 week: "",
@@ -492,18 +634,19 @@ function Symptoms() {
                 gestationalDiabetes: "",
                 mentalHealth: "",
                 symptoms: [],
-              })
-            }
-            className="px-6 py-4 rounded-2xl bg-white/70 hover:bg-white text-slate-600 font-bold text-xs border border-white/80 shadow-xs hover:shadow transition-all flex items-center gap-1.5"
+              });
+            }}
+            className="px-6 py-4 rounded-2xl bg-white/70 hover:bg-white text-slate-600 font-bold text-xs sm:text-sm border border-white/80 shadow-xs hover:shadow transition-all flex items-center gap-2"
           >
-            <FaUndo className="text-[10px]" />
+            <RotateCcw className="w-4 h-4" />
             <span>Reset Fields</span>
           </button>
         </div>
 
         {form.symptoms.length === 0 && !isLoading && (
-          <div className="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100 text-center text-xs text-sky-700 font-semibold">
-            💡 Select at least one symptom to trigger the multi-parameter risk engine.
+          <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-center justify-center gap-2 text-xs sm:text-sm text-sky-700 font-semibold">
+            <Info className="w-4 h-4 text-sky-500 flex-shrink-0" />
+            <span>Select or type at least one symptom to trigger the multi-parameter risk engine.</span>
           </div>
         )}
 
@@ -520,9 +663,9 @@ function Symptoms() {
 
 function ModernInput({ label, value, onChange, icon, placeholder }) {
   return (
-    <div className="space-y-1">
-      <label className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
-        <span className="text-pink-500 text-xs">{icon}</span>
+    <div className="space-y-1.5">
+      <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+        <span className="text-pink-500">{icon}</span>
         {label}
       </label>
       <input
@@ -530,7 +673,7 @@ function ModernInput({ label, value, onChange, icon, placeholder }) {
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-3.5 py-2.5 text-xs font-semibold outline-none transition-all focus:border-pink-300 focus:ring-2 focus:ring-pink-100 text-slate-800 placeholder-slate-400"
+        className="w-full rounded-2xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-100/60 text-slate-800 placeholder-slate-400"
       />
     </div>
   );
@@ -538,12 +681,12 @@ function ModernInput({ label, value, onChange, icon, placeholder }) {
 
 function YesNoSelector({ label, value, onChange }) {
   return (
-    <div className="space-y-1">
-      <label className="text-[11px] font-bold text-slate-600 truncate block">{label}</label>
+    <div className="space-y-1.5">
+      <label className="text-xs font-bold text-slate-700 truncate block">{label}</label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-pink-300 focus:ring-2 focus:ring-pink-100 text-slate-800 cursor-pointer"
+        className="w-full rounded-2xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none focus:border-pink-300 focus:ring-4 focus:ring-pink-100/60 text-slate-800 cursor-pointer"
       >
         <option value="">Select option</option>
         <option value="0">No (None)</option>
@@ -562,14 +705,14 @@ function StatPill({ icon, label, value, color }) {
   };
 
   return (
-    <div className="bg-gradient-to-br from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-2xl rounded-2xl p-4 border border-white/60 shadow-[0_4px_24px_rgba(244,114,182,0.06)] hover:shadow-md hover:-translate-y-1 transition-all">
-      <div className="flex items-center gap-2 mb-1">
-        <div className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs ${colorMap[color] || colorMap.pink}`}>
+    <div className="bg-gradient-to-br from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-2xl rounded-2xl p-4 sm:p-5 border border-white/60 shadow-[0_4px_24px_rgba(244,114,182,0.06)] hover:shadow-md hover:-translate-y-1 transition-all">
+      <div className="flex items-center gap-2 mb-1.5">
+        <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm ${colorMap[color] || colorMap.pink}`}>
           {icon}
         </div>
-        <p className="text-[11px] font-bold text-slate-400 uppercase">{label}</p>
+        <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{label}</p>
       </div>
-      <p className="text-lg font-extrabold text-slate-800">{value}</p>
+      <p className="text-xl sm:text-2xl font-black text-slate-800">{value}</p>
     </div>
   );
 }

@@ -346,7 +346,7 @@ const Dashboard = () => {
       <UserSidebar />
 
       {/* MAIN CONTENT AREA */}
-      <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-16 lg:ml-64 min-h-screen space-y-6">
+      <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 xl:px-10 pt-20 lg:pt-6 pb-16 lg:ml-64 min-h-screen space-y-6 max-w-[1600px]">
         
         {/* ======================================================== */}
         {/* 1. TOP HEADER (Translucent Pill Search & Profile Pill)   */}
@@ -501,8 +501,9 @@ const Dashboard = () => {
                 Trimester 2 • Week {currentWeek} of 40
               </h3>
             </div>
-            <div className="text-xs font-semibold text-slate-600 bg-white/60 backdrop-blur-md px-3 py-1 rounded-full border border-pink-100/70">
-              🌽 Baby is the size of an ear of corn (~30 cm, 600g)
+            <div className="text-xs sm:text-sm font-bold text-slate-700 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-pink-100 shadow-xs flex items-center gap-1.5">
+              <FaBaby className="text-pink-500" />
+              <span>Fetal Milestone: ~30 cm, 600g</span>
             </div>
           </div>
 

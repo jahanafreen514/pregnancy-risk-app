@@ -109,7 +109,7 @@ function Alerts() {
       <UserSidebar />
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 flex-1 px-4 py-5 pt-20 sm:px-6 lg:ml-64 lg:px-8 lg:pt-6 overflow-y-auto min-h-screen">
+      <div className="relative z-10 flex-1 px-4 py-5 pt-20 sm:px-6 lg:ml-64 lg:px-8 xl:px-10 lg:pt-6 overflow-y-auto min-h-screen max-w-[1600px]">
         {/* Header */}
         <div className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div className="flex items-center gap-4">
@@ -302,8 +302,8 @@ function Alerts() {
         </div>
 
         {/* Footer */}
-        <div className="mt-8 text-center text-sm text-gray-400 border-t border-pink-100/50 pt-6">
-          <p>© 2026 GlowCare — Safe Pregnancy, Smart Monitoring 🤰</p>
+        <div className="mt-8 text-center text-sm text-gray-500 border-t border-pink-100/50 pt-6">
+          <p>© 2026 GlowCare Healthcare Systems — Intelligent Maternal Monitoring Platform</p>
         </div>
       </div>
     </div>

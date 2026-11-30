@@ -355,13 +355,13 @@ const DoctorRegister = () => {
 
       <div className="relative z-10 w-full max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* LEFT PANEL - Doctor Cutout Character */}
+          {/* LEFT PANEL - Doctor Cutout with Enhanced 3D Shapes */}
           <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center relative select-none">
             {/* Top Brand Link */}
-            <div className="self-start mb-4">
+            <div className="self-start mb-2">
               <Link
                 to="/starting"
-                className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-md hover:bg-white transition-all text-xs font-bold text-slate-700 hover:text-emerald-700"
+                className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-xl border border-white/90 shadow-md hover:bg-white transition-all text-xs sm:text-sm font-bold text-slate-700 hover:text-emerald-700"
               >
                 <span className="text-sm font-bold group-hover:-translate-x-1 transition-transform">
                   ←
@@ -372,23 +372,54 @@ const DoctorRegister = () => {
               </Link>
             </div>
 
-            {/* Glowing Ambient Halo Behind Cutout */}
-            <div className="relative w-full flex items-center justify-center py-4">
-              <div className="absolute w-[360px] h-[360px] rounded-full bg-gradient-to-tr from-emerald-300/40 via-teal-300/30 to-sky-300/40 blur-3xl pointer-events-none animate-pulse"></div>
+            {/* Glowing Ambient Halo Behind Cutout & Floating 3D Shapes */}
+            <div className="relative w-full flex items-center justify-center py-6">
+              {/* Grand Ambient Glow */}
+              <div className="absolute w-[440px] h-[440px] rounded-full bg-gradient-to-tr from-emerald-300/40 via-teal-300/35 to-sky-400/40 blur-3xl pointer-events-none animate-pulse"></div>
+
+              {/* Floating 3D Pastel Glass Sphere (Top Left) */}
+              <div className="absolute -top-2 left-4 z-20 w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-400/50 via-white/80 to-sky-300/40 backdrop-blur-2xl border-2 border-white/90 shadow-2xl shadow-emerald-200/50 flex items-center justify-center animate-float pointer-events-none">
+                <div className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center shadow-xs">
+                  <FaUserMd className="text-emerald-600 text-sm animate-pulse" />
+                </div>
+              </div>
+
+              {/* Floating 3D Glass Badge (Bottom Right) */}
+              <div 
+                className="absolute -bottom-2 right-2 z-20 bg-white/90 backdrop-blur-2xl border-2 border-white/90 rounded-2xl px-4 py-2.5 shadow-2xl shadow-emerald-200/60 flex items-center gap-2.5 animate-float pointer-events-none"
+                style={{ animationDelay: "1.5s" }}
+              >
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-sm">
+                  <FaShieldAlt className="text-xs" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-extrabold text-slate-800">License OCR Engine</p>
+                  <p className="text-[10px] font-bold text-emerald-600">Automated Intake</p>
+                </div>
+              </div>
+
+              {/* Floating 3D Glass Pill (Top Right) */}
+              <div 
+                className="absolute top-8 -right-2 z-20 bg-white/85 backdrop-blur-2xl border-2 border-white/90 rounded-full px-3.5 py-1.5 shadow-lg shadow-emerald-200/50 flex items-center gap-1.5 animate-float pointer-events-none"
+                style={{ animationDelay: "2.2s" }}
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <span className="text-[11px] font-extrabold text-slate-700">Practitioner Network</span>
+              </div>
 
               <img
                 src={doctorCutout}
                 alt="Doctor Healthcare Specialist"
-                className="relative z-10 max-h-[500px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 animate-float"
+                className="relative z-10 max-h-[540px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 animate-float"
               />
             </div>
 
             {/* Caption Badge */}
-            <div className="mt-3 text-center bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl px-6 py-3 shadow-sm">
-              <h3 className="text-base font-black text-slate-800">
+            <div className="mt-2 text-center bg-white/70 backdrop-blur-2xl border border-white/90 rounded-2xl px-7 py-3.5 shadow-md">
+              <h3 className="text-base sm:text-lg font-black text-slate-800">
                 Join the GlowCare Clinical Network
               </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
+              <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
                 Multi-stage OCR credential verification & verified doctor credentials
               </p>
             </div>

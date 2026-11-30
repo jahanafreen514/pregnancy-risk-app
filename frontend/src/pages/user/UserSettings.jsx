@@ -71,8 +71,8 @@ export default function UserSettings() {
 
       <UserSidebar />
 
-      <div className="relative z-10 flex-1 px-4 py-5 pt-20 sm:px-6 lg:ml-64 lg:px-8 lg:pt-8 min-h-screen overflow-y-auto">
-        <section className="mx-auto max-w-2xl rounded-3xl border border-white/70 bg-gradient-to-br from-pink-500/10 via-white/80 to-sky-500/10 p-8 shadow-[0_8px_32px_rgba(244,114,182,0.08)] backdrop-blur-2xl">
+      <div className="relative z-10 flex-1 px-4 py-5 pt-20 sm:px-6 lg:ml-64 lg:px-8 xl:px-10 lg:pt-8 min-h-screen overflow-y-auto max-w-[1600px]">
+        <section className="mx-auto max-w-3xl rounded-3xl border border-white/70 bg-gradient-to-br from-pink-500/10 via-white/80 to-sky-500/10 p-8 shadow-[0_8px_32px_rgba(244,114,182,0.08)] backdrop-blur-2xl">
           <div className="flex items-center gap-3.5 mb-6">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white text-xl shadow-md shadow-pink-200">
               <FaCog />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -11,72 +11,75 @@ import { AnimatePresence } from "framer-motion";
 
 import Navbar from "./components/Navbar";
 import DoctorSidebar from "./components/DoctorSidebar";
-
-
-// Public Pages
-import Splash from "./pages/publicPages/Splash";
-import Home from "./pages/publicPages/Home";
-import About from "./pages/publicPages/About";
-import Contact from "./pages/publicPages/Contact";
-
-
-// Auth
-import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register";
-import AdminLogin from "./pages/auth/AdminLogin";
-import DoctorLogin from "./pages/auth/DoctorLogin";
-import DoctorRegister from "./pages/auth/DoctorRegister";
-import ForgotPassword from "./pages/auth/ForgotPassword";
-import VerifyEmail from "./pages/auth/VerifyEmail";
-
-
-// User Pages
-import Dashboard from "./pages/user/Dashboard";
-import PregnancyToolkit from "./pages/user/PregnancyToolkit";
-import Alerts from "./pages/user/Alerts";
-import Symptoms from "./pages/user/Symptoms";
-import Suggestions from "./pages/user/Suggestions";
-import Prediction from "./pages/user/Prediction";
-import Profile from "./pages/user/Profile";
-import EditProfile from "./pages/user/EditProfile";
-import Reports from "./pages/user/Reports";
-import Reminders from "./pages/user/Reminders";
-import Prescriptions from "./pages/user/Prescriptions";
-import UserSettings from "./pages/user/UserSettings";
-
-
-// Extra
-import Appointment from "./pages/extra/Appointment";
-import Doctors from "./pages/extra/Doctors";
-import Starting from "./pages/extra/Starting";
-import OnlineCall from "./pages/extra/OnlineCall";
-import Feedback from "./pages/shared/Feedback";
-
-
-// Admin
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminUsers from "./pages/admin/AdminUsers";
-import AdminAlerts from "./pages/admin/AdminAlerts";
-import AdminFeedback from "./pages/admin/AdminFeedback";
-import AdminReports from "./pages/admin/AdminReports";
-import AdminSettings from "./pages/admin/AdminSettings";
-import AdminDoctors from "./pages/admin/AdminDoctors";
-import DoctorVerification from "./pages/admin/DoctorVerification";
-import AdminSystemStatus from "./pages/admin/AdminSystemStatus";
-
-
-// Doctor
-import DoctorDashboard from "./pages/Doctor/DoctorDashboard";
-import DoctorPatients from "./pages/Doctor/DoctorPatients";
-import DoctorAppointments from "./pages/Doctor/DoctorAppointments";
-import DoctorReports from "./pages/Doctor/DoctorReports";
-import DoctorProfile from "./pages/Doctor/DoctorProfile";
-import DoctorSettings from "./pages/Doctor/DoctorSettings";
-import DoctorPrescriptions from "./pages/Doctor/DoctorPrescriptions";
-import DoctorNotifications from "./pages/Doctor/DoctorNotifications";
-
-
 import "./index.css";
+
+// Public Pages (Lazy Loaded)
+const Splash = lazy(() => import("./pages/publicPages/Splash"));
+const Home = lazy(() => import("./pages/publicPages/Home"));
+const About = lazy(() => import("./pages/publicPages/About"));
+const Contact = lazy(() => import("./pages/publicPages/Contact"));
+
+// Auth Pages (Lazy Loaded)
+const Login = lazy(() => import("./pages/auth/Login"));
+const Register = lazy(() => import("./pages/auth/Register"));
+const AdminLogin = lazy(() => import("./pages/auth/AdminLogin"));
+const DoctorLogin = lazy(() => import("./pages/auth/DoctorLogin"));
+const DoctorRegister = lazy(() => import("./pages/auth/DoctorRegister"));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const VerifyEmail = lazy(() => import("./pages/auth/VerifyEmail"));
+
+// User Pages (Lazy Loaded)
+const Dashboard = lazy(() => import("./pages/user/Dashboard"));
+const PregnancyToolkit = lazy(() => import("./pages/user/PregnancyToolkit"));
+const Alerts = lazy(() => import("./pages/user/Alerts"));
+const Symptoms = lazy(() => import("./pages/user/Symptoms"));
+const Suggestions = lazy(() => import("./pages/user/Suggestions"));
+const Prediction = lazy(() => import("./pages/user/Prediction"));
+const Profile = lazy(() => import("./pages/user/Profile"));
+const EditProfile = lazy(() => import("./pages/user/EditProfile"));
+const Reports = lazy(() => import("./pages/user/Reports"));
+const Reminders = lazy(() => import("./pages/user/Reminders"));
+const Prescriptions = lazy(() => import("./pages/user/Prescriptions"));
+const UserSettings = lazy(() => import("./pages/user/UserSettings"));
+
+// Extra Pages (Lazy Loaded)
+const Appointment = lazy(() => import("./pages/extra/Appointment"));
+const Doctors = lazy(() => import("./pages/extra/Doctors"));
+const Starting = lazy(() => import("./pages/extra/Starting"));
+const OnlineCall = lazy(() => import("./pages/extra/OnlineCall"));
+const Feedback = lazy(() => import("./pages/shared/Feedback"));
+
+// Admin Pages (Lazy Loaded)
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
+const AdminAlerts = lazy(() => import("./pages/admin/AdminAlerts"));
+const AdminFeedback = lazy(() => import("./pages/admin/AdminFeedback"));
+const AdminReports = lazy(() => import("./pages/admin/AdminReports"));
+const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
+const AdminDoctors = lazy(() => import("./pages/admin/AdminDoctors"));
+const DoctorVerification = lazy(() => import("./pages/admin/DoctorVerification"));
+const AdminSystemStatus = lazy(() => import("./pages/admin/AdminSystemStatus"));
+
+// Doctor Pages (Lazy Loaded)
+const DoctorDashboard = lazy(() => import("./pages/Doctor/DoctorDashboard"));
+const DoctorPatients = lazy(() => import("./pages/Doctor/DoctorPatients"));
+const DoctorAppointments = lazy(() => import("./pages/Doctor/DoctorAppointments"));
+const DoctorReports = lazy(() => import("./pages/Doctor/DoctorReports"));
+const DoctorProfile = lazy(() => import("./pages/Doctor/DoctorProfile"));
+const DoctorSettings = lazy(() => import("./pages/Doctor/DoctorSettings"));
+const DoctorPrescriptions = lazy(() => import("./pages/Doctor/DoctorPrescriptions"));
+const DoctorNotifications = lazy(() => import("./pages/Doctor/DoctorNotifications"));
+
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50/50 via-white to-sky-50/50">
+    <div className="relative flex flex-col items-center">
+      <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-sky-400 animate-pulse flex items-center justify-center text-white shadow-lg shadow-pink-200/50">
+        <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+      </div>
+      <p className="mt-3 text-xs font-bold text-slate-500 tracking-wider uppercase">Loading GlowCare...</p>
+    </div>
+  </div>
+);
 
 function RoleRoute({ roles, children }) {
   const user = JSON.parse(localStorage.getItem("currentUser") || "null");
@@ -128,12 +131,11 @@ function AppLayout({ darkMode, setDarkMode }) {
         <AnimatePresence
           mode="wait"
         >
-
-
-          <Routes
-            location={location}
-            key={location.pathname}
-          >
+          <Suspense fallback={<PageLoader />}>
+            <Routes
+              location={location}
+              key={location.pathname}
+            >
 
 
 
@@ -413,9 +415,8 @@ function AppLayout({ darkMode, setDarkMode }) {
 
 
 
-          </Routes>
-
-
+            </Routes>
+          </Suspense>
         </AnimatePresence>
 
 
