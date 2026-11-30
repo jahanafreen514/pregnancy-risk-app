@@ -299,21 +299,21 @@ const Dashboard = () => {
       {/* Frosted Glass Overlay */}
       <div className="absolute inset-0 bg-white/75 backdrop-blur-[2px]"></div>
 
-      {/* Soft Pastel Ambient Blobs */}
-      <div className="absolute top-8 left-12 w-96 h-96 rounded-full bg-emerald-200/25 blur-[120px] pointer-events-none"></div>
-      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] rounded-full bg-pink-200/25 blur-[130px] pointer-events-none"></div>
-      <div className="absolute bottom-10 left-1/3 w-80 h-80 rounded-full bg-sky-200/25 blur-[110px] pointer-events-none"></div>
+      {/* Signature Pastel Pink & Sky Blue Ambient Blobs */}
+      <div className="absolute top-8 left-12 w-96 h-96 rounded-full bg-pink-300/20 blur-[130px] pointer-events-none"></div>
+      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] rounded-full bg-sky-300/20 blur-[130px] pointer-events-none"></div>
+      <div className="absolute bottom-10 left-1/3 w-80 h-80 rounded-full bg-purple-200/15 blur-[120px] pointer-events-none"></div>
 
       {/* SIDEBAR */}
       <UserSidebar />
 
       {/* MAIN CONTENT AREA */}
       <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen">
-        {/* TOP BAR (Reference 1 Top Bar) */}
+        {/* TOP BAR (Reference 1 Top Bar in Pink-Blue Pastel Theme) */}
         <header className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
           {/* Search Pill Input */}
-          <div className="flex items-center gap-3 bg-white/85 backdrop-blur-xl px-4 py-2.5 rounded-full border border-white/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] w-full sm:w-80 group focus-within:ring-2 focus-within:ring-emerald-300 transition-all">
-            <div className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs shadow-sm shadow-emerald-200">
+          <div className="flex items-center gap-3 bg-white/85 backdrop-blur-xl px-4 py-2.5 rounded-full border border-pink-100/80 shadow-[0_4px_20px_rgba(244,114,182,0.05)] w-full sm:w-80 group focus-within:ring-2 focus-within:ring-pink-300 transition-all">
+            <div className="w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-sky-400 flex items-center justify-center text-white text-xs shadow-sm shadow-pink-200">
               <FaSearch />
             </div>
             <input
@@ -331,7 +331,7 @@ const Dashboard = () => {
             <Link
               to="/appointment"
               title="Book appointment or add reminder"
-              className="w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-200/70 hover:scale-105 transition-all duration-300"
+              className="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 hover:from-pink-600 hover:to-sky-500 text-white flex items-center justify-center shadow-md shadow-pink-200/70 hover:scale-105 transition-all duration-300"
             >
               <FaPlus className="text-sm" />
             </Link>
@@ -339,13 +339,13 @@ const Dashboard = () => {
             {/* User Pill */}
             <Link
               to="/profile"
-              className="flex items-center gap-3 bg-white/85 backdrop-blur-xl px-3.5 py-1.5 rounded-full border border-white/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300"
+              className="flex items-center gap-3 bg-white/85 backdrop-blur-xl px-3.5 py-1.5 rounded-full border border-pink-100/70 shadow-[0_4px_20px_rgba(244,114,182,0.05)] hover:shadow-md transition-all duration-300"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 via-teal-300 to-sky-300 flex items-center justify-center text-white font-bold text-xs shadow-sm overflow-hidden">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 via-pink-400 to-sky-400 flex items-center justify-center text-white font-bold text-xs shadow-sm overflow-hidden">
                 {currentUser?.name?.charAt(0).toUpperCase() || "G"}
               </div>
               <div className="text-left pr-2">
-                <p className="text-[10px] text-slate-400 font-medium leading-none">
+                <p className="text-[10px] text-pink-400 font-medium leading-none">
                   Hello!
                 </p>
                 <p className="text-xs font-bold text-slate-800 leading-tight">
@@ -356,14 +356,14 @@ const Dashboard = () => {
           </div>
         </header>
 
-        {/* 3-COLUMN / MODULAR WORKSPACE (Exact Reference 1 Layout) */}
+        {/* 3-COLUMN / MODULAR WORKSPACE (Exact Reference 1 Layout with Pink-Blue Glassmorphism) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* ======================================================== */}
           {/* CENTER / MAIN 2-COLUMN CLUSTER (xl:col-span-8)            */}
           {/* ======================================================== */}
           <div className="xl:col-span-8 space-y-6">
             {/* 1. HEALTH RATE & VITALS OVERVIEW (Reference 1 Main Section) */}
-            <section className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.06)] transition-all duration-300">
+            <section className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-[0_12px_40px_rgba(244,114,182,0.1)] transition-all duration-300">
               {/* Header with Title and Time Filter Pill */}
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div>
@@ -379,14 +379,14 @@ const Dashboard = () => {
                 <div className="relative">
                   <button
                     onClick={() => setIsTimeDropdownOpen(!isTimeDropdownOpen)}
-                    className="flex items-center gap-2 bg-slate-50 hover:bg-slate-100/80 px-4 py-2 rounded-2xl border border-slate-200/80 text-xs font-semibold text-slate-700 transition-all shadow-sm"
+                    className="flex items-center gap-2 bg-pink-50/60 hover:bg-pink-100/60 px-4 py-2 rounded-2xl border border-pink-200/60 text-xs font-semibold text-slate-700 transition-all shadow-sm"
                   >
                     <span>{timeFilter}</span>
-                    <FaChevronDown className="text-[10px] text-slate-400" />
+                    <FaChevronDown className="text-[10px] text-pink-400" />
                   </button>
 
                   {isTimeDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-32 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-pink-100/80 p-1.5 z-30">
+                    <div className="absolute right-0 mt-2 w-32 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-pink-100 p-1.5 z-30">
                       {["Monthly", "Weekly", "Daily"].map((option) => (
                         <button
                           key={option}
@@ -396,7 +396,7 @@ const Dashboard = () => {
                           }}
                           className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                             timeFilter === option
-                              ? "bg-emerald-50 text-emerald-600 font-bold"
+                              ? "bg-gradient-to-r from-pink-50 to-sky-50 text-pink-600 font-bold"
                               : "text-slate-600 hover:bg-slate-50"
                           }`}
                         >
@@ -416,10 +416,12 @@ const Dashboard = () => {
                 <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                   {heartRate}
                 </span>
-                <span className="text-xs font-medium text-slate-400">bpm</span>
+                <span className="text-xs font-medium text-pink-500 font-semibold">
+                  bpm
+                </span>
               </div>
 
-              {/* Smooth Dual-Line Chart (Reference 1 Line Graph) */}
+              {/* Smooth Dual-Line Chart (Pastel Pink and Sky Blue) */}
               <div className="w-full h-56 sm:h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart
@@ -443,11 +445,11 @@ const Dashboard = () => {
                       content={({ active, payload, label }) => {
                         if (active && payload && payload.length) {
                           return (
-                            <div className="bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-slate-100 shadow-md text-xs">
+                            <div className="bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-pink-100 shadow-md text-xs">
                               <p className="font-semibold text-slate-700">
                                 Day {label}
                               </p>
-                              <p className="text-emerald-500 font-bold">
+                              <p className="text-pink-500 font-bold">
                                 Vitals: {payload[0]?.value} bpm
                               </p>
                             </div>
@@ -456,43 +458,43 @@ const Dashboard = () => {
                         return null;
                       }}
                     />
-                    {/* Primary Line (Soft pastel emerald/mint) */}
+                    {/* Primary Line (Signature Pastel Pink) */}
                     <Line
                       type="monotone"
                       dataKey="heart"
-                      stroke="#10b981"
-                      strokeWidth={2.5}
+                      stroke="#f472b6"
+                      strokeWidth={3}
                       dot={false}
-                      activeDot={{ r: 5, fill: "#10b981", stroke: "#fff" }}
+                      activeDot={{ r: 5, fill: "#f472b6", stroke: "#fff" }}
                     />
-                    {/* Secondary Line (Soft pastel lime/mint from reference) */}
+                    {/* Secondary Line (Signature Pastel Sky Blue) */}
                     <Line
                       type="monotone"
                       dataKey="secondary"
-                      stroke="#86efac"
-                      strokeWidth={2}
+                      stroke="#38bdf8"
+                      strokeWidth={2.5}
                       dot={false}
-                      activeDot={{ r: 4, fill: "#86efac" }}
+                      activeDot={{ r: 4, fill: "#38bdf8" }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
             </section>
 
-            {/* 2. LOWER SUB-CARDS ROW (Reference 1: Sleep Analysis + Weight Gauge) */}
+            {/* 2. LOWER SUB-CARDS ROW (Reference 1: Sleep Analysis + Weight Gauge in Pink-Blue Theme) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Card A: Sleep Analysis / Rest Bars (Reference 1) */}
-              <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300">
+              {/* Card A: Sleep Analysis / Rest Bars */}
+              <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-md transition-all duration-300">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-bold text-slate-800">
                     Sleep Analysis
                   </h3>
-                  <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                  <span className="text-[11px] font-semibold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full border border-pink-100">
                     7.8 hrs avg
                   </span>
                 </div>
 
-                {/* 4 Vertical Pastel Bars (Reference 1 style) */}
+                {/* 4 Vertical Pastel Bars */}
                 <div className="flex items-end justify-around h-36 pt-4 pb-1 px-4">
                   {[
                     { day: "01", height: "70%", val: "7.0h", active: false },
@@ -504,17 +506,17 @@ const Dashboard = () => {
                       key={index}
                       className="flex flex-col items-center gap-2 group cursor-pointer"
                     >
-                      <div className="relative w-8 sm:w-9 bg-slate-100 rounded-t-xl h-28 flex items-end overflow-hidden">
+                      <div className="relative w-8 sm:w-9 bg-slate-100/80 rounded-t-xl h-28 flex items-end overflow-hidden">
                         <div
                           style={{ height: bar.height }}
                           className={`w-full rounded-t-xl transition-all duration-700 ${
                             bar.active
-                              ? "bg-gradient-to-t from-emerald-500 to-emerald-400 shadow-sm"
-                              : "bg-gradient-to-t from-emerald-400/80 to-emerald-300/80 group-hover:from-emerald-400 group-hover:to-emerald-300"
+                              ? "bg-gradient-to-t from-pink-500 via-pink-400 to-sky-400 shadow-sm"
+                              : "bg-gradient-to-t from-sky-400/80 to-sky-300/80 group-hover:from-sky-400 group-hover:to-pink-300"
                           }`}
                         ></div>
                       </div>
-                      <span className="text-[11px] font-semibold text-slate-400 group-hover:text-slate-700">
+                      <span className="text-[11px] font-semibold text-slate-400 group-hover:text-pink-500">
                         {bar.day}
                       </span>
                     </div>
@@ -522,15 +524,15 @@ const Dashboard = () => {
                 </div>
               </div>
 
-              {/* Card B: Weight Gauge Arc (Reference 1) */}
-              <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+              {/* Card B: Weight Gauge Arc in Pink-Blue Pastel */}
+              <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-800">Weight</h3>
                   <div className="flex items-baseline gap-1 mt-1">
                     <span className="text-3xl font-extrabold text-slate-900">
                       {currentWeight}
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-pink-500">
                       kg
                     </span>
                   </div>
@@ -552,7 +554,7 @@ const Dashboard = () => {
                     <path
                       d="M 15 80 A 65 65 0 0 1 145 80"
                       fill="none"
-                      stroke="url(#weightPastelGradient)"
+                      stroke="url(#weightPinkBlueGradient)"
                       strokeWidth="14"
                       strokeLinecap="round"
                       strokeDasharray="204"
@@ -560,24 +562,24 @@ const Dashboard = () => {
                     />
                     <defs>
                       <linearGradient
-                        id="weightPastelGradient"
+                        id="weightPinkBlueGradient"
                         x1="0%"
                         y1="0%"
                         x2="100%"
                         y2="0%"
                       >
-                        <stop offset="0%" stopColor="#10b981" />
-                        <stop offset="100%" stopColor="#86efac" />
+                        <stop offset="0%" stopColor="#f472b6" />
+                        <stop offset="100%" stopColor="#38bdf8" />
                       </linearGradient>
                     </defs>
-                    {/* Gauge Needle */}
-                    <circle cx="80" cy="80" r="5" fill="#10b981" />
+                    {/* Gauge Needle in Pink */}
+                    <circle cx="80" cy="80" r="5" fill="#f472b6" />
                     <line
                       x1="80"
                       y1="80"
                       x2="80"
                       y2="30"
-                      stroke="#10b981"
+                      stroke="#f472b6"
                       strokeWidth="3.5"
                       strokeLinecap="round"
                     />
@@ -586,7 +588,7 @@ const Dashboard = () => {
 
                 <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-100">
                   <span>Trimester Benchmark</span>
-                  <span className="font-semibold text-emerald-600">
+                  <span className="font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-100">
                     Optimal Range
                   </span>
                 </div>
@@ -597,7 +599,7 @@ const Dashboard = () => {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {/* Blood Pressure */}
               <div className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow transition-all">
-                <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm mb-2">
+                <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm mb-2 border border-sky-100">
                   <FaTint />
                 </div>
                 <p className="text-[11px] font-medium text-slate-400">
@@ -612,7 +614,7 @@ const Dashboard = () => {
 
               {/* Baby Growth */}
               <div className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow transition-all">
-                <div className="w-8 h-8 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center text-sm mb-2">
+                <div className="w-8 h-8 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center text-sm mb-2 border border-pink-100">
                   <FaBaby />
                 </div>
                 <p className="text-[11px] font-medium text-slate-400">
@@ -626,7 +628,7 @@ const Dashboard = () => {
               {/* Water Intake with Quick Buttons */}
               <div className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow transition-all">
                 <div className="flex items-center justify-between mb-2">
-                  <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm">
+                  <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-sm border border-sky-100">
                     <FaTint />
                   </div>
                   <div className="flex items-center gap-1">
@@ -660,7 +662,7 @@ const Dashboard = () => {
                 to="/reminders"
                 className="bg-white/80 backdrop-blur-xl p-4 rounded-2xl border border-white/80 shadow-sm hover:shadow hover:scale-[1.02] transition-all block"
               >
-                <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center text-sm mb-2">
+                <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center text-sm mb-2 border border-purple-100">
                   <FaBell />
                 </div>
                 <p className="text-[11px] font-medium text-slate-400">
@@ -676,10 +678,10 @@ const Dashboard = () => {
             </div>
 
             {/* 4. ML HEALTH ASSESSMENT COMPANION CARD */}
-            <section className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.03)] overflow-hidden relative">
+            <section className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] overflow-hidden relative">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-8 space-y-4">
-                  <div className="inline-flex items-center gap-2 bg-pink-50/80 border border-pink-200/50 px-3.5 py-1.5 rounded-full text-xs font-bold text-pink-600">
+                  <div className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-50 to-sky-50 border border-pink-200/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-pink-600">
                     <FaShieldAlt className="text-pink-500" />
                     <span>ML Risk Assessment</span>
                   </div>
@@ -713,7 +715,7 @@ const Dashboard = () => {
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <Link
                       to="/prediction"
-                      className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-emerald-200/50 hover:scale-105 transition-all"
+                      className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 hover:from-pink-600 hover:to-sky-500 text-white font-semibold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-pink-200/60 hover:scale-105 transition-all"
                     >
                       <span>View Prediction</span>
                       <FaArrowRight className="text-[10px]" />
@@ -721,7 +723,7 @@ const Dashboard = () => {
 
                     <Link
                       to="/profile"
-                      className="inline-flex items-center gap-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs px-4 py-2.5 rounded-xl border border-slate-200/70 transition-all"
+                      className="inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-600 font-semibold text-xs px-4 py-2.5 rounded-xl border border-sky-200/70 transition-all"
                     >
                       <span>View Profile</span>
                     </Link>
@@ -740,21 +742,21 @@ const Dashboard = () => {
           </div>
 
           {/* ======================================================== */}
-          {/* RIGHT COLUMN: DOCTOR APPOINTMENT CARD (Exact Reference 1)  */}
+          {/* RIGHT COLUMN: DOCTOR APPOINTMENT CARD (Pink-Blue Theme)   */}
           {/* ======================================================== */}
           <aside className="xl:col-span-4 space-y-6">
-            <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.03)] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
-              {/* Subtle Pastel Ambient Blob in card corner */}
-              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-emerald-100/50 blur-3xl pointer-events-none"></div>
+            <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/90 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+              {/* Subtle Pink-Blue Ambient Blob */}
+              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-pink-200/30 blur-3xl pointer-events-none"></div>
 
-              {/* CARD TITLE (Reference 1: DOCTOR APPOINTMENT) */}
-              <h2 className="text-xs font-extrabold tracking-wider text-slate-800 uppercase mb-4">
+              {/* CARD TITLE */}
+              <h2 className="text-xs font-extrabold tracking-wider bg-gradient-to-r from-pink-500 to-sky-500 bg-clip-text text-transparent uppercase mb-4">
                 Doctor Appointment
               </h2>
 
-              {/* Search Doctor Pill (Reference 1) */}
-              <div className="flex items-center gap-2 bg-slate-50/90 rounded-full px-4 py-2 border border-slate-200/60 shadow-inner mb-6 group focus-within:ring-2 focus-within:ring-emerald-300 transition-all">
-                <div className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white text-[10px]">
+              {/* Search Doctor Pill */}
+              <div className="flex items-center gap-2 bg-slate-50/90 rounded-full px-4 py-2 border border-pink-100 shadow-inner mb-6 group focus-within:ring-2 focus-within:ring-pink-300 transition-all">
+                <div className="w-5 h-5 rounded-full bg-gradient-to-r from-pink-500 to-sky-400 flex items-center justify-center text-white text-[10px] shadow-sm">
                   <FaSearch />
                 </div>
                 <input
@@ -766,13 +768,13 @@ const Dashboard = () => {
                 />
               </div>
 
-              {/* Select Date Section (Reference 1 Mini Calendar) */}
+              {/* Select Date Section */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-semibold text-slate-700">
                     Select date
                   </span>
-                  <span className="text-[11px] font-bold text-slate-400">
+                  <span className="text-[11px] font-bold text-pink-500 bg-pink-50 px-2 py-0.5 rounded-full border border-pink-100">
                     {now.toLocaleString("default", { month: "short" })}{" "}
                     {now.getFullYear()}
                   </span>
@@ -798,10 +800,10 @@ const Dashboard = () => {
                         onClick={() => setSelectedDate(item.day)}
                         className={`h-8 w-8 mx-auto rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-200 ${
                           isSelected
-                            ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-200"
+                            ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white font-bold shadow-md shadow-pink-200"
                             : item.isToday
-                            ? "border border-emerald-400 text-emerald-600 font-bold"
-                            : "text-slate-600 hover:bg-slate-100"
+                            ? "border border-pink-400 text-pink-600 font-bold"
+                            : "text-slate-600 hover:bg-pink-50 hover:text-pink-600"
                         }`}
                       >
                         {item.day}
@@ -811,7 +813,7 @@ const Dashboard = () => {
                 </div>
               </div>
 
-              {/* Select Time Section (Reference 1: 10:00 AM, 3:00 PM, 7:00 PM) */}
+              {/* Select Time Section */}
               <div className="mb-6">
                 <span className="block text-xs font-semibold text-slate-700 mb-2.5">
                   Select time
@@ -825,8 +827,8 @@ const Dashboard = () => {
                         onClick={() => setSelectedTime(slot)}
                         className={`py-2 px-1 text-center rounded-xl text-xs font-bold transition-all duration-200 ${
                           isSelected
-                            ? "bg-emerald-500 text-white shadow-md shadow-emerald-200/60"
-                            : "bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/50"
+                            ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-md shadow-pink-200/60"
+                            : "bg-slate-50 text-slate-600 hover:bg-pink-50 hover:text-pink-600 border border-slate-200/50"
                         }`}
                       >
                         {slot}
@@ -836,17 +838,17 @@ const Dashboard = () => {
                 </div>
               </div>
 
-              {/* Action Button: Make Appointment (Reference 1) */}
+              {/* Action Button: Make Appointment in Pink-Blue Gradient */}
               <button
                 onClick={handleMakeAppointment}
-                className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold text-sm tracking-wide shadow-md shadow-emerald-200 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 hover:from-pink-600 hover:to-sky-500 active:scale-[0.98] text-white font-bold text-sm tracking-wide shadow-md shadow-pink-200/70 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <span>Make Appointment</span>
               </button>
 
               {/* Feedback Notice */}
               {appointmentBookedNotice && (
-                <div className="mt-3 p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs text-center font-semibold animate-pulse">
+                <div className="mt-3 p-2.5 rounded-xl bg-pink-50 text-pink-700 border border-pink-200 text-xs text-center font-semibold animate-pulse">
                   {appointmentBookedNotice}
                 </div>
               )}
@@ -871,16 +873,16 @@ const Dashboard = () => {
                 </div>
 
                 {upcomingApp ? (
-                  <div className="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-100 text-left">
+                  <div className="bg-gradient-to-r from-pink-50/60 to-sky-50/60 p-3.5 rounded-2xl border border-pink-100/70 text-left">
                     <p className="font-bold text-slate-800 text-xs">
                       {upcomingApp.doctor || "Consultant Gynecologist"}
                     </p>
                     <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-500">
                       <span className="flex items-center gap-1">
-                        <FaClock className="text-emerald-500 text-[10px]" />
+                        <FaClock className="text-pink-500 text-[10px]" />
                         {upcomingApp.date}
                       </span>
-                      <span className="font-semibold text-emerald-600">
+                      <span className="font-semibold text-pink-600 bg-white/70 px-2 py-0.5 rounded-full border border-pink-100">
                         {upcomingApp.time}
                       </span>
                     </div>
@@ -899,19 +901,19 @@ const Dashboard = () => {
                 <h3 className="text-xs font-bold text-slate-800">
                   Health Score
                 </h3>
-                <span className="text-xs font-extrabold text-emerald-600">
+                <span className="text-xs font-extrabold text-pink-500">
                   {healthScore}%
                 </span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                 <div
-                  className="h-2 rounded-full bg-emerald-500 transition-all duration-1000"
+                  className="h-2 rounded-full bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 transition-all duration-1000"
                   style={{ width: `${healthScore}%` }}
                 ></div>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2">
                 <span>Vitals sync</span>
-                <span className="font-semibold text-slate-600">Active</span>
+                <span className="font-semibold text-sky-600">Active</span>
               </div>
             </div>
           </aside>
