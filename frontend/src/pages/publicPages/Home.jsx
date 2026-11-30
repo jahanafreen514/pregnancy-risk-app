@@ -194,7 +194,7 @@ const Home = () => {
 
                       <div>
                         <h3 className="text-xl font-black text-slate-800">
-                          Deep Learning OCR Verification
+                          OCR Verification by Experts
                         </h3>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                           Automated 5-stage screening validating medical council registration numbers, qualifications, and certificates.
