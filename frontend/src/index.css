@@ -151,7 +151,6 @@ body.dark {
   animation: float 4s ease-in-out infinite;
 }
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0px);
@@ -164,4 +163,54 @@ body.dark {
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Shiny Text Animation */
+@keyframes shiny {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.shiny-text {
+  animation: shiny 4s linear infinite;
+}
+
+/* Gradient Flow Animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradientMove 5s ease infinite;
 }

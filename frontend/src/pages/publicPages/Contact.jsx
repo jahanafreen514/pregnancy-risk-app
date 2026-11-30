@@ -20,6 +20,10 @@ import {
 import bg from "../../assets/images/bg.png";
 import { apiUrl } from "../../config/runtime";
 
+// React Bits
+import GradientText from "../../components/reactbits/GradientText";
+import SpotlightCard from "../../components/reactbits/SpotlightCard";
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -59,14 +63,14 @@ const Contact = () => {
     if (!formData.subject.trim()) errors.subject = "Subject is required";
     if (!formData.message.trim()) errors.message = "Message is required";
     if (formData.message.length < 10) errors.message = "Message must be at least 10 characters";
-    
+
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) {
       return;
     }
@@ -82,7 +86,10 @@ const Contact = () => {
         body: JSON.stringify(formData),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Unable to send your message.");
+      if (!response.ok)
+        throw new Error(
+          typeof data.detail === "string" ? data.detail : "Unable to send your message."
+        );
       setSuccess(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (requestError) {
@@ -126,10 +133,10 @@ const Contact = () => {
 
   const socialLinks = [
     { icon: <FaWhatsapp />, name: "WhatsApp", color: "from-green-400 to-green-600", link: "#" },
-    { icon: <FaTwitter />, name: "Twitter", color: "from-blue-400 to-blue-600", link: "#" },
-    { icon: <FaFacebook />, name: "Facebook", color: "from-blue-600 to-blue-800", link: "#" },
-    { icon: <FaInstagram />, name: "Instagram", color: "from-pink-400 to-orange-400", link: "#" },
-    { icon: <FaLinkedin />, name: "LinkedIn", color: "from-blue-500 to-blue-700", link: "#" },
+    { icon: <FaTwitter />, name: "Twitter", color: "from-sky-400 to-blue-500", link: "#" },
+    { icon: <FaFacebook />, name: "Facebook", color: "from-blue-600 to-indigo-600", link: "#" },
+    { icon: <FaInstagram />, name: "Instagram", color: "from-pink-500 to-purple-600", link: "#" },
+    { icon: <FaLinkedin />, name: "LinkedIn", color: "from-blue-500 to-sky-600", link: "#" },
   ];
 
   return (
@@ -139,70 +146,75 @@ const Contact = () => {
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Glass Overlay */}
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+      {/* Background Overlay */}
+      <div className="absolute inset-0 bg-white/65 backdrop-blur-[2px]"></div>
 
       {/* Floating Blobs */}
-      <div className="pointer-events-none absolute top-0 left-0 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-pink-300 blur-[100px] sm:blur-[140px] opacity-20 animate-pulse"></div>
+      <div className="pointer-events-none absolute top-12 left-8 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-pink-400/20 blur-[130px] animate-pulse"></div>
       <div
-        className="pointer-events-none absolute bottom-0 right-0 w-80 sm:w-[500px] h-80 sm:h-[500px] rounded-full bg-sky-300 blur-[100px] sm:blur-[150px] opacity-20 animate-pulse"
+        className="pointer-events-none absolute bottom-12 right-8 w-80 sm:w-[500px] h-80 sm:h-[500px] rounded-full bg-sky-400/20 blur-[140px] animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-pink-200 blur-[90px] sm:blur-[120px] opacity-10 animate-pulse"
+        className="pointer-events-none absolute top-1/2 left-1/2 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-purple-400/15 blur-[120px] animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-12">
         {/* Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-10 sm:mb-12">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-pink-300 blur-2xl opacity-60 animate-pulse"></div>
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 via-pink-400 to-sky-400 flex items-center justify-center shadow-2xl animate-float">
+              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center shadow-2xl animate-float">
                 <FaHeadset className="text-white text-3xl animate-pulse" />
               </div>
             </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-pink-500 to-sky-500 bg-clip-text text-transparent">
-            Contact Us
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-800">
+            Contact{" "}
+            <GradientText colors={["#ec4899", "#a855f7", "#38bdf8"]}>
+              GlowCare
+            </GradientText>
           </h1>
-          <p className="text-gray-500 text-lg mt-3">
-            We'd love to hear from you. Reach out to us anytime.
+          <p className="text-slate-600 text-lg mt-3">
+            We'd love to hear from you. Reach out to our medical & technical support team anytime.
           </p>
         </div>
 
         {/* Contact Grid */}
-        <div className="grid lg:grid-cols-5 gap-6">
-          {/* Left - Contact Info */}
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid lg:grid-cols-5 gap-6 sm:gap-8">
+          {/* Left - Contact Info (2 Cols) */}
+          <div className="lg:col-span-2 space-y-5">
             {contactInfo.map((item, index) => (
-              <div
+              <SpotlightCard
                 key={index}
-                className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 border border-white/70 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1"
+                className="p-5 sm:p-6 border border-white/80 hover:shadow-2xl transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-100 to-sky-100 flex items-center justify-center text-pink-500 text-xl flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-100 to-purple-100 flex items-center justify-center text-pink-500 text-xl shadow-sm flex-shrink-0">
                     {item.icon}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">{item.title}</h3>
-                    <p className="text-gray-600 text-sm">{item.info}</p>
-                    <p className="text-gray-400 text-xs mt-1">{item.subInfo}</p>
+                    <h3 className="font-bold text-slate-800 text-base">{item.title}</h3>
+                    <p className="text-slate-700 text-sm font-semibold mt-0.5">{item.info}</p>
+                    <p className="text-slate-400 text-xs mt-0.5">{item.subInfo}</p>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
 
-            {/* Social Links */}
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 border border-white/70 shadow-xl">
-              <h3 className="font-semibold text-gray-800 mb-4">Connect With Us</h3>
+            {/* Social Links Card */}
+            <div className="bg-white/75 backdrop-blur-2xl rounded-3xl p-6 border border-white/80 shadow-xl">
+              <h3 className="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">
+                Connect With Us
+              </h3>
               <div className="flex flex-wrap gap-3">
                 {socialLinks.map((social, index) => (
                   <a
                     key={index}
                     href={social.link}
-                    className={`w-12 h-12 rounded-full bg-gradient-to-r ${social.color} flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg`}
+                    className={`w-11 h-11 rounded-2xl bg-gradient-to-r ${social.color} flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all duration-300 shadow-md`}
                     aria-label={social.name}
                   >
                     {social.icon}
@@ -211,53 +223,55 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Quick Response */}
-            <div className="bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 rounded-3xl p-6 text-white shadow-xl">
-              <div className="flex items-center gap-3">
-                <FaCheckCircle className="text-2xl" />
+            {/* Quick Response Banner */}
+            <div className="bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 rounded-3xl p-6 text-white shadow-xl">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl">
+                  <FaCheckCircle />
+                </div>
                 <div>
-                  <h4 className="font-bold">Quick Response</h4>
-                  <p className="text-sm opacity-90">We usually respond within 24 hours</p>
+                  <h4 className="font-extrabold text-base">Quick Response Priority</h4>
+                  <p className="text-xs text-white/90 mt-0.5">We typically respond within 24 business hours</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right - Contact Form */}
+          {/* Right - Contact Form (3 Cols) */}
           <div className="lg:col-span-3">
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-8 border border-white/70 shadow-xl hover:shadow-2xl transition-all duration-500">
-              <h2 className="text-2xl font-bold text-gray-800 mb-2">Send Us a Message</h2>
-              <p className="text-gray-500 text-sm mb-6">
-                Have questions? We're here to help you.
+            <div className="bg-white/75 backdrop-blur-2xl rounded-[32px] p-6 sm:p-10 border border-white/80 shadow-2xl">
+              <h2 className="text-2xl font-bold text-slate-800 mb-1">Send Us a Message</h2>
+              <p className="text-slate-500 text-sm mb-6">
+                Have clinical or technical questions? We are here to support your pregnancy journey.
               </p>
 
               {/* Success Message */}
               {success && (
-                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-2xl flex items-center gap-3 text-green-600 animate-fadeIn">
-                  <FaCheckCircle className="text-xl flex-shrink-0" />
+                <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 text-emerald-700 animate-fadeIn">
+                  <FaCheckCircle className="text-xl flex-shrink-0 text-emerald-500" />
                   <div>
-                    <span className="font-medium">Message sent successfully!</span>
-                    <p className="text-sm text-green-500">We'll get back to you soon.</p>
+                    <span className="font-bold text-sm">Message sent successfully!</span>
+                    <p className="text-xs text-emerald-600 mt-0.5">We will get back to you shortly.</p>
                   </div>
                 </div>
               )}
 
               {/* Error Message */}
               {error && (
-                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center gap-3 text-red-600 animate-fadeIn">
-                  <FaTimesCircle className="text-xl flex-shrink-0" />
-                  <span className="font-medium">{error}</span>
+                <div className="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-center gap-3 text-rose-700 animate-fadeIn">
+                  <FaTimesCircle className="text-xl flex-shrink-0 text-rose-500" />
+                  <span className="font-semibold text-sm">{error}</span>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Full Name *
                   </label>
                   <div className="relative group">
-                    <FaUser className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition-colors" />
+                    <FaUser className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-pink-500 transition-colors" />
                     <input
                       type="text"
                       name="name"
@@ -265,22 +279,22 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Enter your full name"
                       className={`w-full rounded-2xl border ${
-                        formErrors.name ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'
-                      } bg-white/90 pl-12 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-sky-300 focus:ring-4 focus:ring-sky-100 hover:shadow-lg`}
+                        formErrors.name ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
+                      } bg-white/90 pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200`}
                     />
                   </div>
                   {formErrors.name && (
-                    <p className="text-red-500 text-xs mt-1">{formErrors.name}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.name}</p>
                   )}
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Email Address *
                   </label>
                   <div className="relative group">
-                    <FaEnvelope className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition-colors" />
+                    <FaEnvelope className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-pink-500 transition-colors" />
                     <input
                       type="email"
                       name="email"
@@ -288,41 +302,41 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Enter your email address"
                       className={`w-full rounded-2xl border ${
-                        formErrors.email ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'
-                      } bg-white/90 pl-12 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-sky-300 focus:ring-4 focus:ring-sky-100 hover:shadow-lg`}
+                        formErrors.email ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
+                      } bg-white/90 pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200`}
                     />
                   </div>
                   {formErrors.email && (
-                    <p className="text-red-500 text-xs mt-1">{formErrors.email}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.email}</p>
                   )}
                 </div>
 
                 {/* Subject */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Subject *
                   </label>
                   <div className="relative group">
-                    <FaMailBulk className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition-colors" />
+                    <FaMailBulk className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-pink-500 transition-colors" />
                     <input
                       type="text"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="What is this about?"
+                      placeholder="What is this regarding?"
                       className={`w-full rounded-2xl border ${
-                        formErrors.subject ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'
-                      } bg-white/90 pl-12 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-sky-300 focus:ring-4 focus:ring-sky-100 hover:shadow-lg`}
+                        formErrors.subject ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
+                      } bg-white/90 pl-11 pr-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200`}
                     />
                   </div>
                   {formErrors.subject && (
-                    <p className="text-red-500 text-xs mt-1">{formErrors.subject}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.subject}</p>
                   )}
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Message *
                   </label>
                   <div className="relative group">
@@ -331,17 +345,21 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Write your message here..."
-                      rows="5"
+                      rows="4"
                       className={`w-full rounded-2xl border ${
-                        formErrors.message ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'
-                      } bg-white/90 px-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-sky-300 focus:ring-4 focus:ring-sky-100 hover:shadow-lg resize-none`}
+                        formErrors.message ? "border-red-400 ring-2 ring-red-100" : "border-slate-200"
+                      } bg-white/90 px-4 py-3.5 text-sm outline-none transition-all duration-300 focus:border-pink-400 focus:ring-4 focus:ring-pink-100/60 hover:border-pink-200 resize-none`}
                     />
                   </div>
                   {formErrors.message && (
-                    <p className="text-red-500 text-xs mt-1">{formErrors.message}</p>
+                    <p className="text-rose-500 text-xs mt-1 font-semibold">{formErrors.message}</p>
                   )}
                   <div className="flex justify-end mt-1">
-                    <span className={`text-xs ${formData.message.length >= 10 ? 'text-green-500' : 'text-gray-400'}`}>
+                    <span
+                      className={`text-xs ${
+                        formData.message.length >= 10 ? "text-emerald-500" : "text-slate-400"
+                      }`}
+                    >
                       {formData.message.length}/10+ characters
                     </span>
                   </div>
@@ -351,35 +369,35 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 py-4 text-base font-bold text-white shadow-xl hover:shadow-pink-300/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                  className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 py-4 text-base font-bold text-white shadow-xl hover:shadow-pink-300 hover:scale-[1.02] active:scale-95 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                 >
                   {isLoading ? (
                     <>
-                      <FaSpinner className="animate-spin" />
-                      Sending...
+                      <FaSpinner className="animate-spin text-lg" />
+                      <span>Sending Message...</span>
                     </>
                   ) : (
                     <>
-                      Send Message
+                      <span>Send Message</span>
                       <FaPaperPlane />
                     </>
                   )}
                 </button>
 
-                {/* Trust Badge */}
-                <div className="flex items-center justify-center gap-4 text-xs text-gray-400 mt-4">
-                  <span className="flex items-center gap-1">
-                    <FaCheckCircle className="text-green-400" />
-                    Secure
+                {/* Trust Badges */}
+                <div className="flex items-center justify-center gap-4 text-xs text-slate-400 mt-4">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <FaCheckCircle className="text-emerald-500" />
+                    HIPAA / Secure
                   </span>
-                  <span className="w-px h-3 bg-gray-200"></span>
-                  <span className="flex items-center gap-1">
-                    <FaCheckCircle className="text-green-400" />
-                    Encrypted
+                  <span className="w-px h-3 bg-slate-300"></span>
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <FaCheckCircle className="text-emerald-500" />
+                    256-bit Encrypted
                   </span>
-                  <span className="w-px h-3 bg-gray-200"></span>
-                  <span className="flex items-center gap-1">
-                    <FaCheckCircle className="text-green-400" />
+                  <span className="w-px h-3 bg-slate-300"></span>
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <FaCheckCircle className="text-emerald-500" />
                     Privacy Protected
                   </span>
                 </div>
@@ -389,27 +407,10 @@ const Contact = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-8 text-center text-sm text-gray-400 border-t border-pink-100/50 pt-6">
+        <div className="mt-12 text-center text-sm text-slate-400 border-t border-pink-100/60 pt-6">
           <p>© 2026 GlowCare — Safe Pregnancy, Smart Monitoring 🤰</p>
         </div>
       </div>
-
-      <style >{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(-10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
-        }
-      `}</style>
     </div>
   );
 };

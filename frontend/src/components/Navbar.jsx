@@ -48,32 +48,33 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop Navigation - Only Home, About, Contact */}
+        {/* Desktop Navigation - Home, About, Contact + Action Pill */}
         <div className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => {
-            const isActive = location.pathname === link.path;
-            return (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative px-4 py-2 font-semibold transition-all duration-300 group ${
-                  isActive
-                    ? "text-transparent bg-gradient-to-r from-pink-500 to-sky-400 bg-clip-text"
-                    : "text-gray-600 hover:text-pink-500"
-                }`}
-              >
-                <span className="relative z-10">{link.label}</span>
-                
-                {/* Active Indicator */}
-                {isActive && (
-                  <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-pink-500 to-sky-400 rounded-full"></span>
-                )}
-                
-                {/* Hover Effect */}
-                <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-pink-500/0 to-sky-400/0 group-hover:from-pink-500/5 group-hover:to-sky-400/5 transition-all duration-300 -z-10"></span>
-              </Link>
-            );
-          })}
+          <div className="flex items-center gap-2 p-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/80 shadow-sm">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`relative px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 ${
+                    isActive
+                      ? "bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 text-white shadow-md"
+                      : "text-slate-600 hover:text-pink-600 hover:bg-pink-50/50"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+
+          <Link
+            to="/starting"
+            className="px-5 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 text-white font-bold text-sm shadow-md hover:shadow-pink-300 hover:scale-105 active:scale-95 transition-all"
+          >
+            Get Started
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
