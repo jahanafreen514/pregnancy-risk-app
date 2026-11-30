@@ -14,15 +14,9 @@ import {
   FaCheckCircle,
   FaTimesCircle,
   FaUserPlus,
-  FaBaby,
-  FaStethoscope,
-  FaChartLine,
-  FaUsers,
-  FaRobot,
-  FaHeart,
-  FaBell,
 } from "react-icons/fa";
 import bg from "../../assets/images/bg.png";
+import motherCutout from "../../assets/images/mother-cutout.png";
 import CountryCodeSelector from "../../components/CountryCodeSelector";
 
 const Register = () => {
@@ -169,124 +163,51 @@ const handleSubmit = async (e) => {
       ></div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-8 items-stretch min-h-[80vh]">
-          {/* LEFT PANEL - EXACTLY LIKE LOGIN PAGE */}
-          <div className="hidden lg:flex flex-col justify-center space-y-4 pr-4">
-                      {/* Brand */}
-                      <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center shadow-xl">
-                          <FaHeartbeat className="text-white text-2xl animate-pulse" />
-                        </div>
-                        <div>
-                          <h1 className="text-3xl font-extrabold bg-gradient-to-r from-pink-500 to-sky-400 bg-clip-text text-transparent">
-                            GlowCare
-                          </h1>
-                          <p className="text-sm text-gray-500">Maternal Health Platform</p>
-                        </div>
-                      </div>
-          
-                      {/* Description */}
-                      <p className="text-gray-600 text-base leading-relaxed">
-                        Predict pregnancy risks, track symptoms, manage medications,
-                        monitor fetal wellbeing and assist mothers throughout pregnancy
-                        with our intelligent ML-powered platform.
-                      </p>
-          
-                      {/* Features */}
-                      <div className="grid grid-cols-3 gap-4">
-                        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-4 text-center border border-pink-100/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mx-auto mb-2">
-                            <FaRobot className="text-pink-500 text-xl" />
-                          </div>
-                          <h4 className="text-sm font-semibold text-gray-800">Risk Prediction</h4>
-                          <p className="text-xs text-gray-500 mt-1">ML-powered analysis</p>
-                        </div>
-                        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-4 text-center border border-pink-100/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-sky-100 to-sky-200 flex items-center justify-center mx-auto mb-2">
-                            <FaHeart className="text-sky-500 text-xl" />
-                          </div>
-                          <h4 className="text-sm font-semibold text-gray-800">Health Monitoring</h4>
-                          <p className="text-xs text-gray-500 mt-1">Real-time tracking</p>
-                        </div>
-                        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-4 text-center border border-pink-100/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center mx-auto mb-2">
-                            <FaBell className="text-red-500 text-xl" />
-                          </div>
-                          <h4 className="text-sm font-semibold text-gray-800">Emergency Alerts</h4>
-                          <p className="text-xs text-gray-500 mt-1">Instant notifications</p>
-                        </div>
-                      </div>
-          
-                      {/* Trust Badges */}
-                      <div className="flex items-center justify-center gap-6 text-xs text-gray-400 bg-white/50 backdrop-blur-sm rounded-2xl py-3 px-6 border border-pink-100/50">
-                        <span className="flex items-center gap-1.5">
-                          <FaShieldAlt className="text-pink-400" />
-                          HIPAA Compliant
-                        </span>
-                        <span className="w-px h-5 bg-gray-200"></span>
-                        <span className="flex items-center gap-1.5">
-                          <FaCheckCircle className="text-green-400" />
-                          Encrypted Data
-                        </span>
-                        <span className="w-px h-5 bg-gray-200"></span>
-                        <span className="flex items-center gap-1.5">
-                          <FaUsers className="text-pink-400" />
-                          Trusted Platform
-                        </span>
-                      </div>
-          
-                      {/* Explanation Cards */}
-                      <div className="space-y-3">
-                        <div className="bg-white/70 backdrop-blur-sm rounded-xl p-3 border border-pink-100/50 hover:shadow-md hover:translate-x-1 transition-all duration-300">
-                          <div className="flex items-start gap-3">
-                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                              <FaBaby className="text-pink-500 text-sm" />
-                            </div>
-                            <div>
-                              <h4 className="text-sm font-semibold text-gray-800">Track Baby's Growth</h4>
-                              <p className="text-xs text-gray-500 leading-relaxed mt-0.5">
-                                Monitor fetal development and track important milestones throughout your pregnancy journey.
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-          
-                        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-3 border-pink-100/50 hover:shadow-md hover:translate-x-1 transition-all duration-300">
-                          <div className="flex items-start gap-3">
-                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-100 to-sky-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                              <FaStethoscope className="text-sky-500 text-sm" />
-                            </div>
-                            <div>
-                              <h4 className="text-sm font-semibold text-gray-800">Symptom Tracking</h4>
-                              <p className="text-xs text-gray-500 leading-relaxed mt-0.5">
-                                Log and monitor pregnancy symptoms to identify patterns and share with your healthcare provider.
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-          
-                        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-4 border border-pink-100/50 hover:shadow-md hover:translate-x-1 transition-all duration-300">
-                          <div className="flex items-start gap-3">
-                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                              <FaChartLine className="text-purple-500 text-sm" />
-                            </div>
-                            <div>
-                              <h4 className="text-sm font-semibold text-gray-800">ML-Powered Insights</h4>
-                              <p className="text-xs text-gray-500 leading-relaxed mt-0.5">
-                                Get intelligent predictions and personalized recommendations based on your health data.
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-          
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[80vh]">
+          {/* LEFT PANEL - Mother Cutout (Matching Reference Design) */}
+          <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center relative select-none">
+            {/* Top Brand Link */}
+            <div className="self-start mb-4">
+              <Link
+                to="/starting"
+                className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-md hover:bg-white transition-all text-xs font-bold text-slate-700 hover:text-pink-600"
+              >
+                <span className="text-sm font-bold group-hover:-translate-x-1 transition-transform">
+                  ←
+                </span>
+                <span>Role Selection</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <span className="text-rose-600 font-extrabold">Mother Portal</span>
+              </Link>
+            </div>
 
-          {/* RIGHT PANEL - Register Card (Same structure as Login) */}
-          <div className="flex justify-center lg:justify-end items-stretch">
-            <div className="relative w-full max-w-md flex items-center">
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-pink-300 via-pink-200 to-sky-300 blur-xl opacity-60 animate-pulse"></div>
-              <div className="relative bg-white/80 backdrop-blur-2xl rounded-2xl border border-white/70 shadow-2xl p-6 hover:shadow-pink-300/20 transition-all duration-500 w-full">
+            {/* Glowing Ambient Halo Behind Cutout */}
+            <div className="relative w-full flex items-center justify-center py-4">
+              <div className="absolute w-[360px] h-[360px] rounded-full bg-gradient-to-tr from-pink-300/40 via-rose-300/30 to-sky-300/40 blur-3xl pointer-events-none animate-pulse"></div>
+
+              <img
+                src={motherCutout}
+                alt="Expecting Mother"
+                className="relative z-10 max-h-[500px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 animate-float"
+              />
+            </div>
+
+            {/* Caption Badge */}
+            <div className="mt-3 text-center bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl px-6 py-3 shadow-sm">
+              <h3 className="text-base font-black text-slate-800">
+                Safe Motherhood & Fetal Care
+              </h3>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                Join thousands of mothers tracking pregnancy milestones safely
+              </p>
+            </div>
+          </div>
+
+          {/* RIGHT PANEL - Register Card */}
+          <div className="lg:col-span-7 flex justify-center items-center">
+            <div className="relative w-full max-w-lg">
+              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-pink-300 via-pink-200 to-sky-300 blur-2xl opacity-60 animate-pulse"></div>
+              <div className="relative bg-white/85 backdrop-blur-3xl rounded-[32px] border-2 border-white/90 shadow-2xl p-6 sm:p-8 hover:shadow-pink-300/20 transition-all duration-500 w-full">
                 
                 <div className="flex justify-center mb-3">
                   <div className="relative">

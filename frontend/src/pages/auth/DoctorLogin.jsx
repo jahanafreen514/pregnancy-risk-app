@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { saveToken } from "../../services/authService";
 import {
-  FaHeartbeat,
   FaEnvelope,
   FaLock,
   FaEye,
@@ -12,13 +11,9 @@ import {
   FaCheckCircle,
   FaTimesCircle,
   FaUserMd,
-  FaStethoscope,
-  FaHospital,
-  FaUsers,
-  FaCalendarAlt,
-  FaChartLine,
 } from "react-icons/fa";
 import bg from "../../assets/images/bg.png";
+import doctorCutout from "../../assets/images/doctor-cutout.png";
 import { apiUrl } from "../../config/runtime";
 
 const DoctorLogin = () => {
@@ -121,89 +116,51 @@ const DoctorLogin = () => {
       ></div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-8 items-stretch min-h-[80vh]">
-          {/* LEFT PANEL */}
-          <div className="hidden lg:flex flex-col justify-between space-y-4 h-full">
-            <div className="flex items-center gap-4 flexa-shrink-0">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center shadow-xl">
-                <FaHeartbeat className="text-white text-3xl animate-pulse" />
-              </div>
-              <div>
-                <h1 className="text-3xl font-extrabold bg-gradient-to-r from-pink-500 to-sky-400 bg-clip-text text-transparent">
-                  Doctor Portal
-                </h1>
-                <p className="text-sm text-gray-500">GlowCare Management</p>
-              </div>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[80vh]">
+          {/* LEFT PANEL - Doctor Cutout (Matching Reference Design) */}
+          <div className="hidden lg:flex lg:col-span-6 flex-col items-center justify-center relative select-none">
+            {/* Top Brand Link */}
+            <div className="self-start mb-4">
+              <Link
+                to="/starting"
+                className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-md hover:bg-white transition-all text-xs font-bold text-slate-700 hover:text-emerald-700"
+              >
+                <span className="text-sm font-bold group-hover:-translate-x-1 transition-transform">
+                  ←
+                </span>
+                <span>Role Selection</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span className="text-emerald-700 font-extrabold">Doctor Portal</span>
+              </Link>
             </div>
 
-            <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 border border-pink-100/50 shadow-lg flex-1 flex flex-col justify-center">
-              <h3 className="text-sm font-semibold text-gray-800 flex items-center gap-2 mb-4">
-                <FaStethoscope className="text-pink-500" />
-                Doctor Access
+            {/* Glowing Ambient Halo Behind Cutout */}
+            <div className="relative w-full flex items-center justify-center py-4">
+              <div className="absolute w-[360px] h-[360px] rounded-full bg-gradient-to-tr from-emerald-300/40 via-teal-300/30 to-sky-300/40 blur-3xl pointer-events-none animate-pulse"></div>
+
+              <img
+                src={doctorCutout}
+                alt="Doctor Healthcare Specialist"
+                className="relative z-10 max-h-[500px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 animate-float"
+              />
+            </div>
+
+            {/* Caption Badge */}
+            <div className="mt-3 text-center bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl px-6 py-3 shadow-sm">
+              <h3 className="text-base font-black text-slate-800">
+                Clinical Excellence & Patient Care
               </h3>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3 text-sm text-gray-600">
-                  <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <FaUsers className="text-pink-500 text-sm" />
-                  </div>
-                  <div>
-                    <span className="font-medium text-gray-700">Patient Management</span>
-                    <p className="text-xs text-gray-500 mt-0.5">View and manage all patient records</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 text-sm text-gray-600">
-                  <div className="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <FaCalendarAlt className="text-sky-500 text-sm" />
-                  </div>
-                  <div>
-                    <span className="font-medium text-gray-700">Appointment Management</span>
-                    <p className="text-xs text-gray-500 mt-0.5">Schedule and manage patient appointments</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 text-sm text-gray-600">
-                  <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <FaChartLine className="text-purple-500 text-sm" />
-                  </div>
-                  <div>
-                    <span className="font-medium text-gray-700">Health Monitoring</span>
-                    <p className="text-xs text-gray-500 mt-0.5">Track patient health and pregnancy progress</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 text-sm text-gray-600">
-                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <FaHospital className="text-green-500 text-sm" />
-                  </div>
-                  <div>
-                    <span className="font-medium text-gray-700">Medical Reports</span>
-                    <p className="text-xs text-gray-500 mt-0.5">View AI-powered pregnancy risk reports</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-xs text-gray-400 bg-white/50 backdrop-blur-sm rounded-2xl py-3 px-6 border border-pink-100/50 flex-shrink-0">
-              <span className="flex items-center gap-1.5">
-                <FaShieldAlt className="text-pink-400" />
-                Doctor Only
-              </span>
-              <span className="w-px h-5 bg-gray-200"></span>
-              <span className="flex items-center gap-1.5">
-                <FaCheckCircle className="text-green-400" />
-                Secure Access
-              </span>
-              <span className="w-px h-5 bg-gray-200"></span>
-              <span className="flex items-center gap-1.5">
-                <FaUserMd className="text-purple-400" />
-                Medical Professional
-              </span>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                Monitor patient records, review ML risk predictions & manage appointments
+              </p>
             </div>
           </div>
 
           {/* RIGHT PANEL - Doctor Login Card */}
-          <div className="flex justify-center lg:justify-end items-stretch">
-            <div className="relative w-full max-w-md flex items-center">
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-pink-300 via-pink-200 to-sky-300 blur-2xl opacity-70 animate-pulse"></div>
-              <div className="relative bg-white/80 backdrop-blur-2xl rounded-3xl border border-white/70 shadow-2xl p-8 hover:shadow-pink-300/20 transition-all duration-500 w-full">
+          <div className="lg:col-span-6 flex justify-center items-center">
+            <div className="relative w-full max-w-md">
+              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 blur-2xl opacity-60 animate-pulse"></div>
+              <div className="relative bg-white/85 backdrop-blur-3xl rounded-[32px] border-2 border-white/90 shadow-2xl p-6 sm:p-8 hover:shadow-emerald-300/30 transition-all duration-500 w-full">
                 
                 <div className="flex justify-center mb-3">
                   <div className="relative">

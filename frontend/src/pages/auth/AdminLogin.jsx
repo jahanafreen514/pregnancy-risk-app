@@ -2,23 +2,18 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { saveToken } from "../../services/authService";
 import {
-FaHeartbeat,
-FaEnvelope,
-FaLock,
-FaEye,
-FaEyeSlash,
-FaArrowRight,
-FaShieldAlt,
-FaCheckCircle,
-FaTimesCircle,
-FaUserMd,
-FaUserCog,
-FaUsers,
-FaDatabase,
-FaChartLine,
-FaBell,
+  FaEnvelope,
+  FaLock,
+  FaEye,
+  FaEyeSlash,
+  FaArrowRight,
+  FaShieldAlt,
+  FaCheckCircle,
+  FaTimesCircle,
+  FaUserMd,
 } from "react-icons/fa";
 import bg from "../../assets/images/bg.png";
+import adminCutout from "../../assets/images/admin-cutout.png";
 import { apiUrl } from "../../config/runtime";
 
 const API_URL = apiUrl();
@@ -253,447 +248,51 @@ backgroundImage: `url(${bg})`,
     mx-auto
   ">
 
-    <div className="
-      grid
-      lg:grid-cols-2
-      gap-8
-      items-stretch
-      min-h-[80vh]
-    ">
-
-      {/* LEFT PANEL */}
-
-      <div className="
-        hidden
-        lg:flex
-        flex-col
-        justify-between
-        space-y-4
-        h-full
-      ">
-
-        <div className="
-          flex
-          items-center
-          gap-4
-          flex-shrink-0
-        ">
-
-          <div className="
-            w-16
-            h-16
-            rounded-full
-            bg-gradient-to-br
-            from-pink-500
-            to-sky-400
-            flex
-            items-center
-            justify-center
-            shadow-xl
-          ">
-
-            <FaHeartbeat
-              className="
-                text-white
-                text-3xl
-                animate-pulse
-              "
-            />
-
-          </div>
-
-          <div>
-
-            <h1 className="
-              text-3xl
-              font-extrabold
-              bg-gradient-to-r
-              from-pink-500
-              to-sky-400
-              bg-clip-text
-              text-transparent
-            ">
-              Admin Portal
-            </h1>
-
-            <p className="
-              text-sm
-              text-gray-500
-            ">
-              GlowCare Management
-            </p>
-
-          </div>
-
+    <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[80vh]">
+      {/* LEFT PANEL - Admin Cutout Character (Inspired by Reference Design) */}
+      <div className="hidden lg:flex lg:col-span-6 flex-col items-center justify-center relative select-none">
+        {/* Top Brand Link */}
+        <div className="self-start mb-4">
+          <Link
+            to="/starting"
+            className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-md hover:bg-white transition-all text-xs font-bold text-slate-700 hover:text-rose-600"
+          >
+            <span className="text-sm font-bold group-hover:-translate-x-1 transition-transform">
+              ←
+            </span>
+            <span>Role Selection</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+            <span className="text-rose-600 font-extrabold">Admin Portal</span>
+          </Link>
         </div>
 
-        <div className="
-          bg-white/70
-          backdrop-blur-sm
-          rounded-2xl
-          p-6
-          border
-          border-pink-100/50
-          shadow-lg
-          flex-1
-          flex
-          flex-col
-          justify-center
-        ">
+        {/* Glowing Ambient Halo Behind Cutout */}
+        <div className="relative w-full flex items-center justify-center py-4">
+          <div className="absolute w-[360px] h-[360px] rounded-full bg-gradient-to-tr from-rose-300/40 via-purple-300/30 to-sky-300/40 blur-3xl pointer-events-none animate-pulse"></div>
 
-          <h3 className="
-            text-sm
-            font-semibold
-            text-gray-800
-            flex
-            items-center
-            gap-2
-            mb-4
-          ">
+          <img
+            src={adminCutout}
+            alt="System Administrator"
+            className="relative z-10 max-h-[500px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 animate-float"
+          />
+        </div>
 
-            <FaShieldAlt
-              className="
-                text-pink-500
-              "
-            />
-
-            Admin Access
-
+        {/* Caption Badge */}
+        <div className="mt-3 text-center bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl px-6 py-3 shadow-sm">
+          <h3 className="text-base font-black text-slate-800">
+            Platform Governance & Administration
           </h3>
-
-          <div className="
-            space-y-4
-          ">
-
-            <div className="
-              flex
-              items-start
-              gap-3
-              text-sm
-              text-gray-600
-            ">
-
-              <div className="
-                w-8
-                h-8
-                rounded-full
-                bg-pink-100
-                flex
-                items-center
-                justify-center
-                flex-shrink-0
-                mt-0.5
-              ">
-
-                <FaUsers
-                  className="
-                    text-pink-500
-                    text-sm
-                  "
-                />
-
-              </div>
-
-              <div>
-
-                <span className="
-                  font-medium
-                  text-gray-700
-                ">
-                  User Management
-                </span>
-
-                <p className="
-                  text-xs
-                  text-gray-500
-                  mt-0.5
-                ">
-                  Manage all users and patients across the platform
-                </p>
-
-              </div>
-
-            </div>
-
-            <div className="
-              flex
-              items-start
-              gap-3
-              text-sm
-              text-gray-600
-            ">
-
-              <div className="
-                w-8
-                h-8
-                rounded-full
-                bg-sky-100
-                flex
-                items-center
-                justify-center
-                flex-shrink-0
-                mt-0.5
-              ">
-
-                <FaDatabase
-                  className="
-                    text-sky-500
-                    text-sm
-                  "
-                />
-
-              </div>
-
-              <div>
-
-                <span className="
-                  font-medium
-                  text-gray-700
-                ">
-                  Data Management
-                </span>
-
-                <p className="
-                  text-xs
-                  text-gray-500
-                  mt-0.5
-                ">
-                  Access and manage all health records securely
-                </p>
-
-              </div>
-
-            </div>
-
-            <div className="
-              flex
-              items-start
-              gap-3
-              text-sm
-              text-gray-600
-            ">
-
-              <div className="
-                w-8
-                h-8
-                rounded-full
-                bg-purple-100
-                flex
-                items-center
-                justify-center
-                flex-shrink-0
-                mt-0.5
-              ">
-
-                <FaChartLine
-                  className="
-                    text-purple-500
-                    text-sm
-                  "
-                />
-
-              </div>
-
-              <div>
-
-                <span className="
-                  font-medium
-                  text-gray-700
-                ">
-                  Analytics & Reports
-                </span>
-
-                <p className="
-                  text-xs
-                  text-gray-500
-                  mt-0.5
-                ">
-                  View platform analytics and generate reports
-                </p>
-
-              </div>
-
-            </div>
-
-            <div className="
-              flex
-              items-start
-              gap-3
-              text-sm
-              text-gray-600
-            ">
-
-              <div className="
-                w-8
-                h-8
-                rounded-full
-                bg-green-100
-                flex
-                items-center
-                justify-center
-                flex-shrink-0
-                mt-0.5
-              ">
-
-                <FaBell
-                  className="
-                    text-green-500
-                    text-sm
-                  "
-                />
-
-              </div>
-
-              <div>
-
-                <span className="
-                  font-medium
-                  text-gray-700
-                ">
-                  Alert Management
-                </span>
-
-                <p className="
-                  text-xs
-                  text-gray-500
-                  mt-0.5
-                ">
-                  Monitor and manage all system alerts
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
+          <p className="text-xs text-slate-500 font-medium mt-0.5">
+            Doctor verification triage, compliance management & system analytics
+          </p>
         </div>
-
-        <div className="
-          flex
-          items-center
-          justify-center
-          gap-6
-          text-xs
-          text-gray-400
-          bg-white/50
-          backdrop-blur-sm
-          rounded-2xl
-          py-3
-          px-6
-          border
-          border-pink-100/50
-          flex-shrink-0
-        ">
-
-          <span className="
-            flex
-            items-center
-            gap-1.5
-          ">
-
-            <FaShieldAlt
-              className="
-                text-pink-400
-              "
-            />
-
-            Admin Only
-
-          </span>
-
-          <span className="
-            w-px
-            h-5
-            bg-gray-200
-          " />
-
-          <span className="
-            flex
-            items-center
-            gap-1.5
-          ">
-
-            <FaCheckCircle
-              className="
-                text-green-400
-              "
-            />
-
-            Secure Access
-
-          </span>
-
-          <span className="
-            w-px
-            h-5
-            bg-gray-200
-          " />
-
-          <span className="
-            flex
-            items-center
-            gap-1.5
-          ">
-
-            <FaUserCog
-              className="
-                text-purple-400
-              "
-            />
-
-            Full Control
-
-          </span>
-
-        </div>
-
       </div>
 
-      {/* RIGHT PANEL */}
-
-      <div className="
-        flex
-        justify-center
-        lg:justify-end
-        items-stretch
-      ">
-
-        <div className="
-          relative
-          w-full
-          max-w-md
-          flex
-          items-center
-        ">
-
-          <div className="
-            absolute
-            -inset-1
-            rounded-3xl
-            bg-gradient-to-r
-            from-pink-300
-            via-pink-200
-            to-sky-300
-            blur-2xl
-            opacity-70
-            animate-pulse
-          " />
-
-          <div className="
-            relative
-            bg-white/80
-            backdrop-blur-2xl
-            rounded-3xl
-            border
-            border-white/70
-            shadow-2xl
-            p-8
-            hover:shadow-pink-300/20
-            transition-all
-            duration-500
-            w-full
-          ">
+      {/* RIGHT PANEL - Admin Login Card */}
+      <div className="lg:col-span-6 flex justify-center items-center">
+        <div className="relative w-full max-w-md">
+          <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-rose-300 via-pink-200 to-sky-300 blur-2xl opacity-60 animate-pulse"></div>
+          <div className="relative bg-white/85 backdrop-blur-3xl rounded-[32px] border-2 border-white/90 shadow-2xl p-6 sm:p-8 hover:shadow-rose-300/30 transition-all duration-500 w-full">
 
             <div className="
               flex
