@@ -56,7 +56,7 @@ function Appointments() {
       localStorage.getItem("currentUser")
     );
 
-    if(currentUser){
+    if (currentUser) {
       setUser(currentUser);
     }
 
@@ -65,7 +65,7 @@ function Appointments() {
   }, []);
 
   // Fetch only admin approved doctors
-  const fetchVerifiedDoctors = async() => {
+  const fetchVerifiedDoctors = async () => {
     try {
       const response = await fetch(
         apiUrl("/doctors/verified")
@@ -92,7 +92,7 @@ function Appointments() {
       }));
 
       setDoctors(formattedDoctors);
-    } catch(error) {
+    } catch (error) {
       console.log("Verified doctor fetch error:", error);
     } finally {
       setLoading(false);
@@ -142,97 +142,97 @@ function Appointments() {
 
   // Submit booking request to API
   const submitBookingRequest = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!bookingForm.date || !bookingForm.time) {
-    alert("Please select date and time");
-    return;
-  }
+    if (!bookingForm.date || !bookingForm.time) {
+      alert("Please select date and time");
+      return;
+    }
 
-  // Access token is stored separately
-  const token = localStorage.getItem("token");
+    // Access token is stored separately
+    const token = localStorage.getItem("token");
 
-  if (!token) {
-    alert("Your login session was not found. Please login again.");
-    window.location.href = "/login";
-    return;
-  }
+    if (!token) {
+      alert("Your login session was not found. Please login again.");
+      window.location.href = "/login";
+      return;
+    }
 
-  if (!selectedDoctor?.id) {
-    alert("Doctor information is missing.");
-    return;
-  }
+    if (!selectedDoctor?.id) {
+      alert("Doctor information is missing.");
+      return;
+    }
 
-  try {
-    const scheduledDate = new Date(
-      `${bookingForm.date}T${bookingForm.time}`
-    );
+    try {
+      const scheduledDate = new Date(
+        `${bookingForm.date}T${bookingForm.time}`
+      );
 
-    const response = await fetch(
-      `${API_URL}/appointments`,
-      {
-        method: "POST",
+      const response = await fetch(
+        `${API_URL}/appointments`,
+        {
+          method: "POST",
 
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
 
-        body: JSON.stringify({
-          // Use doctor ID from verified doctors API
-          doctor_id:
-            selectedDoctor.user_id ||
-            selectedDoctor.id,
+          body: JSON.stringify({
+            // Use doctor ID from verified doctors API
+            doctor_id:
+              selectedDoctor.user_id ||
+              selectedDoctor.id,
 
-          scheduled_for:
-            scheduledDate.toISOString(),
+            scheduled_for:
+              scheduledDate.toISOString(),
 
-          reason:
-            bookingForm.notes || null,
-          appointment_type: bookingForm.type === "online" ? "online" : "in_person",
-        }),
+            reason:
+              bookingForm.notes || null,
+            appointment_type: bookingForm.type === "online" ? "online" : "in_person",
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error(
+          "Appointment API error:",
+          data
+        );
+
+        throw new Error(
+          data.detail ||
+          "Appointment booking failed"
+        );
       }
-    );
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error(
-        "Appointment API error:",
+      console.log(
+        "Appointment created:",
         data
       );
 
-      throw new Error(
-        data.detail ||
-        "Appointment booking failed"
+      alert(
+        "Appointment request sent successfully"
+      );
+
+      closeBookingForm();
+      loadMyAppointments();
+
+    } catch (error) {
+
+      console.error(
+        "Appointment error:",
+        error
+      );
+
+      alert(
+        error.message ||
+        "Unable to book appointment"
       );
     }
-
-    console.log(
-      "Appointment created:",
-      data
-    );
-
-    alert(
-      "Appointment request sent successfully"
-    );
-
-    closeBookingForm();
-    loadMyAppointments();
-
-  } catch (error) {
-
-    console.error(
-      "Appointment error:",
-      error
-    );
-
-    alert(
-      error.message ||
-      "Unable to book appointment"
-    );
-  }
-};
+  };
 
   // Cancel appointment (user)
   const cancelAppointment = async (requestId) => {
@@ -258,7 +258,7 @@ function Appointments() {
   };
 
   const getStatusIcon = (status) => {
-    switch(status) {
+    switch (status) {
       case "pending": return "⏳";
       case "accepted": return "✅";
       case "rejected": return "❌";
@@ -361,7 +361,7 @@ function Appointments() {
         {userAppointments.length > 0 && (
           <div className="bg-white/80 backdrop-blur-2xl rounded-3xl shadow-xl border border-white/70 p-6 mb-6">
             <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <FaCalendarCheck className="text-pink-500"/>
+              <FaCalendarCheck className="text-pink-500" />
               My Appointments
             </h3>
 
@@ -387,17 +387,17 @@ function Appointments() {
 
                       <div className="flex flex-wrap gap-4 mt-2 text-sm text-gray-500">
                         <span className="flex items-center gap-1">
-                          <FaCalendarAlt className="text-pink-400"/>
+                          <FaCalendarAlt className="text-pink-400" />
                           {appt.date}
                         </span>
                         <span className="flex items-center gap-1">
-                          <FaClock className="text-pink-400"/>
+                          <FaClock className="text-pink-400" />
                           {appt.time}
                         </span>
                         <span className="flex items-center gap-1">
                           {appt.type === "online"
-                            ? <FaVideo className="text-sky-400"/>
-                            : <FaHospital className="text-purple-400"/>
+                            ? <FaVideo className="text-sky-400" />
+                            : <FaHospital className="text-purple-400" />
                           }
                           {appt.type === "online" ? "Online" : "In-Person"}
                         </span>
@@ -415,13 +415,13 @@ function Appointments() {
                         onClick={() => cancelAppointment(appt.id)}
                         className="text-red-500 hover:text-red-700 text-sm font-medium flex items-center gap-1"
                       >
-                        <FaTrash/>
+                        <FaTrash />
                         Cancel
                       </button>
                     )}
 
                     {appt.status === "accepted" && (
-                      appt.type === "online" ? <Link to={`/call/${appt.id}`} className="rounded bg-[#25D366] px-3 py-2 text-sm font-medium text-white">Open WhatsApp</Link> : <span className="text-green-600 text-sm font-medium flex items-center gap-1"><FaCheck/>Confirmed</span>
+                      appt.type === "online" ? <Link to={`/call/${appt.id}`} className="rounded bg-[#25D366] px-3 py-2 text-sm font-medium text-white">Open WhatsApp</Link> : <span className="text-green-600 text-sm font-medium flex items-center gap-1"><FaCheck />Confirmed</span>
                     )}
                   </div>
                 </div>
@@ -443,7 +443,7 @@ function Appointments() {
 
           {doctors.length === 0 ? (
             <div className="text-center py-10">
-              <FaUserMd className="mx-auto text-4xl text-gray-300"/>
+              <FaUserMd className="mx-auto text-4xl text-gray-300" />
               <p className="text-gray-500 mt-3">
                 No verified doctors available
               </p>
@@ -461,7 +461,7 @@ function Appointments() {
             </div>
           )}
         </div>
-         
+
         {/* Footer */}
         <div className="mt-8 text-center text-sm text-gray-400 border-t border-pink-100/50 pt-6">
           <p>© 2026 GlowCare — Safe Pregnancy, Smart Monitoring 🤰</p>
@@ -472,9 +472,9 @@ function Appointments() {
       {showBookingForm && selectedDoctor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md">
           <div className="bg-white/95 backdrop-blur-2xl rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl border border-white relative space-y-4 max-h-[90vh] overflow-y-auto">
-            
-            <button 
-              onClick={closeBookingForm} 
+
+            <button
+              onClick={closeBookingForm}
               className="absolute top-4 right-4 text-gray-400 hover:text-pink-500 transition-colors p-2"
             >
               <FaTimes className="text-lg" />
@@ -496,7 +496,7 @@ function Appointments() {
                   <input
                     type="text"
                     value={bookingForm.patientName}
-                    onChange={(e) => setBookingForm({...bookingForm, patientName: e.target.value})}
+                    onChange={(e) => setBookingForm({ ...bookingForm, patientName: e.target.value })}
                     className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-2.5 text-sm outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
                     required
                   />
@@ -506,7 +506,7 @@ function Appointments() {
                   <input
                     type="email"
                     value={bookingForm.patientEmail}
-                    onChange={(e) => setBookingForm({...bookingForm, patientEmail: e.target.value})}
+                    onChange={(e) => setBookingForm({ ...bookingForm, patientEmail: e.target.value })}
                     className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-2.5 text-sm outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
                     required
                   />
@@ -519,7 +519,7 @@ function Appointments() {
                   <input
                     type="date"
                     value={bookingForm.date}
-                    onChange={(e) => setBookingForm({...bookingForm, date: e.target.value})}
+                    onChange={(e) => setBookingForm({ ...bookingForm, date: e.target.value })}
                     className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-2.5 text-sm outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
                     required
                   />
@@ -529,7 +529,7 @@ function Appointments() {
                   <input
                     type="time"
                     value={bookingForm.time}
-                    onChange={(e) => setBookingForm({...bookingForm, time: e.target.value})}
+                    onChange={(e) => setBookingForm({ ...bookingForm, time: e.target.value })}
                     className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-2.5 text-sm outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
                     required
                   />
@@ -540,7 +540,7 @@ function Appointments() {
                 <label className="block text-xs font-medium text-gray-700 mb-1">Appointment Type</label>
                 <select
                   value={bookingForm.type}
-                  onChange={(e) => setBookingForm({...bookingForm, type: e.target.value})}
+                  onChange={(e) => setBookingForm({ ...bookingForm, type: e.target.value })}
                   className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-2.5 text-sm outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
                 >
                   <option value="in-person">In-Person Visit</option>
@@ -552,7 +552,7 @@ function Appointments() {
                 <label className="block text-xs font-medium text-gray-700 mb-1">Additional Notes</label>
                 <textarea
                   value={bookingForm.notes}
-                  onChange={(e) => setBookingForm({...bookingForm, notes: e.target.value})}
+                  onChange={(e) => setBookingForm({ ...bookingForm, notes: e.target.value })}
                   rows="3"
                   placeholder="Any special requests or notes..."
                   className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-2.5 text-sm outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 resize-none"
@@ -587,11 +587,10 @@ function Appointments() {
 const NavItem = ({ label, icon, to, active }) => (
   <Link
     to={to}
-    className={`flex items-center gap-3 p-3 rounded-xl transition-all duration-300 ${
-      active
-        ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
-        : "hover:bg-pink-100 text-gray-700 hover:translate-x-2"
-    }`}
+    className={`flex items-center gap-3 p-3 rounded-xl transition-all duration-300 ${active
+      ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
+      : "hover:bg-pink-100 text-gray-700 hover:translate-x-2"
+      }`}
   >
     {icon}
     <span className="text-sm font-medium">{label}</span>
@@ -644,7 +643,7 @@ const DoctorCard = ({ doctor, onBook, userEmail }) => {
           <div
             className={`${doctor.badgeBg} w-14 h-14 rounded-2xl flex items-center justify-center text-xl shrink-0 group-hover:rotate-6 group-hover:scale-105 transition-all duration-500 shadow-md`}
           >
-            <FaUserMd/>
+            <FaUserMd />
           </div>
 
           <div className="flex-1">
@@ -665,25 +664,25 @@ const DoctorCard = ({ doctor, onBook, userEmail }) => {
 
             <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-xs text-gray-600">
               <div className="flex items-center gap-1.5">
-                <FaHospital className="text-pink-400"/>
+                <FaHospital className="text-pink-400" />
                 <span className="font-medium">{doctor.hospitalName}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <FaCheckCircle className="text-sky-500"/>
+                <FaCheckCircle className="text-sky-500" />
                 <span className="font-medium">{doctor.experience}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <FaMapMarkerAlt className="text-purple-400"/>
+                <FaMapMarkerAlt className="text-purple-400" />
                 <span className="font-medium">{doctor.location}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <FaClock className="text-pink-400"/>
+                <FaClock className="text-pink-400" />
                 <span className="font-medium">{doctor.availability}</span>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 mt-3 text-amber-500 text-xs font-bold">
-              <FaStar/>
+              <FaStar />
               <span>{doctor.rating}</span>
               <span className="text-gray-400 font-normal">
                 ({doctor.reviews} patient reviews)
@@ -697,13 +696,12 @@ const DoctorCard = ({ doctor, onBook, userEmail }) => {
           <button
             onClick={onBook}
             disabled={hasPendingRequest()}
-            className={`w-full xl:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-xs shadow-md transition-all duration-300 ${
-              hasPendingRequest()
-                ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
-                : "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-pink-200/70 hover:scale-105"
-            }`}
+            className={`w-full xl:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-xs shadow-md transition-all duration-300 ${hasPendingRequest()
+              ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+              : "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-pink-200/70 hover:scale-105"
+              }`}
           >
-            <FaCalendarCheck/>
+            <FaCalendarCheck />
             {hasPendingRequest() ? "Consultation Pending" : "Schedule Consultation"}
           </button>
         </div>

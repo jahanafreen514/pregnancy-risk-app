@@ -1,4 +1,5 @@
 {
+  "buildCommand": "cross-env CI=false react-scripts build",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

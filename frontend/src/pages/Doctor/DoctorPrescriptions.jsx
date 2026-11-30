@@ -35,15 +35,15 @@ import bg from "../../assets/images/bg.png";
 
 const EMPTY_FORM = {
 
-  patientId:"",
-  patientName:"",
-  patientEmail:"",
-  medicine:"",
-  dosage:"",
-  frequency:"",
-  timing:"",
-  instructions:"",
-  status:"active"
+  patientId: "",
+  patientName: "",
+  patientEmail: "",
+  medicine: "",
+  dosage: "",
+  frequency: "",
+  timing: "",
+  instructions: "",
+  status: "active"
 
 };
 
@@ -60,7 +60,7 @@ const DoctorPrescriptions = () => {
 
 
 
-  const [doctor,setDoctor] =
+  const [doctor, setDoctor] =
     useState(null);
 
 
@@ -120,189 +120,189 @@ const DoctorPrescriptions = () => {
   ] = useState(false);
 
 
-const getAuthToken = () => {
+  const getAuthToken = () => {
 
-  const stored =
-    localStorage.getItem("currentUser");
-
-
-  if(!stored){
-    console.log("No currentUser found");
-    return "";
-  }
+    const stored =
+      localStorage.getItem("currentUser");
 
 
-  const user =
-    JSON.parse(stored);
+    if (!stored) {
+      console.log("No currentUser found");
+      return "";
+    }
 
 
-  console.log(
-    "CURRENT USER TOKEN:",
-    user
-  );
+    const user =
+      JSON.parse(stored);
 
 
-  return localStorage.getItem("token") || localStorage.getItem("access_token") || user.token || user.access_token || "";
+    console.log(
+      "CURRENT USER TOKEN:",
+      user
+    );
 
-};
+
+    return localStorage.getItem("token") || localStorage.getItem("access_token") || user.token || user.access_token || "";
+
+  };
 
 
   const loadPrescriptions = useCallback(async () => {
 
-  try {
+    try {
 
-    setLoading(true);
+      setLoading(true);
 
-    const token = getAuthToken();
+      const token = getAuthToken();
 
-console.log(
-  "Prescription token found:",
-  Boolean(token)
-);
+      console.log(
+        "Prescription token found:",
+        Boolean(token)
+      );
 
-if (!token) {
-  console.error(
-    "No authentication token found. Please login again."
-  );
+      if (!token) {
+        console.error(
+          "No authentication token found. Please login again."
+        );
 
-  setPrescriptions([]);
-  return;
-}
+        setPrescriptions([]);
+        return;
+      }
 
-    const response = await fetch(
-  `${API_URL}/prescriptions/`,
-  {
-    method: "GET",
+      const response = await fetch(
+        `${API_URL}/prescriptions/`,
+        {
+          method: "GET",
 
-    headers: {
-      Authorization:
-`Bearer ${getAuthToken()}`,
-      Accept: "application/json",
-    },
-  }
-);
-    const data = await response.json();
+          headers: {
+            Authorization:
+              `Bearer ${getAuthToken()}`,
+            Accept: "application/json",
+          },
+        }
+      );
+      const data = await response.json();
 
-    console.log(
-      "PRESCRIPTION RESPONSE:",
-      response.status,
-      data
-    );
+      console.log(
+        "PRESCRIPTION RESPONSE:",
+        response.status,
+        data
+      );
 
-    if (!response.ok) {
+      if (!response.ok) {
 
-      throw new Error(
-        data?.detail ||
-        "Failed to fetch prescriptions"
+        throw new Error(
+          data?.detail ||
+          "Failed to fetch prescriptions"
+        );
+
+      }
+
+      const list =
+        Array.isArray(data)
+          ? data
+          : Array.isArray(data.data)
+            ? data.data
+            : Array.isArray(data.prescriptions)
+              ? data.prescriptions
+              : [];
+
+      console.log(
+        "BACKEND PRESCRIPTION LIST:",
+        list
+      );
+
+      const formatted = list.map((item) => ({
+
+        _id:
+          item._id ||
+          item.id ||
+          item.prescription_id ||
+          "",
+
+        patientId:
+          item.patient_id ||
+          item.patientId ||
+          "",
+
+        patientName:
+          item.patient_name ||
+          item.patientName ||
+          "",
+
+        patientEmail:
+          item.patient_email ||
+          item.patientEmail ||
+          "",
+
+        medicine:
+          item.medicine ||
+          item.medication ||
+          "",
+
+        dosage:
+          item.dosage ||
+          "",
+
+        frequency:
+          item.frequency ||
+          "",
+
+        timing:
+          item.timing ||
+          item.duration ||
+          "",
+
+        instructions:
+          item.instructions ||
+          "",
+
+        status:
+          item.status ||
+          "active",
+
+        createdAt:
+          item.created_at ||
+          item.createdAt ||
+          ""
+
+      }));
+
+      console.log(
+        "FINAL FORMATTED PRESCRIPTIONS:",
+        formatted
+      );
+
+      setPrescriptions(
+        formatted
       );
 
     }
 
-    const list =
-      Array.isArray(data)
-        ? data
-        : Array.isArray(data.data)
-          ? data.data
-          : Array.isArray(data.prescriptions)
-            ? data.prescriptions
-            : [];
+    catch (error) {
 
-    console.log(
-      "BACKEND PRESCRIPTION LIST:",
-      list
-    );
+      console.error(
+        "Prescription loading error:",
+        error
+      );
 
-    const formatted = list.map((item) => ({
+      alert(
+        error.message ||
+        "Unable to load prescriptions"
+      );
 
-      _id:
-        item._id ||
-        item.id ||
-        item.prescription_id ||
-        "",
+      // IMPORTANT:
+      // Existing list ni immediately clear cheyyakudadhu
 
-      patientId:
-        item.patient_id ||
-        item.patientId ||
-        "",
+    }
 
-      patientName:
-        item.patient_name ||
-        item.patientName ||
-        "",
+    finally {
 
-      patientEmail:
-        item.patient_email ||
-        item.patientEmail ||
-        "",
+      setLoading(false);
 
-      medicine:
-        item.medicine ||
-        item.medication ||
-        "",
+    }
 
-      dosage:
-        item.dosage ||
-        "",
-
-      frequency:
-        item.frequency ||
-        "",
-
-      timing:
-        item.timing ||
-        item.duration ||
-        "",
-
-      instructions:
-        item.instructions ||
-        "",
-
-      status:
-        item.status ||
-        "active",
-
-      createdAt:
-        item.created_at ||
-        item.createdAt ||
-        ""
-
-    }));
-
-    console.log(
-      "FINAL FORMATTED PRESCRIPTIONS:",
-      formatted
-    );
-
-    setPrescriptions(
-      formatted
-    );
-
-  }
-
-  catch (error) {
-
-    console.error(
-      "Prescription loading error:",
-      error
-    );
-
-    alert(
-      error.message ||
-      "Unable to load prescriptions"
-    );
-
-    // IMPORTANT:
-    // Existing list ni immediately clear cheyyakudadhu
-
-  }
-
-  finally {
-
-    setLoading(false);
-
-  }
-
-}, []);
+  }, []);
 
   useEffect(() => {
 
@@ -320,7 +320,7 @@ if (!token) {
         );
 
 
-    } catch(error){
+    } catch (error) {
 
       console.error(
         "User parse error",
@@ -331,10 +331,10 @@ if (!token) {
 
 
 
-    if(
+    if (
       !currentUser ||
       currentUser.role !== "doctor"
-    ){
+    ) {
 
       navigate(
         "/doctor-login"
@@ -355,7 +355,7 @@ if (!token) {
 
 
 
-  },[
+  }, [
     navigate,
     loadPrescriptions
   ]);
@@ -370,7 +370,7 @@ if (!token) {
 
 
 
-    if(!patient){
+    if (!patient) {
 
       return;
 
@@ -424,12 +424,12 @@ if (!token) {
 
 
 
-  },[
+  }, [
     location.state,
     location.pathname
   ]);
 
-    if (loading) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 via-white to-sky-50">
         <FaSpinner className="text-4xl text-pink-500 animate-spin" />
@@ -438,357 +438,357 @@ if (!token) {
   }
 
   const handleLogout = () => {
-  localStorage.removeItem("currentUser");
-  navigate("/doctor-login");
-};
-const openNewPrescription = () => {
+    localStorage.removeItem("currentUser");
+    navigate("/doctor-login");
+  };
+  const openNewPrescription = () => {
 
-  setEditingPrescription(null);
+    setEditingPrescription(null);
 
-  setFormData({
-    patientName:"",
-    patientEmail:"",
-    medicine:"",
-    dosage:"",
-    frequency:"",
-    timing:"",
-    instructions:""
-  });
+    setFormData({
+      patientName: "",
+      patientEmail: "",
+      medicine: "",
+      dosage: "",
+      frequency: "",
+      timing: "",
+      instructions: ""
+    });
 
-  setShowForm(true);
+    setShowForm(true);
 
-};
-const handleInputChange = (e)=>{
+  };
+  const handleInputChange = (e) => {
 
-const {
-name,
-value
-}=e.target;
-
-
-setFormData(prev=>({
-...prev,
-[name]:value
-}));
-
-};
-const handleSavePrescription = async(e)=>{
-
-  e.preventDefault();
+    const {
+      name,
+      value
+    } = e.target;
 
 
-  try{
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
 
-    setSaving(true);
+  };
+  const handleSavePrescription = async (e) => {
+
+    e.preventDefault();
 
 
-    const user =
-      JSON.parse(
-        localStorage.getItem("currentUser")
+    try {
+
+      setSaving(true);
+
+
+      const user =
+        JSON.parse(
+          localStorage.getItem("currentUser")
+        );
+
+
+      const payload = {
+
+        doctor_id:
+          user._id || user.id,
+
+
+        doctor_name:
+          user.name,
+
+
+        patient_id:
+          editingPrescription?.patientId ||
+          formData.patientId ||
+          null,
+
+
+        patient_name:
+          formData.patientName,
+
+
+        patient_email:
+          formData.patientEmail,
+
+
+        medicine:
+          formData.medicine,
+
+
+        dosage:
+          formData.dosage,
+
+
+        frequency:
+          formData.frequency,
+
+
+        timing:
+          formData.timing,
+
+
+        instructions:
+          formData.instructions,
+
+
+        status:
+          "active"
+
+      };
+
+
+
+      console.log(
+        "CREATE PRESCRIPTION PAYLOAD:",
+        payload
       );
 
 
-    const payload = {
-
-      doctor_id:
-        user._id || user.id,
-
-
-      doctor_name:
-        user.name,
-
-
-      patient_id:
-        editingPrescription?.patientId ||
-        formData.patientId ||
-        null,
-
-
-      patient_name:
-        formData.patientName,
-
-
-      patient_email:
-        formData.patientEmail,
-
-
-      medicine:
-        formData.medicine,
-
-
-      dosage:
-        formData.dosage,
-
-
-      frequency:
-        formData.frequency,
-
-
-      timing:
-        formData.timing,
-
-
-      instructions:
-        formData.instructions,
-
-
-      status:
-        "active"
-
-    };
+      const url =
+        editingPrescription
+          ?
+          `${API_URL}/prescriptions/${editingPrescription._id}`
+          :
+          `${API_URL}/prescriptions/`;
 
 
 
-    console.log(
-      "CREATE PRESCRIPTION PAYLOAD:",
-      payload
-    );
+      const response =
+        await fetch(
+          url,
+          {
+
+            method:
+              editingPrescription
+                ?
+                "PUT"
+                :
+                "POST",
 
 
-    const url =
-      editingPrescription
-      ?
-      `${API_URL}/prescriptions/${editingPrescription._id}`
-      :
-      `${API_URL}/prescriptions/`;
+            headers: {
+
+              "Content-Type":
+                "application/json",
+
+
+              Authorization: `Bearer ${getAuthToken()}`
+
+            },
+
+
+            body:
+              JSON.stringify(payload)
+
+          }
+        );
 
 
 
-    const response =
-      await fetch(
-        url,
-        {
-
-          method:
-            editingPrescription
-            ?
-            "PUT"
-            :
-            "POST",
+      const data =
+        await response.json();
 
 
-          headers:{
 
-            "Content-Type":
-              "application/json",
-
-
-            Authorization: `Bearer ${getAuthToken()}`
-
-          },
-
-
-          body:
-            JSON.stringify(payload)
-
-        }
+      console.log(
+        "SAVE RESPONSE:",
+        response.status,
+        data
       );
 
 
 
-    const data =
-      await response.json();
+      if (!response.ok) {
+
+        throw new Error(
+          data?.detail ||
+          "Prescription save failed"
+        );
+
+      }
 
 
 
-    console.log(
-      "SAVE RESPONSE:",
-      response.status,
-      data
-    );
+      await loadPrescriptions();
 
 
+      closeForm();
 
-    if(!response.ok){
 
-      throw new Error(
-        data?.detail ||
-        "Prescription save failed"
+      alert(
+        editingPrescription
+          ?
+          "Prescription updated"
+          :
+          "Prescription created"
+      );
+
+
+    }
+
+    catch (error) {
+
+      console.error(
+        "SAVE ERROR:",
+        error
+      );
+
+
+      alert(
+        error.message
       );
 
     }
 
+    finally {
+
+      setSaving(false);
+
+    }
+
+  };
+  const closeForm = () => {
+
+    setShowForm(false);
+
+    setEditingPrescription(null);
 
 
-    await loadPrescriptions();
+    setFormData({
+
+      patientName: "",
+      patientEmail: "",
+      medicine: "",
+      dosage: "",
+      frequency: "",
+      timing: "",
+      instructions: ""
+
+    });
+
+  };
+  const openEditPrescription = (item) => {
 
 
-    closeForm();
+    setEditingPrescription(item);
 
 
-    alert(
-      editingPrescription
-      ?
-      "Prescription updated"
-      :
-      "Prescription created"
+    setFormData({
+
+      patientId:
+        item.patientId || "",
+
+
+      patientName:
+        item.patientName || "",
+
+
+      patientEmail:
+        item.patientEmail || "",
+
+
+      medicine:
+        item.medicine || "",
+
+
+      dosage:
+        item.dosage || "",
+
+
+      frequency:
+        item.frequency || "",
+
+
+      timing:
+        item.timing || "",
+
+
+      instructions:
+        item.instructions || ""
+
+    });
+
+
+    setShowForm(true);
+
+
+  };
+  const deletePrescription = async (id) => {
+
+
+    if (!window.confirm("Delete prescription?"))
+      return;
+
+
+
+    await fetch(
+      `${API_URL}/prescriptions/${id}`,
+      {
+
+        method: "DELETE",
+
+        headers: {
+
+          Authorization: `Bearer ${getAuthToken()}`
+
+        }
+
+      }
+
     );
 
 
-  }
+    loadPrescriptions();
 
-  catch(error){
 
-    console.error(
-      "SAVE ERROR:",
-      error
-    );
+  };
+  const formatDate = (value) => {
 
 
-    alert(
-      error.message
-    );
+    if (!value)
+      return "N/A";
 
-  }
 
-  finally{
+    return new Date(value)
+      .toLocaleDateString("en-IN");
 
-    setSaving(false);
+  };
+  const filteredPrescriptions =
+    prescriptions.filter(item => {
 
-  }
+      const search =
+        searchTerm.toLowerCase();
 
-};
-const closeForm = () => {
 
-  setShowForm(false);
+      return (statusFilter === "all" || item.status === statusFilter) && (
+        item.patientName
+          ?.toLowerCase()
+          .includes(search)
+        ||
+        item.medicine
+          ?.toLowerCase()
+          .includes(search)
+      );
 
-  setEditingPrescription(null);
+    });
 
 
-  setFormData({
 
-    patientName:"",
-    patientEmail:"",
-    medicine:"",
-    dosage:"",
-    frequency:"",
-    timing:"",
-    instructions:""
+  const totalPrescriptions =
+    filteredPrescriptions.length;
 
-  });
 
-};
-const openEditPrescription=(item)=>{
 
+  const activePrescriptions =
+    filteredPrescriptions.filter(x => x.status === "active").length;
 
-setEditingPrescription(item);
 
 
-setFormData({
-
-patientId:
-item.patientId || "",
-
-
-patientName:
-item.patientName || "",
-
-
-patientEmail:
-item.patientEmail || "",
-
-
-medicine:
-item.medicine || "",
-
-
-dosage:
-item.dosage || "",
-
-
-frequency:
-item.frequency || "",
-
-
-timing:
-item.timing || "",
-
-
-instructions:
-item.instructions || ""
-
-});
-
-
-setShowForm(true);
-
-
-};
-const deletePrescription = async(id)=>{
-
-
-if(!window.confirm("Delete prescription?"))
-return;
-
-
-
-await fetch(
-`${API_URL}/prescriptions/${id}`,
-{
-
-method:"DELETE",
-
-headers:{
-
-Authorization: `Bearer ${getAuthToken()}`
-
-}
-
-}
-
-);
-
-
-loadPrescriptions();
-
-
-};
-const formatDate=(value)=>{
-
-
-if(!value)
-return "N/A";
-
-
-return new Date(value)
-.toLocaleDateString("en-IN");
-
-};
-const filteredPrescriptions =
-prescriptions.filter(item => {
-
-  const search =
-    searchTerm.toLowerCase();
-
-
-  return (statusFilter === "all" || item.status === statusFilter) && (
-    item.patientName
-      ?.toLowerCase()
-      .includes(search)
-    ||
-    item.medicine
-      ?.toLowerCase()
-      .includes(search)
-  );
-
-});
-
-
-
-const totalPrescriptions =
-filteredPrescriptions.length;
-
-
-
-const activePrescriptions =
-filteredPrescriptions.filter(x=>x.status==="active").length;
-
-
-
-const completedPrescriptions = 
-filteredPrescriptions.filter(
-x=>x.status==="completed"
-).length;
+  const completedPrescriptions =
+    filteredPrescriptions.filter(
+      x => x.status === "completed"
+    ).length;
   return (
     <div
       className="relative min-h-screen overflow-y-auto bg-cover bg-center flex"
@@ -798,16 +798,16 @@ x=>x.status==="completed"
     >
 
       {/* Glass Overlay with gentle pastel gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"/>
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse pointer-events-none"/>
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse pointer-events-none"/>
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]" />
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse pointer-events-none" />
 
       {/* MAIN CONTENT */}
       <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 overflow-y-auto min-h-screen">
         <header className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div>
             <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex gap-2 items-center">
-              <FaPrescription className="text-pink-500 animate-bounce"/>
+              <FaPrescription className="text-pink-500 animate-bounce" />
               e-Prescription Management Console
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">Issue digital prescriptions, schedule dosages & monitor patient adherence</p>
@@ -817,7 +817,7 @@ x=>x.status==="completed"
             onClick={openNewPrescription}
             className="group relative overflow-hidden bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white font-bold text-xs px-5 py-3 rounded-2xl shadow-md hover:shadow-pink-300/50 hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
           >
-            <FaPlus className="transition-transform group-hover:rotate-90"/>
+            <FaPlus className="transition-transform group-hover:rotate-90" />
             Issue New Prescription
           </button>
         </header>
@@ -835,7 +835,7 @@ x=>x.status==="completed"
 
             value={totalPrescriptions}
 
-            icon={<FaPrescription/>}
+            icon={<FaPrescription />}
 
             color="pink"
 
@@ -848,7 +848,7 @@ x=>x.status==="completed"
 
             value={activePrescriptions}
 
-            icon={<FaCheckCircle/>}
+            icon={<FaCheckCircle />}
 
             color="sky"
 
@@ -861,7 +861,7 @@ x=>x.status==="completed"
 
             value={completedPrescriptions}
 
-            icon={<FaNotesMedical/>}
+            icon={<FaNotesMedical />}
 
             color="green"
 
@@ -884,7 +884,7 @@ x=>x.status==="completed"
 
               value={searchTerm}
 
-              onChange={(e)=>setSearchTerm(e.target.value)}
+              onChange={(e) => setSearchTerm(e.target.value)}
 
               placeholder="Search patient or medicine"
 
@@ -897,7 +897,7 @@ x=>x.status==="completed"
 
               value={statusFilter}
 
-              onChange={(e)=>setStatusFilter(e.target.value)}
+              onChange={(e) => setStatusFilter(e.target.value)}
 
               className="px-4 rounded-xl border"
 
@@ -939,7 +939,7 @@ x=>x.status==="completed"
 
 
         </section>
-                {/* PRESCRIPTION TABLE */}
+        {/* PRESCRIPTION TABLE */}
 
         <section className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-xl overflow-hidden">
 
@@ -948,7 +948,7 @@ x=>x.status==="completed"
 
             <h3 className="font-bold text-gray-800 flex items-center gap-2">
 
-              <FaStethoscope className="text-pink-500"/>
+              <FaStethoscope className="text-pink-500" />
 
               Patient Prescription Records
 
@@ -1017,241 +1017,241 @@ x=>x.status==="completed"
               <tbody>
 
 
-              {
-                filteredPrescriptions.map((item)=>(
+                {
+                  filteredPrescriptions.map((item) => (
 
 
-                  <tr
-                    key={item._id}
-                    className="border-b hover:bg-pink-50/50"
-                  >
-
-
-
-                    <td className="px-5 py-4">
-
-
-                      <div className="flex items-center gap-3">
-
-
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-sky-400 text-white flex items-center justify-center font-bold">
-
-
-                          {
-                            item.patientName
-                            ?.charAt(0)
-                            ?.toUpperCase()
-                            ||
-                            "P"
-                          }
-
-
-                        </div>
+                    <tr
+                      key={item._id}
+                      className="border-b hover:bg-pink-50/50"
+                    >
 
 
 
-                        <div>
+                      <td className="px-5 py-4">
 
 
-                          <p className="font-semibold">
+                        <div className="flex items-center gap-3">
+
+
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-sky-400 text-white flex items-center justify-center font-bold">
+
 
                             {
                               item.patientName
+                                ?.charAt(0)
+                                ?.toUpperCase()
+                              ||
+                              "P"
                             }
 
-                          </p>
+
+                          </div>
 
 
-                          <p className="text-xs text-gray-500">
 
-                            {
-                              item.patientEmail
-                            }
+                          <div>
 
-                          </p>
+
+                            <p className="font-semibold">
+
+                              {
+                                item.patientName
+                              }
+
+                            </p>
+
+
+                            <p className="text-xs text-gray-500">
+
+                              {
+                                item.patientEmail
+                              }
+
+                            </p>
+
+
+                          </div>
 
 
                         </div>
 
 
-                      </div>
-
-
-                    </td>
+                      </td>
 
 
 
 
 
-                    <td className="px-5 py-4">
+                      <td className="px-5 py-4">
 
 
-                      <p className="font-semibold">
+                        <p className="font-semibold">
+
+                          {
+                            item.medicine
+                          }
+
+                        </p>
+
+
+
+                        <p className="text-xs text-gray-500">
+
+                          {
+                            item.instructions ||
+                            "No instructions"
+                          }
+
+                        </p>
+
+
+                      </td>
+
+
+
+
+
+                      <td className="px-5 py-4">
 
                         {
-                          item.medicine
+                          item.dosage
                         }
+
+                      </td>
+
+
+
+
+                      <td className="px-5 py-4">
+
+
+                        {
+                          item.frequency
+                        }
+
+
+                      </td>
+
+
+
+
+                      <td className="px-5 py-4">
+
+
+                        {
+                          item.timing
+                        }
+
+
+                      </td>
+
+
+
+
+                      <td className="px-5 py-4 text-sm">
+
+
+                        {
+                          formatDate(
+                            item.createdAt
+                          )
+                        }
+
+
+                      </td>
+
+
+
+
+
+                      <td className="px-5 py-4">
+
+
+                        <div className="flex gap-2">
+
+
+
+                          <button
+
+                            onClick={() => openEditPrescription(item)}
+
+                            className="w-9 h-9 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center"
+
+                          >
+
+                            <FaEdit />
+
+                          </button>
+
+
+
+
+
+                          <button
+
+                            onClick={() => deletePrescription(item._id)}
+
+                            className="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center"
+
+                          >
+
+                            <FaTrash />
+
+                          </button>
+
+
+
+                        </div>
+
+
+                      </td>
+
+
+
+                    </tr>
+
+
+
+                  ))
+                }
+
+
+
+
+
+                {
+                  filteredPrescriptions.length === 0 &&
+
+
+                  <tr>
+
+
+                    <td
+                      colSpan="7"
+                      className="text-center py-16"
+                    >
+
+
+                      <FaPrescription
+                        className="mx-auto text-5xl text-pink-200 mb-4"
+                      />
+
+
+                      <p className="text-gray-600 font-semibold">
+
+                        No prescriptions found
 
                       </p>
 
 
-
-                      <p className="text-xs text-gray-500">
-
-                        {
-                          item.instructions ||
-                          "No instructions"
-                        }
-
-                      </p>
-
-
                     </td>
-
-
-
-
-
-                    <td className="px-5 py-4">
-
-                      {
-                        item.dosage
-                      }
-
-                    </td>
-
-
-
-
-                    <td className="px-5 py-4">
-
-
-                      {
-                        item.frequency
-                      }
-
-
-                    </td>
-
-
-
-
-                    <td className="px-5 py-4">
-
-
-                      {
-                        item.timing
-                      }
-
-
-                    </td>
-
-
-
-
-                    <td className="px-5 py-4 text-sm">
-
-
-                      {
-                        formatDate(
-                          item.createdAt
-                        )
-                      }
-
-
-                    </td>
-
-
-
-
-
-                    <td className="px-5 py-4">
-
-
-                      <div className="flex gap-2">
-
-
-
-                        <button
-
-                          onClick={()=>openEditPrescription(item)}
-
-                          className="w-9 h-9 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center"
-
-                        >
-
-                          <FaEdit/>
-
-                        </button>
-
-
-
-
-
-                        <button
-
-                          onClick={()=>deletePrescription(item._id)}
-
-                          className="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center"
-
-                        >
-
-                          <FaTrash/>
-
-                        </button>
-
-
-
-                      </div>
-
-
-                    </td>
-
 
 
                   </tr>
 
 
-
-                ))
-              }
-
-
-
-
-
-              {
-                filteredPrescriptions.length===0 &&
-
-
-                <tr>
-
-
-                  <td
-                    colSpan="7"
-                    className="text-center py-16"
-                  >
-
-
-                    <FaPrescription
-                      className="mx-auto text-5xl text-pink-200 mb-4"
-                    />
-
-
-                    <p className="text-gray-600 font-semibold">
-
-                      No prescriptions found
-
-                    </p>
-
-
-                  </td>
-
-
-                </tr>
-
-
-              }
+                }
 
 
 
@@ -1280,38 +1280,244 @@ x=>x.status==="completed"
           showForm && (
 
 
-          <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-5">
+            <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-5">
 
 
-            <div className="bg-white rounded-3xl w-full max-w-3xl">
+              <div className="bg-white rounded-3xl w-full max-w-3xl">
 
 
-              <div className="bg-gradient-to-r from-pink-500 to-sky-400 text-white p-6 rounded-t-3xl flex justify-between">
+                <div className="bg-gradient-to-r from-pink-500 to-sky-400 text-white p-6 rounded-t-3xl flex justify-between">
 
 
-                <h3 className="text-xl font-bold">
+                  <h3 className="text-xl font-bold">
 
 
-                  {
-                    editingPrescription
-                    ?
-                    "Edit Prescription"
-                    :
-                    "Create Prescription"
-                  }
+                    {
+                      editingPrescription
+                        ?
+                        "Edit Prescription"
+                        :
+                        "Create Prescription"
+                    }
 
 
-                </h3>
+                  </h3>
 
 
 
-                <button
-                  onClick={closeForm}
+                  <button
+                    onClick={closeForm}
+                  >
+
+                    <FaTimes />
+
+                  </button>
+
+
+
+                </div>
+
+
+
+
+
+                <form
+                  onSubmit={handleSavePrescription}
+                  className="p-6 space-y-4"
                 >
 
-                  <FaTimes/>
 
-                </button>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+
+
+                    <InputField
+
+                      label="Patient Name"
+
+                      name="patientName"
+
+                      value={formData.patientName}
+
+                      onChange={handleInputChange}
+
+                      required
+
+                    />
+
+
+
+                    <InputField
+
+                      label="Patient Email"
+
+                      name="patientEmail"
+
+                      value={formData.patientEmail}
+
+                      onChange={handleInputChange}
+
+                      required
+
+                    />
+
+
+                  </div>
+
+
+
+
+
+
+                  <InputField
+
+                    label="Medicine"
+
+                    name="medicine"
+
+                    value={formData.medicine}
+
+                    onChange={handleInputChange}
+
+                    required
+
+                  />
+
+
+
+
+
+
+                  <div className="grid md:grid-cols-2 gap-4">
+
+
+                    <InputField
+
+                      label="Dosage"
+
+                      name="dosage"
+
+                      value={formData.dosage}
+
+                      onChange={handleInputChange}
+
+                      required
+
+                    />
+
+
+
+                    <InputField
+
+                      label="Frequency"
+
+                      name="frequency"
+
+                      value={formData.frequency}
+
+                      onChange={handleInputChange}
+
+                      required
+
+                    />
+
+
+                  </div>
+
+
+
+
+
+                  <InputField
+
+                    label="Timing"
+
+                    name="timing"
+
+                    value={formData.timing}
+
+                    onChange={handleInputChange}
+
+                    required
+
+                  />
+
+
+
+
+                  <textarea
+
+                    name="instructions"
+
+                    value={formData.instructions}
+
+                    onChange={handleInputChange}
+
+                    placeholder="Instructions"
+
+                    className="w-full border rounded-xl p-3"
+
+                  />
+
+
+
+
+
+
+                  <div className="flex justify-end gap-3">
+
+
+                    <button
+
+                      type="button"
+
+                      onClick={closeForm}
+
+                      className="px-5 py-3 bg-gray-100 rounded-xl"
+
+                    >
+
+                      Cancel
+
+                    </button>
+
+
+
+
+
+                    <button
+
+                      disabled={saving}
+
+                      className="px-5 py-3 bg-gradient-to-r from-pink-500 to-sky-400 text-white rounded-xl"
+
+                    >
+
+
+                      {
+                        saving
+                          ?
+                          "Saving..."
+                          :
+                          editingPrescription
+                            ?
+                            "Update"
+                            :
+                            "Save"
+                      }
+
+
+                    </button>
+
+
+
+                  </div>
+
+
+
+
+
+                </form>
 
 
 
@@ -1319,213 +1525,7 @@ x=>x.status==="completed"
 
 
 
-
-
-              <form
-                onSubmit={handleSavePrescription}
-                className="p-6 space-y-4"
-              >
-
-
-
-                <div className="grid md:grid-cols-2 gap-4">
-
-
-                  <InputField
-
-                    label="Patient Name"
-
-                    name="patientName"
-
-                    value={formData.patientName}
-
-                    onChange={handleInputChange}
-
-                    required
-
-                  />
-
-
-
-                  <InputField
-
-                    label="Patient Email"
-
-                    name="patientEmail"
-
-                    value={formData.patientEmail}
-
-                    onChange={handleInputChange}
-
-                    required
-
-                  />
-
-
-                </div>
-
-
-
-
-
-
-                <InputField
-
-                  label="Medicine"
-
-                  name="medicine"
-
-                  value={formData.medicine}
-
-                  onChange={handleInputChange}
-
-                  required
-
-                />
-
-
-
-
-
-
-                <div className="grid md:grid-cols-2 gap-4">
-
-
-                  <InputField
-
-                    label="Dosage"
-
-                    name="dosage"
-
-                    value={formData.dosage}
-
-                    onChange={handleInputChange}
-
-                    required
-
-                  />
-
-
-
-                  <InputField
-
-                    label="Frequency"
-
-                    name="frequency"
-
-                    value={formData.frequency}
-
-                    onChange={handleInputChange}
-
-                    required
-
-                  />
-
-
-                </div>
-
-
-
-
-
-                <InputField
-
-                  label="Timing"
-
-                  name="timing"
-
-                  value={formData.timing}
-
-                  onChange={handleInputChange}
-
-                  required
-
-                />
-
-
-
-
-                <textarea
-
-                  name="instructions"
-
-                  value={formData.instructions}
-
-                  onChange={handleInputChange}
-
-                  placeholder="Instructions"
-
-                  className="w-full border rounded-xl p-3"
-
-                />
-
-
-
-
-
-
-                <div className="flex justify-end gap-3">
-
-
-                  <button
-
-                    type="button"
-
-                    onClick={closeForm}
-
-                    className="px-5 py-3 bg-gray-100 rounded-xl"
-
-                  >
-
-                    Cancel
-
-                  </button>
-
-
-
-
-
-                  <button
-
-                    disabled={saving}
-
-                    className="px-5 py-3 bg-gradient-to-r from-pink-500 to-sky-400 text-white rounded-xl"
-
-                  >
-
-
-                    {
-                      saving
-                      ?
-                      "Saving..."
-                      :
-                      editingPrescription
-                      ?
-                      "Update"
-                      :
-                      "Save"
-                    }
-
-
-                  </button>
-
-
-
-                </div>
-
-
-
-
-
-              </form>
-
-
-
             </div>
-
-
-
-          </div>
 
 
           )
@@ -1553,13 +1553,12 @@ const NavItem = ({
       className={`
       flex items-center gap-3 px-3 py-2.5 rounded-xl 
       text-sm transition-all
-      ${
-        active
-        ?
-        "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
-        :
-        "text-gray-600 hover:bg-pink-50 hover:text-pink-500"
-      }
+      ${active
+          ?
+          "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
+          :
+          "text-gray-600 hover:bg-pink-50 hover:text-pink-500"
+        }
       `}
 
     >
@@ -1595,72 +1594,72 @@ const StatCard = ({
   value,
   icon,
   color
-})=>{
+}) => {
 
 
-const colors={
+  const colors = {
 
-pink:
-"bg-pink-100 text-pink-600",
+    pink:
+      "bg-pink-100 text-pink-600",
 
-sky:
-"bg-sky-100 text-sky-600",
+    sky:
+      "bg-sky-100 text-sky-600",
 
-green:
-"bg-green-100 text-green-600"
+    green:
+      "bg-green-100 text-green-600"
 
-};
-
-
-
-return (
-
-<div className="bg-white/90 rounded-2xl p-5 shadow-lg">
+  };
 
 
-<div className="flex items-center gap-4">
+
+  return (
+
+    <div className="bg-white/90 rounded-2xl p-5 shadow-lg">
 
 
-<div
-className={`
+      <div className="flex items-center gap-4">
+
+
+        <div
+          className={`
 w-12 h-12 rounded-2xl flex items-center justify-center text-xl
 ${colors[color]}
 `}
->
+        >
 
-{icon}
+          {icon}
 
-</div>
-
-
-
-<div>
-
-
-<p className="text-2xl font-bold text-gray-800">
-
-{value}
-
-</p>
+        </div>
 
 
 
-<p className="text-sm text-gray-500">
-
-{title}
-
-</p>
+        <div>
 
 
-</div>
+          <p className="text-2xl font-bold text-gray-800">
+
+            {value}
+
+          </p>
 
 
-</div>
+
+          <p className="text-sm text-gray-500">
+
+            {title}
+
+          </p>
 
 
-</div>
+        </div>
 
-);
+
+      </div>
+
+
+    </div>
+
+  );
 
 
 };
@@ -1674,19 +1673,19 @@ ${colors[color]}
 
 
 const TableHead = ({
-children
-})=>{
+  children
+}) => {
 
 
-return (
+  return (
 
-<th className="px-5 py-4 text-left text-xs font-bold text-gray-500 uppercase">
+    <th className="px-5 py-4 text-left text-xs font-bold text-gray-500 uppercase">
 
-{children}
+      {children}
 
-</th>
+    </th>
 
-);
+  );
 
 
 };
@@ -1700,56 +1699,56 @@ return (
 
 
 const InputField = ({
-label,
-name,
-value,
-onChange,
-type="text",
-required=false
-})=>{
+  label,
+  name,
+  value,
+  onChange,
+  type = "text",
+  required = false
+}) => {
 
 
-return (
+  return (
 
-<div>
-
-
-<label className="block text-sm font-semibold text-gray-700 mb-2">
-
-{label}
-
-{
-required &&
-<span className="text-red-500">
-*
-</span>
-}
-
-</label>
+    <div>
 
 
+      <label className="block text-sm font-semibold text-gray-700 mb-2">
 
-<input
+        {label}
 
-type={type}
+        {
+          required &&
+          <span className="text-red-500">
+            *
+          </span>
+        }
 
-name={name}
-
-value={value || ""}
-
-onChange={onChange}
-
-required={required}
-
-className="w-full px-4 py-3 rounded-xl border border-pink-100 focus:ring-2 focus:ring-pink-400 outline-none"
-
-/>
+      </label>
 
 
-</div>
+
+      <input
+
+        type={type}
+
+        name={name}
+
+        value={value || ""}
+
+        onChange={onChange}
+
+        required={required}
+
+        className="w-full px-4 py-3 rounded-xl border border-pink-100 focus:ring-2 focus:ring-pink-400 outline-none"
+
+      />
 
 
-);
+    </div>
+
+
+  );
 
 
 };

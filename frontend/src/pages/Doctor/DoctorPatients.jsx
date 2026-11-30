@@ -252,13 +252,12 @@ const DoctorPatients = () => {
 
                   {/* Risk Badge */}
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold border shadow-xs ${
-                      patient.riskLevel?.toLowerCase() === "high"
-                        ? "bg-rose-100 text-rose-700 border-rose-200"
-                        : patient.riskLevel?.toLowerCase() === "medium" || patient.riskLevel?.toLowerCase() === "moderate"
+                    className={`px-3 py-1 rounded-full text-xs font-bold border shadow-xs ${patient.riskLevel?.toLowerCase() === "high"
+                      ? "bg-rose-100 text-rose-700 border-rose-200"
+                      : patient.riskLevel?.toLowerCase() === "medium" || patient.riskLevel?.toLowerCase() === "moderate"
                         ? "bg-amber-100 text-amber-700 border-amber-200"
                         : "bg-emerald-100 text-emerald-700 border-emerald-200"
-                    }`}
+                      }`}
                   >
                     {patient.riskLevel}
                   </span>
@@ -284,10 +283,9 @@ const DoctorPatients = () => {
                     <span className="font-bold text-gray-800">{patient.riskScore}%</span>
                   </div>
                   <div className="w-full bg-gray-200/80 rounded-full h-2 overflow-hidden">
-                    <div 
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        patient.riskScore > 65 ? "bg-rose-500" : patient.riskScore > 35 ? "bg-amber-500" : "bg-emerald-500"
-                      }`}
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${patient.riskScore > 65 ? "bg-rose-500" : patient.riskScore > 35 ? "bg-amber-500" : "bg-emerald-500"
+                        }`}
                       style={{ width: `${patient.riskScore}%` }}
                     ></div>
                   </div>
@@ -515,11 +513,10 @@ const NavItem = ({ label, icon, to, active, onClick, badge }) => (
   <Link
     to={to}
     onClick={onClick}
-    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-sm ${
-      active
-        ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
-        : "text-gray-600 hover:bg-pink-50 hover:text-pink-500"
-    }`}
+    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-sm ${active
+      ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
+      : "text-gray-600 hover:bg-pink-50 hover:text-pink-500"
+      }`}
   >
     <span className="text-lg">{icon}</span>
     <span className="flex-1 font-medium">{label}</span>
