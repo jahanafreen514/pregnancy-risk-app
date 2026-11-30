@@ -29,13 +29,18 @@ const ROLES = [
     id: "admin",
     name: "Admin",
     title: "Platform Administrator",
-    desc: "Manage the platform, verify doctor credentials, and access administrative controls.",
-    icon: <FaUserMd className="text-2xl sm:text-3xl text-rose-600" />,
+    desc: "Oversee system operations, verify medical practitioner credentials, and maintain healthcare compliance.",
+    icon: <FaUserMd className="text-3xl sm:text-4xl text-rose-600" />,
     badgeIcon: <FaUserCog className="text-xs" />,
     pastelCardBg: "bg-gradient-to-b from-rose-100/95 via-rose-50/90 to-pink-50/85 border-2 border-rose-300/80 hover:bg-rose-100 shadow-md shadow-rose-200/40",
     borderActive: "border-rose-400 ring-4 ring-rose-300/50 bg-rose-100 shadow-xl shadow-rose-300/50",
     iconBoxBg: "bg-rose-200/90 text-rose-700 border border-rose-300/80",
     pillBg: "bg-rose-200 text-rose-800 border-rose-300 font-extrabold",
+    features: [
+      "Doctor Credential OCR Verification",
+      "High-Risk Maternal Alert Management",
+      "System Logs, Security & Access Controls",
+    ],
     tags: [
       { label: "Full Access", icon: <FaShieldAlt className="text-xs" /> },
       { label: "Analytics", icon: <FaChartLine className="text-xs" /> },
@@ -46,13 +51,18 @@ const ROLES = [
     id: "doctor",
     name: "Doctor",
     title: "Healthcare Specialist",
-    desc: "Review patient vitals, monitor pregnancy progress, and provide medical care.",
-    icon: <FaStethoscope className="text-2xl sm:text-3xl text-emerald-700" />,
+    desc: "Monitor expectant mothers, evaluate patient biometric vitals, and provide timely clinical intervention.",
+    icon: <FaStethoscope className="text-3xl sm:text-4xl text-emerald-700" />,
     badgeIcon: <FaUserMd className="text-xs" />,
     pastelCardBg: "bg-gradient-to-b from-emerald-100/95 via-emerald-50/90 to-teal-50/85 border-2 border-emerald-300/80 hover:bg-emerald-100 shadow-md shadow-emerald-200/40",
     borderActive: "border-emerald-400 ring-4 ring-emerald-300/50 bg-emerald-100 shadow-xl shadow-emerald-300/50",
     iconBoxBg: "bg-emerald-200/90 text-emerald-800 border border-emerald-300/80",
     pillBg: "bg-emerald-200 text-emerald-800 border-emerald-300 font-extrabold",
+    features: [
+      "Patient Vitals & Milestone Tracking",
+      "ML-Powered Risk Assessment Reports",
+      "Telehealth & Digital Prescriptions",
+    ],
     tags: [
       { label: "Patients", icon: <FaHeartbeat className="text-xs" /> },
       { label: "Reports", icon: <FaChartLine className="text-xs" /> },
@@ -63,13 +73,18 @@ const ROLES = [
     id: "user",
     name: "User / Mother",
     title: "Expecting Mother",
-    desc: "Track pregnancy progress, log daily symptoms, and receive AI safety recommendations.",
-    icon: <FaUser className="text-2xl sm:text-3xl text-sky-700" />,
+    desc: "Log daily pregnancy vitals, track fetal milestones, and receive AI safety recommendations in real-time.",
+    icon: <FaUser className="text-3xl sm:text-4xl text-sky-700" />,
     badgeIcon: <FaUserGraduate className="text-xs" />,
     pastelCardBg: "bg-gradient-to-b from-sky-100/95 via-sky-50/90 to-indigo-50/85 border-2 border-sky-300/80 hover:bg-sky-100 shadow-md shadow-sky-200/40",
     borderActive: "border-sky-400 ring-4 ring-sky-300/50 bg-sky-100 shadow-xl shadow-sky-300/50",
     iconBoxBg: "bg-sky-200/90 text-sky-800 border border-sky-300/80",
     pillBg: "bg-sky-200 text-sky-800 border-sky-300 font-extrabold",
+    features: [
+      "Daily Health & Baby Kick Tracking",
+      "24-Feature XGBoost Risk Prediction",
+      "Direct Specialist Appointment Booking",
+    ],
     tags: [
       { label: "Pregnancy Track", icon: <FaBaby className="text-xs" /> },
       { label: "Health Monitor", icon: <FaHeartbeat className="text-xs" /> },
@@ -122,16 +137,16 @@ const Starting = () => {
         style={{ animationDelay: "2s" }}
       ></div>
 
-      <div className="relative z-10 w-full max-w-[98%] xl:max-w-[1440px] h-full md:h-[95vh] max-h-[96vh] flex items-center justify-center">
+      <div className="relative z-10 w-full max-w-[98%] xl:max-w-[1550px] h-full md:h-[94vh] max-h-[96vh] flex items-center justify-center">
         {/* Main Glassmorphic Container – High Screen Occupancy with Slim Outer Border */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="relative w-full h-full bg-white/45 backdrop-blur-3xl rounded-[28px] sm:rounded-[38px] border-2 border-white/85 shadow-2xl p-4 sm:p-6 lg:p-8 flex flex-col justify-between overflow-y-auto md:overflow-hidden"
+          className="relative w-full h-full bg-white/45 backdrop-blur-3xl rounded-[28px] sm:rounded-[38px] border-2 border-white/85 shadow-2xl p-4 sm:p-6 lg:p-7 flex flex-col justify-between overflow-y-auto md:overflow-hidden"
         >
           {/* Top Bar with Sleek Back Button */}
-          <div className="flex items-center justify-between mb-2 sm:mb-3 flex-shrink-0">
+          <div className="flex items-center justify-between mb-2 flex-shrink-0">
             <button
               onClick={goBack}
               className="group flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/90 shadow-sm text-slate-700 hover:text-pink-600 hover:bg-white transition-all text-xs font-bold"
@@ -149,8 +164,8 @@ const Starting = () => {
           </div>
 
           {/* Header */}
-          <div className="text-center mb-3 sm:mb-4 flex-shrink-0">
-            <div className="flex justify-center mb-1.5">
+          <div className="text-center mb-2 sm:mb-3 flex-shrink-0">
+            <div className="flex justify-center mb-1">
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center shadow-md animate-float">
                 <FaHeartbeat className="text-white text-xl animate-pulse" />
               </div>
@@ -162,13 +177,13 @@ const Starting = () => {
                 GlowCare
               </GradientText>
             </h1>
-            <p className="text-slate-600 text-xs sm:text-sm font-normal mt-1 max-w-md mx-auto">
+            <p className="text-slate-600 text-xs sm:text-sm font-medium mt-0.5 max-w-xl mx-auto">
               Choose your role to access your personalized monitoring dashboard
             </p>
           </div>
 
-          {/* Role Cards – High Occupancy, Distinct Pastel Tones, Not Small */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 w-full max-w-6xl mx-auto flex-1 items-stretch my-auto">
+          {/* Role Cards – High Occupancy, Distinct Pastel Tones, Filling the Page */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 w-full max-w-[1400px] mx-auto flex-1 items-stretch my-2">
             {ROLES.map((role) => {
               const isSelected = selectedRole === role.id;
 
@@ -178,18 +193,18 @@ const Starting = () => {
                   onClick={() => selectRole(role.id)}
                   className="cursor-pointer h-full"
                 >
-                  <TiltedCard maxTilt={8} scale={1.02} className="h-full">
+                  <TiltedCard maxTilt={6} scale={1.02} className="h-full flex flex-col">
                     <div
-                      className={`relative rounded-3xl p-5 sm:p-6 lg:p-7 backdrop-blur-2xl border-2 transition-all duration-300 shadow-lg flex flex-col justify-between h-full ${
+                      className={`relative rounded-3xl p-5 sm:p-6 lg:p-7 backdrop-blur-2xl border-2 transition-all duration-300 shadow-xl flex flex-col justify-between h-full ${
                         isSelected
-                          ? `${role.borderActive} scale-[1.02]`
-                          : `${role.pastelCardBg} hover:scale-[1.01]`
+                          ? `${role.borderActive} scale-[1.01]`
+                          : `${role.pastelCardBg} hover:scale-[1.005]`
                       }`}
                     >
                       {/* Top Status */}
                       <div className="flex items-center justify-between mb-2">
                         <span
-                          className={`px-3 py-1 rounded-full text-[11px] border shadow-xs ${role.pillBg}`}
+                          className={`px-3 py-1 rounded-full text-xs font-bold border shadow-xs ${role.pillBg}`}
                         >
                           {role.name}
                         </span>
@@ -206,31 +221,44 @@ const Starting = () => {
                       </div>
 
                       {/* Center Identity */}
-                      <div className="flex flex-col items-center text-center my-2">
+                      <div className="flex flex-col items-center text-center my-1">
                         <div
-                          className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-3 shadow-md ${role.iconBoxBg}`}
+                          className={`w-16 h-16 sm:w-18 sm:h-18 rounded-2xl flex items-center justify-center mb-2.5 shadow-md ${role.iconBoxBg}`}
                         >
                           {role.icon}
                         </div>
 
-                        <h3 className="text-xl sm:text-2xl font-black text-slate-800">
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-800">
                           {role.name}
                         </h3>
-                        <span className="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">
+                        <span className="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
                           {role.title}
                         </span>
 
-                        <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-medium">
                           {role.desc}
                         </p>
                       </div>
 
+                      {/* Role Features List */}
+                      <div className="my-2.5 py-2.5 border-y border-slate-200/60 text-left space-y-1.5">
+                        {role.features.map((feat, fIdx) => (
+                          <div
+                            key={fIdx}
+                            className="flex items-center gap-2 text-xs sm:text-[13px] text-slate-700 font-semibold"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-slate-500 flex-shrink-0"></span>
+                            <span className="line-clamp-1">{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+
                       {/* Feature Tags */}
-                      <div className="mt-4 pt-3 border-t border-slate-200/60 flex flex-wrap justify-center gap-1.5">
+                      <div className="mt-1 flex flex-wrap justify-center gap-1.5">
                         {role.tags.map((tag, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] sm:text-[11px] font-semibold bg-white/90 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200/80 shadow-xs flex items-center gap-1.5"
+                            className="text-[10px] sm:text-[11px] font-bold bg-white/90 text-slate-700 px-3 py-1 rounded-full border border-slate-200/80 shadow-xs flex items-center gap-1.5"
                           >
                             {tag.icon}
                             <span>{tag.label}</span>
@@ -245,7 +273,7 @@ const Starting = () => {
           </div>
 
           {/* Continue Action */}
-          <div className="mt-4 sm:mt-5 flex flex-col items-center flex-shrink-0">
+          <div className="mt-3 sm:mt-4 flex flex-col items-center flex-shrink-0">
             <Magnet strength={selectedRole ? 15 : 0}>
               <button
                 onClick={continueToLogin}
@@ -288,7 +316,7 @@ const Starting = () => {
           </div>
 
           {/* Footer Security Badges */}
-          <div className="mt-3 pt-2.5 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400 flex-shrink-0">
+          <div className="mt-2.5 pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400 flex-shrink-0">
             <span className="flex items-center gap-1.5">
               <FaLock className="text-emerald-500" />
               256-bit Encrypted
