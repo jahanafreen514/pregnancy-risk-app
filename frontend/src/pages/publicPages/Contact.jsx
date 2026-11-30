@@ -222,15 +222,15 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Quick Response Banner – Translucent Glassmorphism */}
-            <div className="bg-gradient-to-r from-pink-500/75 via-purple-500/75 to-sky-400/75 backdrop-blur-3xl border-2 border-white/80 rounded-[28px] p-6 text-white shadow-xl hover:scale-[1.02] transition-all duration-300">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl">
+            {/* Quick Response Banner – Soft Pastel Glassmorphism */}
+            <div className="bg-gradient-to-r from-pink-100/90 via-purple-100/90 to-sky-100/90 backdrop-blur-3xl border-2 border-white/90 rounded-[28px] p-5 text-slate-800 shadow-lg hover:scale-[1.01] transition-all duration-300">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-white/80 backdrop-blur-md flex items-center justify-center text-pink-500 text-xl shadow-xs">
                   <FaCheckCircle />
                 </div>
                 <div>
-                  <h4 className="font-black text-base">Quick Response Priority</h4>
-                  <p className="text-xs text-white/95 mt-0.5 font-medium">We typically respond within 24 business hours</p>
+                  <h4 className="font-extrabold text-sm sm:text-base text-slate-800">Quick Response Priority</h4>
+                  <p className="text-xs text-slate-600 mt-0.5 font-medium">We typically respond within 24 business hours</p>
                 </div>
               </div>
             </div>

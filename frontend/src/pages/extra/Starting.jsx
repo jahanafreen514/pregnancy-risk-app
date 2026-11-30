@@ -18,7 +18,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import bg from "../../assets/images/bg.png";
 
-// React Bits Animations & Effects
+// React Bits
 import GradientText from "../../components/reactbits/GradientText";
 import ShinyText from "../../components/reactbits/ShinyText";
 import TiltedCard from "../../components/reactbits/TiltedCard";
@@ -29,47 +29,47 @@ const ROLES = [
     id: "admin",
     name: "Admin",
     title: "Platform Administrator",
-    desc: "Manage the platform, verify doctor credentials, monitor all patients, and access administrative controls.",
-    icon: <FaUserMd className="text-4xl text-pink-500" />,
+    desc: "Manage the platform, verify doctor credentials, and access administrative controls.",
+    icon: <FaUserMd className="text-xl sm:text-2xl text-rose-600" />,
     badgeIcon: <FaUserCog className="text-xs" />,
-    color: "from-pink-500 via-rose-500 to-purple-600",
-    borderActive: "border-pink-500 ring-4 ring-pink-300/40",
-    glowColor: "from-pink-400/30 to-purple-400/20",
-    pillBg: "bg-pink-100/70 text-pink-700 border-pink-200",
+    pastelCardBg: "bg-gradient-to-b from-rose-100/90 to-rose-50/90 border-rose-300/80 hover:bg-rose-100 shadow-sm shadow-rose-200/50",
+    borderActive: "border-rose-400 ring-2 ring-rose-400/50 bg-rose-100 shadow-md shadow-rose-300/60",
+    iconBoxBg: "bg-rose-200/80 text-rose-700 border border-rose-300/80",
+    pillBg: "bg-rose-200/90 text-rose-800 border-rose-300",
     tags: [
       { label: "Full Access", icon: <FaShieldAlt className="text-[10px]" /> },
       { label: "Analytics", icon: <FaChartLine className="text-[10px]" /> },
-      { label: "Manage Alerts", icon: <FaBell className="text-[10px]" /> },
+      { label: "Alerts", icon: <FaBell className="text-[10px]" /> },
     ],
   },
   {
     id: "doctor",
     name: "Doctor",
     title: "Healthcare Specialist",
-    desc: "Review patient reports, monitor pregnancy progress, conduct teleconsultations, and prescribe medical care.",
-    icon: <FaStethoscope className="text-4xl text-emerald-500" />,
+    desc: "Review patient vitals, monitor pregnancy progress, and provide medical care.",
+    icon: <FaStethoscope className="text-xl sm:text-2xl text-emerald-700" />,
     badgeIcon: <FaUserMd className="text-xs" />,
-    color: "from-emerald-500 via-teal-500 to-cyan-600",
-    borderActive: "border-emerald-500 ring-4 ring-emerald-300/40",
-    glowColor: "from-emerald-400/30 to-teal-400/20",
-    pillBg: "bg-emerald-100/70 text-emerald-700 border-emerald-200",
+    pastelCardBg: "bg-gradient-to-b from-emerald-100/90 to-emerald-50/90 border-emerald-300/80 hover:bg-emerald-100 shadow-sm shadow-emerald-200/50",
+    borderActive: "border-emerald-400 ring-2 ring-emerald-400/50 bg-emerald-100 shadow-md shadow-emerald-300/60",
+    iconBoxBg: "bg-emerald-200/80 text-emerald-800 border border-emerald-300/80",
+    pillBg: "bg-emerald-200/90 text-emerald-800 border-emerald-300",
     tags: [
-      { label: "Patient Care", icon: <FaHeartbeat className="text-[10px]" /> },
-      { label: "Clinical Reports", icon: <FaChartLine className="text-[10px]" /> },
-      { label: "Appointments", icon: <FaBell className="text-[10px]" /> },
+      { label: "Patients", icon: <FaHeartbeat className="text-[10px]" /> },
+      { label: "Reports", icon: <FaChartLine className="text-[10px]" /> },
+      { label: "Visits", icon: <FaBell className="text-[10px]" /> },
     ],
   },
   {
     id: "user",
     name: "User / Mother",
     title: "Expecting Mother",
-    desc: "Track your pregnancy journey, monitor daily vitals, log symptoms, and receive AI-driven safety recommendations.",
-    icon: <FaUser className="text-4xl text-sky-500" />,
+    desc: "Track pregnancy progress, log daily symptoms, and receive AI safety recommendations.",
+    icon: <FaUser className="text-xl sm:text-2xl text-sky-700" />,
     badgeIcon: <FaUserGraduate className="text-xs" />,
-    color: "from-sky-400 via-cyan-500 to-indigo-600",
-    borderActive: "border-sky-500 ring-4 ring-sky-300/40",
-    glowColor: "from-sky-400/30 to-indigo-400/20",
-    pillBg: "bg-sky-100/70 text-sky-700 border-sky-200",
+    pastelCardBg: "bg-gradient-to-b from-sky-100/90 to-sky-50/90 border-sky-300/80 hover:bg-sky-100 shadow-sm shadow-sky-200/50",
+    borderActive: "border-sky-400 ring-2 ring-sky-400/50 bg-sky-100 shadow-md shadow-sky-300/60",
+    iconBoxBg: "bg-sky-200/80 text-sky-800 border border-sky-300/80",
+    pillBg: "bg-sky-200/90 text-sky-800 border-sky-300",
     tags: [
       { label: "Pregnancy Track", icon: <FaBaby className="text-[10px]" /> },
       { label: "Health Monitor", icon: <FaHeartbeat className="text-[10px]" /> },
@@ -107,243 +107,202 @@ const Starting = () => {
 
   return (
     <div
-      className="relative min-h-screen overflow-y-auto bg-cover bg-center flex items-center justify-center p-4 sm:p-6 py-8 sm:py-14 select-none"
+      className="relative min-h-screen bg-cover bg-center flex items-center justify-center p-3 sm:p-5 select-none"
       style={{
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Background Translucent Frosted Glass Overlay */}
-      <div className="absolute inset-0 bg-white/45 backdrop-blur-[3px]"></div>
+      {/* Background Soft Pastel Overlay */}
+      <div className="absolute inset-0 bg-white/45 backdrop-blur-[2px]"></div>
 
-      {/* Floating Animated Gradient Blobs */}
-      <div className="pointer-events-none absolute top-8 left-8 w-96 h-96 rounded-full bg-pink-400/30 blur-[140px] animate-pulse"></div>
+      {/* Floating Animated Pastel Gradient Blobs */}
+      <div className="pointer-events-none absolute top-4 left-4 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-pink-300/25 blur-[120px] animate-pulse"></div>
       <div
-        className="pointer-events-none absolute bottom-8 right-8 w-[550px] h-[550px] rounded-full bg-sky-400/30 blur-[150px] animate-pulse"
+        className="pointer-events-none absolute bottom-4 right-4 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-sky-300/25 blur-[120px] animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-purple-400/20 blur-[160px] animate-pulse"
-        style={{ animationDelay: "1s" }}
-      ></div>
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto">
-        {/* Main Floating Glassmorphic Container – High Occupancy & Frosted Sheen */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto my-auto py-1">
+        {/* Main Glassmorphic Container – Compact & Designed to Fit the Screen */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          initial={{ opacity: 0, scale: 0.98, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative bg-white/35 backdrop-blur-3xl rounded-[36px] sm:rounded-[52px] border-2 border-white/80 shadow-2xl p-6 sm:p-12 overflow-hidden"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="relative bg-white/45 backdrop-blur-2xl rounded-3xl border-2 border-white/80 shadow-2xl p-4 sm:p-6 overflow-hidden"
         >
-          {/* Subtle Ambient Radial Lighting Inside */}
-          <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-gradient-to-br from-pink-400/35 to-purple-400/20 blur-3xl"></div>
-          <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-tr from-sky-400/35 to-indigo-400/20 blur-3xl"></div>
+          {/* Top Bar with Sleek Back Button */}
+          <div className="flex items-center justify-between mb-2 sm:mb-3">
+            <button
+              onClick={goBack}
+              className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white/90 shadow-sm text-slate-600 hover:text-pink-600 hover:bg-white transition-all text-xs font-semibold"
+            >
+              <span className="text-xs font-bold group-hover:-translate-x-0.5 transition-transform">
+                ←
+              </span>
+              <span>Back to Home</span>
+            </button>
 
-          <div className="relative z-10">
-            {/* Top Bar with Sleek Back Button */}
-            <div className="flex items-center justify-between mb-6">
-              <button
-                onClick={goBack}
-                className="group flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/60 backdrop-blur-md border border-white/80 shadow-sm text-slate-600 hover:text-pink-600 hover:bg-white hover:border-pink-200 transition-all duration-300"
-              >
-                <span className="text-sm font-bold group-hover:-translate-x-1 transition-transform duration-300">
-                  ←
-                </span>
-                <span className="text-xs font-extrabold uppercase tracking-wider">
-                  Back to Home
-                </span>
-              </button>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/60 backdrop-blur-md border border-white/80 text-[10px] font-semibold text-slate-500 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Identity Portal
+            </div>
+          </div>
 
-              <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/50 backdrop-blur-md border border-white/80 text-[11px] font-bold text-slate-500 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                GlowCare Identity Gateway
+          {/* Header */}
+          <div className="text-center mb-3 sm:mb-4">
+            <div className="flex justify-center mb-1.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center shadow-md animate-float">
+                <FaHeartbeat className="text-white text-lg animate-pulse" />
               </div>
             </div>
 
-            {/* Header with Glowing Animated Heart Orb */}
-            <div className="text-center mb-8 sm:mb-12">
-              <div className="flex justify-center mb-4">
-                <div className="relative group">
-                  <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-pink-400 via-purple-400 to-sky-400 blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500 animate-pulse"></div>
-                  <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-3xl bg-gradient-to-br from-pink-500 via-purple-500 to-sky-400 flex items-center justify-center shadow-2xl animate-float">
-                    <FaHeartbeat className="text-white text-3xl animate-pulse" />
-                  </div>
-                </div>
-              </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+              Welcome to{" "}
+              <GradientText colors={["#f43f5e", "#a855f7", "#38bdf8"]}>
+                GlowCare
+              </GradientText>
+            </h1>
+            <p className="text-slate-600 text-xs font-normal mt-0.5 max-w-sm mx-auto">
+              Choose your role to access your personalized monitoring dashboard
+            </p>
+          </div>
 
-              <h1 className="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight">
-                Welcome to{" "}
-                <GradientText colors={["#ec4899", "#a855f7", "#38bdf8"]}>
-                  GlowCare
-                </GradientText>
-              </h1>
-              <p className="text-slate-600 text-sm sm:text-base font-medium mt-2 max-w-lg mx-auto">
-                Choose your portal to enter your personalized healthcare and clinical monitoring suite
-              </p>
-            </div>
+          {/* Role Cards – Distinct Soft Pastel Colors (Not all white) & Compact Height */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
+            {ROLES.map((role) => {
+              const isSelected = selectedRole === role.id;
 
-            {/* 3D Glass Role Selection Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 max-w-5xl mx-auto">
-              {ROLES.map((role) => {
-                const isSelected = selectedRole === role.id;
+              return (
+                <div
+                  key={role.id}
+                  onClick={() => selectRole(role.id)}
+                  className="cursor-pointer"
+                >
+                  <TiltedCard maxTilt={8} scale={1.02}>
+                    <div
+                      className={`relative rounded-2xl p-3.5 sm:p-4 backdrop-blur-xl border-2 transition-all duration-300 shadow-md flex flex-col justify-between ${
+                        isSelected
+                          ? `${role.borderActive} scale-[1.02]`
+                          : `${role.pastelCardBg} hover:scale-[1.01]`
+                      }`}
+                    >
+                      {/* Top Status */}
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold border shadow-xs ${role.pillBg}`}
+                        >
+                          {role.name}
+                        </span>
 
-                return (
-                  <div
-                    key={role.id}
-                    onClick={() => selectRole(role.id)}
-                    className="cursor-pointer"
-                  >
-                    <TiltedCard maxTilt={10} scale={1.03}>
-                      <div
-                        className={`relative rounded-[32px] p-6 sm:p-7 backdrop-blur-3xl border-2 transition-all duration-500 shadow-xl overflow-hidden flex flex-col justify-between min-h-[360px] ${
-                          isSelected
-                            ? `bg-white/70 ${role.borderActive} shadow-2xl scale-[1.03]`
-                            : "bg-white/40 border-white/80 hover:bg-white/55 hover:border-pink-200 hover:shadow-2xl"
-                        }`}
-                      >
-                        {/* Soft Ambient Inner Glow */}
                         <div
-                          className={`pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gradient-to-br ${role.glowColor} blur-2xl transition-opacity duration-500 ${
-                            isSelected ? "opacity-100" : "opacity-40"
+                          className={`w-4 h-4 rounded-full flex items-center justify-center transition-all duration-200 border ${
+                            isSelected
+                              ? "bg-slate-800 border-white text-white shadow-xs"
+                              : "bg-white/80 border-slate-300 text-transparent"
                           }`}
-                        ></div>
-
-                        {/* Top Selection Radio / Status Indicator */}
-                        <div className="flex items-center justify-between mb-4 relative z-10">
-                          <span
-                            className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border shadow-sm ${role.pillBg}`}
-                          >
-                            {role.name}
-                          </span>
-
-                          <div
-                            className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 border ${
-                              isSelected
-                                ? "bg-gradient-to-r from-pink-500 to-purple-600 border-white text-white shadow-md scale-110"
-                                : "bg-white/80 border-slate-300 text-transparent"
-                            }`}
-                          >
-                            <FaCheckCircle className="text-xs" />
-                          </div>
-                        </div>
-
-                        {/* Center Icon & Identity */}
-                        <div className="flex flex-col items-center text-center my-2 relative z-10">
-                          <div
-                            className={`w-20 h-20 rounded-3xl flex items-center justify-center mb-4 shadow-lg transition-all duration-500 ${
-                              isSelected
-                                ? `bg-gradient-to-br ${role.color} text-white shadow-xl scale-110`
-                                : "bg-white/70 border border-white text-slate-700"
-                            }`}
-                          >
-                            {React.cloneElement(role.icon, {
-                              className: `text-3xl transition-colors duration-300 ${
-                                isSelected ? "text-white" : ""
-                              }`,
-                            })}
-                          </div>
-
-                          <h3 className="text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                            <span>{role.name}</span>
-                          </h3>
-                          <span className="text-xs font-bold text-slate-400 mt-0.5">
-                            {role.title}
-                          </span>
-
-                          <p className="text-xs text-slate-600 mt-3 leading-relaxed font-medium">
-                            {role.desc}
-                          </p>
-                        </div>
-
-                        {/* Bottom Feature Badges */}
-                        <div className="mt-4 pt-4 border-t border-slate-200/50 flex flex-wrap justify-center gap-1.5 relative z-10">
-                          {role.tags.map((tag, idx) => (
-                            <span
-                              key={idx}
-                              className="text-[10px] font-bold bg-white/70 backdrop-blur-md text-slate-700 px-2.5 py-1 rounded-full border border-white shadow-sm flex items-center gap-1"
-                            >
-                              {tag.icon}
-                              <span>{tag.label}</span>
-                            </span>
-                          ))}
+                        >
+                          <FaCheckCircle className="text-[8px]" />
                         </div>
                       </div>
-                    </TiltedCard>
-                  </div>
-                );
-              })}
-            </div>
 
-            {/* Interactive Continue Action with Magnet */}
-            <div className="mt-10 sm:mt-12 flex flex-col items-center relative z-10">
-              <Magnet strength={selectedRole ? 18 : 0}>
-                <button
-                  onClick={continueToLogin}
-                  disabled={!selectedRole}
-                  className={`px-10 py-4.5 rounded-full font-black text-base sm:text-lg transition-all duration-300 flex items-center gap-3 shadow-2xl ${
-                    selectedRole
-                      ? "bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 text-white hover:shadow-pink-400/50 hover:scale-105 active:scale-95 cursor-pointer"
-                      : "bg-slate-200/80 text-slate-400 border border-slate-300/50 cursor-not-allowed opacity-60"
-                  }`}
-                >
-                  <AnimatePresence mode="wait">
-                    {selectedRole ? (
-                      <motion.span
-                        key={selectedRole}
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -5 }}
-                        className="flex items-center gap-2"
-                      >
-                        <ShinyText
-                          text={`Continue as ${
-                            selectedRole === "user"
-                              ? "Mother"
-                              : selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)
-                          }`}
-                          speed={3}
-                          className="text-white font-extrabold"
-                        />
-                        <FaArrowRight className="text-sm" />
-                      </motion.span>
-                    ) : (
-                      <span className="flex items-center gap-2">
-                        <span>Continue as ...</span>
-                        <FaArrowRight className="text-sm" />
-                      </span>
-                    )}
-                  </AnimatePresence>
-                </button>
-              </Magnet>
+                      {/* Center Identity */}
+                      <div className="flex flex-col items-center text-center my-0.5">
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center mb-1.5 shadow-sm ${role.iconBoxBg}`}
+                        >
+                          {role.icon}
+                        </div>
 
-              <p className="text-xs font-bold text-slate-500 mt-3">
-                {selectedRole ? (
-                  <span className="text-pink-600 flex items-center gap-1.5">
-                    <FaCheckCircle /> Ready to access{" "}
-                    {selectedRole.toUpperCase()} portal
-                  </span>
-                ) : (
-                  "Please select a role above to proceed to login"
-                )}
-              </p>
-            </div>
+                        <h3 className="text-base font-bold text-slate-800">
+                          {role.name}
+                        </h3>
+                        <span className="text-[10px] font-medium text-slate-500">
+                          {role.title}
+                        </span>
 
-            {/* Trust Badges Footer */}
-            <div className="mt-8 pt-5 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <FaLock className="text-emerald-500" />
-                256-bit SSL Encrypted
-              </span>
-              <span className="w-1 h-1 rounded-full bg-slate-300"></span>
-              <span className="flex items-center gap-1.5">
-                <FaShieldAlt className="text-sky-500" />
-                HIPAA Compliant
-              </span>
-              <span className="w-1 h-1 rounded-full bg-slate-300"></span>
-              <span className="flex items-center gap-1.5">
-                <FaHeartbeat className="text-pink-500" />
-                AI-Protected Motherhood
-              </span>
-            </div>
+                        <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                          {role.desc}
+                        </p>
+                      </div>
+
+                      {/* Feature Tags */}
+                      <div className="mt-2.5 pt-2 border-t border-slate-200/50 flex flex-wrap justify-center gap-1">
+                        {role.tags.map((tag, idx) => (
+                          <span
+                            key={idx}
+                            className="text-[8px] sm:text-[9px] font-medium bg-white/85 text-slate-700 px-1.5 py-0.5 rounded-full border border-slate-200/60 shadow-xs flex items-center gap-1"
+                          >
+                            {tag.icon}
+                            <span>{tag.label}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </TiltedCard>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Continue Action */}
+          <div className="mt-3.5 sm:mt-4 flex flex-col items-center">
+            <Magnet strength={selectedRole ? 12 : 0}>
+              <button
+                onClick={continueToLogin}
+                disabled={!selectedRole}
+                className={`px-7 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shadow-lg ${
+                  selectedRole
+                    ? "bg-gradient-to-r from-pink-400 via-rose-400 to-sky-400 text-white hover:shadow-pink-200 hover:scale-105 active:scale-95 cursor-pointer"
+                    : "bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed opacity-60"
+                }`}
+              >
+                <AnimatePresence mode="wait">
+                  {selectedRole ? (
+                    <motion.span
+                      key={selectedRole}
+                      initial={{ opacity: 0, y: 3 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -3 }}
+                      className="flex items-center gap-2"
+                    >
+                      <ShinyText
+                        text={`Continue as ${
+                          selectedRole === "user"
+                            ? "Mother"
+                            : selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)
+                        }`}
+                        speed={3}
+                        className="text-white font-bold"
+                      />
+                      <FaArrowRight className="text-xs" />
+                    </motion.span>
+                  ) : (
+                    <span className="flex items-center gap-1.5">
+                      <span>Select a role to continue</span>
+                      <FaArrowRight className="text-xs" />
+                    </span>
+                  )}
+                </AnimatePresence>
+              </button>
+            </Magnet>
+          </div>
+
+          {/* Footer Security Badges */}
+          <div className="mt-3 pt-2 border-t border-slate-200/50 flex flex-wrap items-center justify-center gap-3 text-[10px] text-slate-400">
+            <span className="flex items-center gap-1">
+              <FaLock className="text-emerald-500" />
+              256-bit Encrypted
+            </span>
+            <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span className="flex items-center gap-1">
+              <FaShieldAlt className="text-sky-500" />
+              HIPAA Compliant
+            </span>
+            <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span className="flex items-center gap-1">
+              <FaHeartbeat className="text-rose-400" />
+              Safe Motherhood
+            </span>
           </div>
         </motion.div>
       </div>

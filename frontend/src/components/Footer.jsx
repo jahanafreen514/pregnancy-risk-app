@@ -7,7 +7,7 @@ import {
 
 function Footer() {
   return (
-    <footer className="mt-8 bg-white border-t shadow-sm px-8 py-6">
+    <footer className="mt-8 bg-white/80 backdrop-blur-xl border-t border-pink-100/60 shadow-sm px-6 sm:px-8 py-6">
 
       <div className="flex flex-col md:flex-row justify-between items-center">
 

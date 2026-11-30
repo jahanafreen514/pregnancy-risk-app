@@ -231,18 +231,18 @@ const About = () => {
             </div>
           </div>
 
-          {/* Call to Action – Glowing Glassmorphic Banner */}
-          <div className="rounded-[36px] sm:rounded-[48px] bg-gradient-to-r from-pink-500/75 via-purple-500/75 to-sky-400/75 backdrop-blur-3xl border-2 border-white/80 p-8 sm:p-14 text-center text-white shadow-2xl hover:shadow-pink-300/60 transition-all duration-500">
-            <h2 className="text-3xl sm:text-4xl font-black mb-3.5 tracking-tight">
+          {/* Call to Action – Soft Pastel Glassmorphic Banner */}
+          <div className="rounded-[36px] sm:rounded-[48px] bg-gradient-to-r from-pink-100/90 via-purple-100/90 to-sky-100/90 backdrop-blur-3xl border-2 border-white/90 p-8 sm:p-12 text-center text-slate-800 shadow-xl hover:shadow-pink-200/50 transition-all duration-500">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-3 tracking-tight">
               Ready to Start Your Journey?
             </h2>
-            <p className="text-white/95 text-base sm:text-lg mb-7 max-w-xl mx-auto font-medium">
+            <p className="text-slate-600 text-sm sm:text-base mb-6 max-w-xl mx-auto font-medium">
               Join thousands of mothers who trust GlowCare for their pregnancy journey
             </p>
             <Magnet strength={18}>
               <Link
                 to="/starting"
-                className="inline-flex items-center gap-3 px-10 py-4.5 rounded-full bg-white text-pink-600 font-black text-base sm:text-lg shadow-2xl hover:shadow-white/50 hover:scale-105 active:scale-95 transition-all duration-300"
+                className="inline-flex items-center gap-3 px-9 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 text-white font-extrabold text-sm sm:text-base shadow-xl hover:shadow-pink-300 hover:scale-105 active:scale-95 transition-all duration-300"
               >
                 <span>Get Started</span>
                 <FaArrowRight />

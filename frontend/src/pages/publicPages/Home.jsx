@@ -68,21 +68,21 @@ const Home = () => {
                   </span>
                 </div>
 
-                {/* Main Heading – Large & Immersive */}
-                <h1 className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-black leading-[1.08] tracking-tight text-slate-800">
+                {/* Main Heading – Stable, Static & Responsive */}
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-slate-800">
                   <span>Smart Pregnancy</span>
                   <br />
                   <GradientText
                     colors={["#ec4899", "#a855f7", "#38bdf8", "#ec4899"]}
                     animationSpeed={6}
-                    className="mt-1"
+                    className="mt-1 inline-block"
                   >
                     Monitoring Platform
                   </GradientText>
                 </h1>
 
                 {/* Description */}
-                <p className="text-slate-600 text-base sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
                   Detect risks early, track maternal health in real-time, and connect
                   with doctors instantly using ML-powered insights designed for safe
                   motherhood.
@@ -245,58 +245,54 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {/* Feature 1 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {/* Feature 1 - Pastel Sky */}
             <div className="group relative">
-              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-cyan-400 to-sky-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
-              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 to-sky-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <div className="relative bg-sky-50/85 backdrop-blur-3xl rounded-[28px] p-6 sm:p-7 text-center border-2 border-sky-200/90 shadow-md shadow-sky-100/50 hover:shadow-xl hover:bg-sky-100/90 hover:-translate-y-1.5 transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-400 to-cyan-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-md group-hover:scale-110 transition-transform duration-300">
                   <FaUserMd />
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-800 mb-2">Doctor Support</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
+                <h3 className="text-lg font-extrabold text-slate-800 mb-1.5">Doctor Support</h3>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   Connect with certified healthcare professionals instantly
                 </p>
               </div>
             </div>
 
-            {/* Feature 2 */}
+            {/* Feature 2 - Pastel Emerald */}
             <div className="group relative">
-              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-emerald-400 to-teal-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
-              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <div className="relative bg-emerald-50/85 backdrop-blur-3xl rounded-[28px] p-6 sm:p-7 text-center border-2 border-emerald-200/90 shadow-md shadow-emerald-100/50 hover:shadow-xl hover:bg-emerald-100/90 hover:-translate-y-1.5 transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-md group-hover:scale-110 transition-transform duration-300">
                   <FaShieldAlt />
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-800 mb-2">Secure Records</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
+                <h3 className="text-lg font-extrabold text-slate-800 mb-1.5">Secure Records</h3>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   Bank-grade encryption for your sensitive health data
                 </p>
               </div>
             </div>
 
-            {/* Feature 3 */}
+            {/* Feature 3 - Pastel Purple */}
             <div className="group relative">
-              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-purple-400 to-pink-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
-              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <div className="relative bg-purple-50/85 backdrop-blur-3xl rounded-[28px] p-6 sm:p-7 text-center border-2 border-purple-200/90 shadow-md shadow-purple-100/50 hover:shadow-xl hover:bg-purple-100/90 hover:-translate-y-1.5 transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-md group-hover:scale-110 transition-transform duration-300">
                   <FaChartLine />
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-800 mb-2">ML Predictions</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
+                <h3 className="text-lg font-extrabold text-slate-800 mb-1.5">ML Predictions</h3>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   Early risk detection using advanced machine learning
                 </p>
               </div>
             </div>
 
-            {/* Feature 4 */}
+            {/* Feature 4 - Pastel Rose */}
             <div className="group relative">
-              <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-rose-400 to-pink-400 blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
-              <div className="relative bg-white/35 backdrop-blur-3xl rounded-[32px] p-7 sm:p-8 text-center border-2 border-white/80 shadow-xl hover:shadow-2xl hover:bg-white/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center mx-auto mb-5 text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <div className="relative bg-rose-50/85 backdrop-blur-3xl rounded-[28px] p-6 sm:p-7 text-center border-2 border-rose-200/90 shadow-md shadow-rose-100/50 hover:shadow-xl hover:bg-rose-100/90 hover:-translate-y-1.5 transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-md group-hover:scale-110 transition-transform duration-300">
                   <FaBell />
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-800 mb-2">Instant Alerts</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
+                <h3 className="text-lg font-extrabold text-slate-800 mb-1.5">Instant Alerts</h3>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   Real-time notifications for critical health changes
                 </p>
               </div>
@@ -366,26 +362,26 @@ const Home = () => {
         </section>
 
         {/* ========================================================================= */}
-        {/* 6. READY TO START YOUR JOURNEY? – GLOWING GLASSMORPHIC CTA               */}
+        {/* 6. READY TO START YOUR JOURNEY? – SOFT PASTEL GLASSMORPHIC CTA            */}
         {/* ========================================================================= */}
         <section className="w-full max-w-[96%] xl:max-w-7xl mx-auto py-10 sm:py-16 pb-20 sm:pb-28 relative z-10">
-          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[52px] bg-gradient-to-r from-pink-500/70 via-purple-500/70 to-sky-400/70 backdrop-blur-3xl border-2 border-white/70 p-10 sm:p-16 text-center shadow-2xl hover:shadow-pink-300/60 transition-all duration-500">
+          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] bg-gradient-to-r from-pink-100/90 via-purple-100/90 to-sky-100/90 backdrop-blur-3xl border-2 border-white/90 p-8 sm:p-14 text-center shadow-2xl hover:shadow-pink-200/50 transition-all duration-500">
             {/* Soft inner ambient lights */}
-            <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-3xl"></div>
-            <div className="pointer-events-none absolute bottom-0 left-0 w-96 h-96 bg-white/20 rounded-full blur-3xl"></div>
+            <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-white/40 rounded-full blur-3xl"></div>
+            <div className="pointer-events-none absolute bottom-0 left-0 w-96 h-96 bg-white/40 rounded-full blur-3xl"></div>
 
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              <h3 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight">
+            <div className="relative z-10 max-w-3xl mx-auto space-y-5">
+              <h3 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-800 tracking-tight">
                 🤰 Ready to Start Your Journey?
               </h3>
-              <p className="text-white/95 text-base sm:text-xl leading-relaxed font-medium">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
                 Join thousands of mothers who trust GlowCare for their maternal health monitoring.
               </p>
               <div className="pt-2">
                 <Magnet strength={20}>
                   <Link
                     to="/starting"
-                    className="inline-flex items-center justify-center gap-3 px-10 py-4.5 rounded-full bg-white text-pink-600 font-black text-base sm:text-lg shadow-2xl hover:shadow-white/50 hover:scale-105 active:scale-95 transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-3 px-9 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 text-white font-extrabold text-sm sm:text-base shadow-xl hover:shadow-pink-300 hover:scale-105 active:scale-95 transition-all duration-300"
                   >
                     <span>Get Started Now</span>
                     <FaArrowRight />

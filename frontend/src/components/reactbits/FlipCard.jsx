@@ -207,42 +207,42 @@ function SingleFlipCard({ card }) {
           </div>
         </div>
 
-        {/* BACK SIDE */}
-        <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900/90 via-purple-950/90 to-pink-950/90 text-white p-6 flex flex-col justify-between backdrop-blur-2xl border border-pink-400/30 shadow-2xl">
+        {/* BACK SIDE – Soft Pastel Glassmorphism (Replaced dark styling) */}
+        <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-3xl overflow-hidden bg-gradient-to-br from-pink-50/95 via-purple-50/95 to-sky-50/95 text-slate-800 p-6 flex flex-col justify-between backdrop-blur-3xl border-2 border-pink-200/80 shadow-2xl">
           <div>
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-300">
+            <div className="flex items-center justify-between border-b border-pink-200/50 pb-3 mb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center text-pink-600">
                   {card.icon}
                 </div>
-                <h4 className="text-sm font-bold text-white">{card.backTitle}</h4>
+                <h4 className="text-sm font-extrabold text-slate-800">{card.backTitle}</h4>
               </div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-pink-300">
-                AI Deep Dive
+              <span className="text-[10px] uppercase font-black tracking-wider text-pink-600 bg-pink-100/70 px-2 py-0.5 rounded-full border border-pink-200">
+                AI Insight
               </span>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed">{card.backDescription}</p>
+            <p className="text-xs text-slate-600 leading-relaxed font-medium">{card.backDescription}</p>
           </div>
 
-          {/* Stats Badges */}
-          <div className="grid grid-cols-3 gap-2 my-2 py-3 border-y border-white/10">
+          {/* Stats Badges – Soft Pastel Glass */}
+          <div className="grid grid-cols-3 gap-2 my-2 py-3 border-y border-pink-200/50">
             {card.stats.map((s, idx) => (
-              <div key={idx} className="text-center bg-white/5 rounded-xl p-1.5">
-                <p className="text-[9px] uppercase tracking-wider text-pink-300 font-semibold">
+              <div key={idx} className="text-center bg-white/85 rounded-xl p-2 border border-pink-100 shadow-xs">
+                <p className="text-[9px] uppercase tracking-wider text-pink-600 font-bold">
                   {s.label}
                 </p>
-                <p className="text-xs font-extrabold text-white mt-0.5">{s.value}</p>
+                <p className="text-xs font-black text-slate-800 mt-0.5">{s.value}</p>
               </div>
             ))}
           </div>
 
           {/* Footer note */}
-          <div className="flex items-center justify-between text-[11px] text-pink-200">
-            <span className="flex items-center gap-1 font-semibold">
-              <FaShieldAlt className="text-pink-400" /> GlowCare AI Standard
+          <div className="flex items-center justify-between text-[11px] text-slate-600 font-medium">
+            <span className="flex items-center gap-1 font-bold text-pink-600">
+              <FaShieldAlt className="text-pink-500" /> GlowCare Standard
             </span>
-            <span className="text-[10px] text-gray-400">Click to return</span>
+            <span className="text-[10px] text-slate-400">Tap to flip back</span>
           </div>
         </div>
       </div>
