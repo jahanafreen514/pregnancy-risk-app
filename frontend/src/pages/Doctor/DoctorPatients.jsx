@@ -163,112 +163,69 @@ const DoctorPatients = () => {
       className="relative min-h-screen overflow-y-auto bg-cover bg-center flex"
       style={{ backgroundImage: `url(${bg})` }}
     >
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm" />
+      {/* Glass Overlay with gentle pastel gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"></div>
 
-      {/* SIDEBAR */}
-      <div className="relative z-10 w-64 bg-white/85 backdrop-blur-xl border-r border-pink-100 h-full flex flex-col">
-        <div className="p-5 border-b border-pink-100">
-          <Link to="/doctor-dashboard">
-            <h1 className="text-2xl font-bold text-pink-500">GlowCare</h1>
-            <p className="text-xs text-gray-500">Doctor Portal</p>
-          </Link>
-
-          <div className="mt-4 p-3 rounded-2xl bg-gradient-to-r from-pink-50 to-sky-50 flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold">
-              {doctor?.name?.charAt(0)?.toUpperCase() || "D"}
-            </div>
-            <div>
-              <p className="font-semibold text-sm">{doctor?.name || "Doctor"}</p>
-              <p className="text-xs text-gray-500">{doctor?.specialization || "Gynecologist"}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex-1 p-3 space-y-2">
-          <NavItem label="Dashboard" icon={<FaChartLine />} to="/doctor-dashboard" active={false} />
-          <NavItem
-            label="Patients"
-            icon={<FaUsers />}
-            to="/doctor-patients"
-            active={true}
-            badge={highRisk}
-          />
-          <NavItem label="Appointments" icon={<FaCalendarCheck />} to="/doctor-appointments" />
-          <NavItem label="Reports" icon={<FaFileMedical />} to="/doctor-reports" />
-          <NavItem label="Prescriptions" icon={<FaPrescription />} to="/doctor-prescriptions" />
-          <NavItem label="Notifications" icon={<FaBell />} to="/doctor-notifications" />
-          <NavItem label="Profile" icon={<FaUserMd />} to="/doctor-profile" />
-          <NavItem label="Settings" icon={<FaCog />} to="/doctor-settings" />
-        </div>
-
-        <div className="p-3 border-t border-pink-100">
-          <button
-            onClick={() => {
-              localStorage.removeItem("currentUser");
-              window.location.href = "/doctor-login";
-            }}
-            className="w-full flex items-center justify-center gap-2 bg-pink-50 text-pink-600 py-3 rounded-xl font-semibold"
-          >
-            <FaSignOutAlt />
-            Logout
-          </button>
-        </div>
-      </div>
+      {/* Floating Blobs */}
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse pointer-events-none"></div>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse pointer-events-none" style={{ animationDelay: "2s" }}></div>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 min-h-screen">
+      <div className="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen">
         {/* HEADER */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div>
-            <h2 className="text-3xl font-bold text-gray-800 flex gap-2 items-center">
-              <FaUsers className="text-pink-500" />
-              Patients
+            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex gap-2 items-center">
+              <FaUsers className="text-pink-500 animate-bounce" />
+              Patient Telemetry & Records
             </h2>
-            <p className="text-sm text-gray-500">Patient monitoring and medical records</p>
+            <p className="text-xs text-gray-500 mt-0.5">Real-time risk triage, vitals, and gestational profiles</p>
           </div>
 
-          <button
-            onClick={loadPatients}
-            className="bg-white px-4 py-2 rounded-xl shadow flex gap-2 items-center"
-          >
-            <FaSpinner />
-            Refresh
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={loadPatients}
+              className="bg-white/70 hover:bg-white text-gray-700 font-bold text-xs px-4 py-2.5 rounded-2xl border border-white/80 shadow-xs hover:shadow-md transition-all flex gap-2 items-center"
+            >
+              <FaSpinner className={loading ? "animate-spin" : ""} />
+              Refresh Roster
+            </button>
+          </div>
         </div>
 
         {/* STATS */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <StatCard title="Total Patients" value={totalPatients} icon={<FaUsers />} />
-          <StatCard title="High Risk" value={highRisk} icon={<FaAmbulance />} />
-          <StatCard title="Need Attention" value={mediumRisk} icon={<FaExclamationTriangle />} />
-          <StatCard title="Stable" value={lowRisk} icon={<FaCheckCircle />} />
+          <StatCard title="Total Patients" value={totalPatients} icon={<FaUsers />} color="pink" />
+          <StatCard title="Critical Risk" value={highRisk} icon={<FaAmbulance />} color="red" />
+          <StatCard title="Need Attention" value={mediumRisk} icon={<FaExclamationTriangle />} color="yellow" />
+          <StatCard title="Stable Track" value={lowRisk} icon={<FaCheckCircle />} color="green" />
         </div>
 
         {/* FILTERS */}
-        <div className="bg-white/80 rounded-2xl p-4 shadow mb-6 flex gap-3 flex-wrap">
-          <div className="flex-1 relative">
-            <FaSearch className="absolute left-3 top-3 text-gray-400" />
+        <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-4 shadow-sm border border-white/70 mb-6 flex gap-3 flex-wrap">
+          <div className="flex-1 min-w-[220px] relative">
+            <FaSearch className="absolute left-3.5 top-3.5 text-gray-400" />
             <input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search patient name or email"
-              className="w-full pl-10 py-2 rounded-xl border border-pink-100 outline-none focus:ring-2 focus:ring-pink-400"
+              placeholder="Search patient by name or email..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-white/80 bg-white/70 text-sm font-semibold outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition-all shadow-xs"
             />
           </div>
 
           <select
             value={riskFilter}
             onChange={(e) => setRiskFilter(e.target.value)}
-            className="px-4 rounded-xl border border-pink-100 outline-none focus:ring-2 focus:ring-pink-400"
+            className="px-4 py-2.5 rounded-2xl border border-white/80 bg-white/70 text-xs font-bold outline-none focus:ring-2 focus:ring-pink-400 shadow-xs"
           >
-            <option value="all">All Risk</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Low">Low</option>
+            <option value="all">All Risk Tiers</option>
+            <option value="High">🔴 High Risk</option>
+            <option value="Medium">🟠 Moderate Risk</option>
+            <option value="Low">🟢 Low Risk / Stable</option>
           </select>
 
-          <button onClick={clearFilters} className="px-4 rounded-xl bg-pink-100 text-pink-600">
-            Clear
+          <button onClick={clearFilters} className="px-5 py-2.5 rounded-2xl bg-white/80 hover:bg-white text-gray-700 text-xs font-bold border border-white/80 shadow-xs transition-all">
+            Clear Filters
           </button>
         </div>
 
@@ -277,116 +234,85 @@ const DoctorPatients = () => {
           {filteredPatients.map((patient) => (
             <div
               key={patient.id}
-              className="bg-white/90 backdrop-blur-xl rounded-3xl border border-pink-100 shadow-lg hover:shadow-2xl transition-all duration-300 p-5"
+              className="bg-gradient-to-br from-pink-500/10 via-white/80 to-sky-500/10 backdrop-blur-2xl rounded-3xl border border-white/80 shadow-[0_8px_32px_rgba(244,114,182,0.06)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 p-6 flex flex-col justify-between"
             >
-              {/* Patient Header */}
-              <div className="flex justify-between items-start">
-                <div className="flex gap-3 items-center">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-white text-xl font-bold">
-                    {patient.name?.charAt(0)}
+              <div>
+                {/* Patient Header */}
+                <div className="flex justify-between items-start gap-3">
+                  <div className="flex gap-3.5 items-center">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-white text-lg font-bold shadow-md shadow-pink-200">
+                      {patient.name?.charAt(0)}
+                    </div>
+                    <div>
+                      <h3 className="font-extrabold text-gray-800 text-base">{patient.name}</h3>
+                      <p className="text-xs text-gray-500 truncate max-w-[150px]">{patient.email}</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5 font-mono">ID: {String(patient.id).slice(0, 8)}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-bold text-gray-800">{patient.name}</h3>
-                    <p className="text-xs text-gray-500">{patient.email}</p>
-                    <p className="text-xs text-gray-400 mt-1">Patient ID : {patient.id}</p>
+
+                  {/* Risk Badge */}
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-bold border shadow-xs ${
+                      patient.riskLevel?.toLowerCase() === "high"
+                        ? "bg-rose-100 text-rose-700 border-rose-200"
+                        : patient.riskLevel?.toLowerCase() === "medium" || patient.riskLevel?.toLowerCase() === "moderate"
+                        ? "bg-amber-100 text-amber-700 border-amber-200"
+                        : "bg-emerald-100 text-emerald-700 border-emerald-200"
+                    }`}
+                  >
+                    {patient.riskLevel}
+                  </span>
+                </div>
+
+                {/* Medical Summary */}
+                <div className="grid grid-cols-2 gap-2.5 mt-5">
+                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-3 border border-white/70">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Age</p>
+                    <p className="font-extrabold text-gray-800 text-sm mt-0.5">{patient.age}</p>
+                  </div>
+
+                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-3 border border-white/70">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Pregnancy Week</p>
+                    <p className="font-extrabold text-pink-600 text-sm mt-0.5">{patient.pregnancyWeek}</p>
                   </div>
                 </div>
 
-                {/* Risk Badge */}
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                    patient.riskLevel?.toLowerCase() === "high"
-                      ? "bg-red-100 text-red-600"
-                      : patient.riskLevel?.toLowerCase() === "medium"
-                      ? "bg-orange-100 text-orange-600"
-                      : "bg-green-100 text-green-600"
-                  }`}
-                >
-                  {patient.riskLevel}
-                </span>
-              </div>
-
-              {/* Medical Summary */}
-              <div className="grid grid-cols-2 gap-3 mt-5">
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-xs text-gray-400">Age</p>
-                  <p className="font-bold text-gray-700">{patient.age}</p>
-                </div>
-
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-xs text-gray-400">Pregnancy Week</p>
-                  <p className="font-bold text-gray-700">{patient.pregnancyWeek}</p>
-                </div>
-
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-xs text-gray-400">Blood Pressure</p>
-                  <p className="font-bold text-gray-700">
-                    {patient.vitals?.systolic_bp || "-"} / {patient.vitals?.diastolic_bp || "-"}
-                  </p>
-                </div>
-
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-xs text-gray-400">Heart Rate</p>
-                  <p className="font-bold text-gray-700">{patient.vitals?.heart_rate || "-"} bpm</p>
+                {/* Risk Bar */}
+                <div className="mt-4 bg-white/60 backdrop-blur-md p-3 rounded-2xl border border-white/70">
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-gray-500 font-semibold">Risk Probability Score</span>
+                    <span className="font-bold text-gray-800">{patient.riskScore}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200/80 rounded-full h-2 overflow-hidden">
+                    <div 
+                      className={`h-full rounded-full transition-all duration-500 ${
+                        patient.riskScore > 65 ? "bg-rose-500" : patient.riskScore > 35 ? "bg-amber-500" : "bg-emerald-500"
+                      }`}
+                      style={{ width: `${patient.riskScore}%` }}
+                    ></div>
+                  </div>
                 </div>
               </div>
 
-              {/* AI RISK */}
-              <div className="mt-4 p-3 rounded-xl bg-gradient-to-r from-pink-50 to-sky-50">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-500">AI Risk Score</span>
-                  <span className="font-bold text-pink-600">{patient.riskScore}%</span>
-                </div>
-                <div className="h-2 bg-white rounded-full mt-2 overflow-hidden">
-                  <div
-                    className="h-full bg-pink-500 rounded-full"
-                    style={{ width: `${patient.riskScore}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Symptoms */}
-              <div className="mt-4">
-                <p className="text-xs font-semibold text-gray-500 mb-2">Recent Symptoms</p>
-                <div className="flex flex-wrap gap-2">
-                  {patient.symptoms?.slice(0, 3).map((symptom, index) => (
-                    <span
-                      key={index}
-                      className="bg-pink-50 text-pink-600 px-3 py-1 rounded-full text-xs"
-                    >
-                      {symptom}
-                    </span>
-                  ))}
-                  {patient.symptoms?.length > 3 && (
-                    <span className="bg-gray-100 text-gray-500 px-3 py-1 rounded-full text-xs">
-                      +{patient.symptoms.length - 3}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* BUTTON */}
+              {/* Action Button */}
               <button
                 onClick={() => openPatient(patient)}
-                className="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-sky-400 text-white font-semibold hover:scale-[1.02] transition"
+                className="w-full mt-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white font-bold text-xs shadow-md shadow-pink-200/70 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
               >
-                <FaNotesMedical className="inline mr-2" />
-                View Medical Record
+                <FaFileMedical />
+                Inspect Clinical Telemetry
               </button>
             </div>
           ))}
-        </div>
 
-        {/* EMPTY STATE */}
-        {filteredPatients.length === 0 && (
-          <div className="bg-white/80 rounded-3xl p-10 text-center shadow">
-            <FaUsers className="text-5xl mx-auto text-gray-300 mb-3" />
-            <h3 className="font-bold text-gray-600">No Patients Found</h3>
-            <p className="text-sm text-gray-400 mt-2">
-              Patients will appear after prediction data is shared
-            </p>
-          </div>
-        )}
+          {filteredPatients.length === 0 && (
+            <div className="col-span-full py-16 text-center bg-white/60 backdrop-blur-xl rounded-3xl border border-white/80 p-8">
+              <FaUsers className="mx-auto text-4xl text-gray-300 mb-2" />
+              <p className="text-gray-700 font-bold">No patients match the filter criteria</p>
+              <p className="text-xs text-gray-400 mt-1">Try resetting the risk filter or search keywords.</p>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* MEDICAL RECORD MODAL */}

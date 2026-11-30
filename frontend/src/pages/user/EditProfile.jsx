@@ -182,17 +182,17 @@ const EditProfile = () => {
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Glass Overlay */}
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+      {/* Glass Overlay with gentle pastel gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"></div>
 
       {/* Floating Blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-20 animate-pulse"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse"></div>
       <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse"
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
       <div
-        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-10 animate-pulse"
+        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-15 animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
 
@@ -201,10 +201,10 @@ const EditProfile = () => {
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
-          className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-green-500 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3"
+          className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md"
         >
           <FaCheckCircle className="text-2xl" />
-          <span className="font-semibold">Profile Updated Successfully! 🎉</span>
+          <span className="font-bold">Profile Updated Successfully! 🎉</span>
         </motion.div>
       )}
 
@@ -218,15 +218,15 @@ const EditProfile = () => {
           {/* Header */}
           <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-800 flex items-center gap-3">
+              <h1 className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex items-center gap-3">
                 <FaEdit className="text-pink-500" />
                 Edit Profile
               </h1>
-              <p className="text-gray-500 mt-1">Update your maternal health information</p>
+              <p className="text-gray-500 text-sm mt-0.5">Update your clinical maternal health information</p>
             </div>
             <Link
               to="/profile"
-              className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-5 py-2.5 rounded-xl shadow-sm border border-pink-100 hover:shadow-md transition-all duration-300 text-gray-700 hover:text-pink-500"
+              className="flex items-center gap-2 bg-white/70 hover:bg-white backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-sm border border-white/80 transition-all duration-300 text-gray-700 hover:text-pink-600 font-bold text-xs"
             >
               <FaArrowLeft />
               Back to Profile
@@ -236,27 +236,29 @@ const EditProfile = () => {
           {/* Main Card */}
           <motion.div
             whileHover={{ y: -2 }}
-            className="bg-white/80 backdrop-blur-2xl rounded-3xl shadow-xl p-6 sm:p-8 lg:p-10 border border-white/70"
+            className="bg-gradient-to-br from-pink-500/10 via-white/80 to-sky-500/10 backdrop-blur-2xl rounded-3xl shadow-[0_8px_32px_rgba(244,114,182,0.08)] p-6 sm:p-8 lg:p-10 border border-white/70"
           >
             <div className="flex flex-col md:flex-row gap-8">
               {/* Left - Avatar & Info */}
               <div className="md:w-64 flex-shrink-0">
                 <div className="text-center">
                   <motion.div
-                    whileHover={{ scale: 1.08, rotate: 3 }}
-                    className="w-32 h-32 rounded-full mx-auto bg-gradient-to-br from-pink-100 to-sky-100 flex items-center justify-center border-4 border-pink-200 shadow-lg"
+                    whileHover={{ scale: 1.05, rotate: 2 }}
+                    className="w-32 h-32 rounded-full mx-auto bg-gradient-to-br from-pink-400 to-sky-300 p-1 shadow-md shadow-pink-200"
                   >
-                    <span className="text-5xl font-bold text-pink-500">
-                      {getInitials()}
-                    </span>
+                    <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                      <span className="text-4xl font-extrabold bg-gradient-to-br from-pink-500 to-sky-500 bg-clip-text text-transparent">
+                        {getInitials()}
+                      </span>
+                    </div>
                   </motion.div>
                   <h3 className="text-xl font-bold text-gray-800 mt-4">{formData.name || "Your Name"}</h3>
-                  <p className="text-gray-500 text-sm">Expecting Mother</p>
+                  <p className="text-gray-500 text-xs font-semibold uppercase tracking-wider">Expecting Mother</p>
                   
-                  <div className="mt-6 p-4 bg-gradient-to-r from-pink-50 to-sky-50 rounded-2xl border border-pink-100/50">
-                    <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+                  <div className="mt-6 p-4 bg-white/60 backdrop-blur-md rounded-2xl border border-white/80">
+                    <div className="flex items-center justify-center gap-2 text-xs font-medium text-gray-600">
                       <FaHeartbeat className="text-pink-500" />
-                      <span>Keep your information up to date</span>
+                      <span>Encrypted Clinical Storage</span>
                     </div>
                   </div>
                 </div>
@@ -268,7 +270,7 @@ const EditProfile = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {/* Name */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                         <FaUser className="inline mr-2 text-pink-400" />
                         Full Name *
                       </label>
@@ -278,14 +280,14 @@ const EditProfile = () => {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Enter your full name"
-                        className={`w-full rounded-xl border ${errors.name ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'} bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md`}
+                        className={`w-full rounded-2xl border ${errors.name ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'} bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs`}
                       />
                       {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                     </div>
 
                     {/* Email */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                         <FaEnvelope className="inline mr-2 text-pink-400" />
                         Email Address *
                       </label>
@@ -295,14 +297,14 @@ const EditProfile = () => {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="Enter your email"
-                        className={`w-full rounded-xl border ${errors.email ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'} bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md`}
+                        className={`w-full rounded-2xl border ${errors.email ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'} bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs`}
                       />
                       {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
 
                     {/* Phone */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                         <FaPhone className="inline mr-2 text-pink-400" />
                         Phone Number *
                       </label>
@@ -312,14 +314,14 @@ const EditProfile = () => {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="Enter your phone number"
-                        className={`w-full rounded-xl border ${errors.phone ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'} bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md`}
+                        className={`w-full rounded-2xl border ${errors.phone ? 'border-red-400 ring-2 ring-red-100' : 'border-pink-100'} bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs`}
                       />
                       {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                     </div>
 
                     {/* Blood Group */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                         <FaTint className="inline mr-2 text-pink-400" />
                         Blood Group
                       </label>
@@ -327,7 +329,7 @@ const EditProfile = () => {
                         name="bloodGroup"
                         value={formData.bloodGroup}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md"
+                        className="w-full rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs"
                       >
                         <option value="A+">A+</option>
                         <option value="A-">A-</option>
@@ -342,7 +344,7 @@ const EditProfile = () => {
 
                     {/* Due Date */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                         <FaBaby className="inline mr-2 text-pink-400" />
                         Last menstrual period (LMP)
                       </label>
@@ -351,13 +353,13 @@ const EditProfile = () => {
                         name="lmpDate"
                         value={formData.lmpDate}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md"
+                        className="w-full rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs"
                       />
                     </div>
 
                     {/* Weight */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                         <FaHeartbeat className="inline mr-2 text-pink-400" />
                         Weight (kg)
                       </label>
@@ -367,34 +369,39 @@ const EditProfile = () => {
                         value={formData.weight}
                         onChange={handleChange}
                         placeholder="Enter your weight"
-                        className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md"
+                        className="w-full rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs"
                       />
                     </div>
                   </div>
 
                   {/* Address */}
                   <div>
-                    <div className="mb-1.5 flex items-center justify-between gap-3"><label className="block text-sm font-medium text-gray-700">
-                      <FaMapMarkerAlt className="inline mr-2 text-pink-400" />
-                      Address
-                    </label><button type="button" onClick={useCurrentLocation} className="text-xs font-semibold text-sky-600 hover:text-pink-600">Use current location</button></div>
+                    <div className="mb-1.5 flex items-center justify-between gap-3">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-600">
+                        <FaMapMarkerAlt className="inline mr-2 text-pink-400" />
+                        Address
+                      </label>
+                      <button type="button" onClick={useCurrentLocation} className="text-xs font-bold text-sky-600 hover:text-pink-600">
+                        📍 Use current GPS location
+                      </button>
+                    </div>
                     <textarea
                       name="address"
                       value={formData.address}
                       onChange={handleChange}
                       placeholder="Enter your address"
                       rows="3"
-                      className="w-full rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-md resize-none"
+                      className="w-full rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-100 hover:shadow-xs resize-none"
                     />
                     {errors.address && <p className="text-red-500 text-xs mt-1">{errors.address}</p>}
                   </div>
 
                   {/* Buttons */}
-                  <div className="flex flex-wrap gap-4 pt-4 border-t border-pink-100/50">
+                  <div className="flex flex-wrap gap-4 pt-4 border-t border-pink-100/60">
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="flex-1 min-w-[140px] bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white px-6 py-3 rounded-xl font-semibold hover:scale-105 hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="flex-1 min-w-[140px] bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white px-6 py-3.5 rounded-2xl font-bold text-xs shadow-md shadow-pink-200/70 hover:scale-[1.01] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isLoading ? (
                         <>
@@ -404,7 +411,7 @@ const EditProfile = () => {
                       ) : (
                         <>
                           <FaSave />
-                          Save Changes
+                          Save Profile Changes
                         </>
                       )}
                     </button>
@@ -412,17 +419,17 @@ const EditProfile = () => {
                     <button
                       type="button"
                       onClick={handleCancel}
-                      className="bg-white/80 text-gray-700 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 hover:shadow-md transition-all duration-300 border border-pink-100 flex items-center gap-2"
+                      className="bg-white/80 text-gray-700 px-6 py-3.5 rounded-2xl font-bold text-xs hover:bg-gray-100 transition-all duration-300 border border-gray-200 flex items-center gap-2"
                     >
                       <FaTimes />
                       Cancel
                     </button>
                   </div>
-                  {errors.submit && <p className="text-center text-sm text-red-600">{errors.submit}</p>}
+                  {errors.submit && <p className="text-center text-xs font-semibold text-red-600">{errors.submit}</p>}
 
                   {/* Info Text */}
-                  <p className="text-xs text-gray-400 text-center mt-4">
-                    * Required fields. Your information is kept secure and private.
+                  <p className="text-[11px] text-gray-400 text-center mt-3">
+                    * Required fields. All health telemetry is stored in compliance with privacy guidelines.
                   </p>
                 </form>
               </div>

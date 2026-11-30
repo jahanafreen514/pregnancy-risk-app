@@ -797,204 +797,29 @@ x=>x.status==="completed"
       }}
     >
 
-      <div className="absolute inset-0 bg-white/75 backdrop-blur-sm"/>
-
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-20 animate-pulse"/>
-
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse"/>
-
-
-      {/* SIDEBAR */}
-
-      <aside className="relative z-10 w-64 bg-white/85 backdrop-blur-2xl border-r border-pink-100 flex-shrink-0 h-full flex flex-col">
-
-
-        <div className="p-5 border-b border-pink-100">
-
-          <Link to="/doctor-dashboard">
-
-            <h1 className="text-2xl font-bold text-pink-500">
-              GlowCare
-            </h1>
-
-            <p className="text-xs text-gray-500">
-              Doctor Portal
-            </p>
-
-          </Link>
-
-
-
-          <div className="mt-4 flex items-center gap-3 p-3 bg-gradient-to-r from-pink-50 to-sky-50 rounded-2xl border border-pink-100">
-
-
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-lg">
-
-              {
-                doctor?.name
-                ?.charAt(0)
-                ?.toUpperCase()
-                ||
-                "D"
-              }
-
-            </div>
-
-
-            <div>
-
-              <p className="text-sm font-semibold text-gray-800">
-
-                {
-                  doctor?.name || "Doctor"
-                }
-
-              </p>
-
-
-              <p className="text-xs text-gray-500">
-
-                {
-                  doctor?.specialization ||
-                  "Gynecologist"
-                }
-
-              </p>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-
-
-          <NavItem
-            label="Dashboard"
-            icon={<FaChartLine/>}
-            to="/doctor-dashboard"
-          />
-
-
-          <NavItem
-            label="Patients"
-            icon={<FaUsers/>}
-            to="/doctor-patients"
-          />
-
-
-          <NavItem
-            label="Appointments"
-            icon={<FaCalendarCheck/>}
-            to="/doctor-appointments"
-          />
-
-
-          <NavItem
-            label="Reports"
-            icon={<FaFileMedical/>}
-            to="/doctor-reports"
-          />
-
-
-          <NavItem
-            label="Prescriptions"
-            icon={<FaPrescription/>}
-            to="/doctor-prescriptions"
-            active
-          />
-
-
-          <NavItem
-            label="Notifications"
-            icon={<FaBell/>}
-            to="/doctor-notifications"
-          />
-
-
-          <NavItem
-            label="Profile"
-            icon={<FaUserMd/>}
-            to="/doctor-profile"
-          />
-
-        </nav>
-
-
-
-        <div className="p-3 border-t border-pink-100">
-
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 bg-pink-50 text-pink-600 px-4 py-2.5 rounded-xl"
-          >
-
-            <FaSignOutAlt/>
-
-            Logout
-
-          </button>
-
-        </div>
-
-
-      </aside>
-
-
-
-
-
-      {/* MAIN */}
-
-
-      <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 overflow-y-auto min-h-screen">
-
-
-        <header className="flex justify-between items-center mb-6">
-
-
+      {/* Glass Overlay with gentle pastel gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"/>
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse pointer-events-none"/>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse pointer-events-none"/>
+
+      {/* MAIN CONTENT */}
+      <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 overflow-y-auto min-h-screen">
+        <header className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div>
-
-            <h2 className="text-2xl font-extrabold text-gray-800 flex gap-2 items-center">
-
-              <FaPrescription className="text-pink-500"/>
-
-              Prescriptions
-
+            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex gap-2 items-center">
+              <FaPrescription className="text-pink-500 animate-bounce"/>
+              e-Prescription Management Console
             </h2>
-
-
-            <p className="text-sm text-gray-500">
-
-              Manage patient medicines
-
-            </p>
-
-
+            <p className="text-xs text-gray-500 mt-0.5">Issue digital prescriptions, schedule dosages & monitor patient adherence</p>
           </div>
 
-
-
           <button
-
             onClick={openNewPrescription}
-
-            className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-5 py-3 rounded-xl flex items-center gap-2"
-
+            className="group relative overflow-hidden bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white font-bold text-xs px-5 py-3 rounded-2xl shadow-md hover:shadow-pink-300/50 hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
           >
-
-            <FaPlus/>
-
-            New Prescription
-
+            <FaPlus className="transition-transform group-hover:rotate-90"/>
+            Issue New Prescription
           </button>
-
-
         </header>
 
 

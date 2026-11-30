@@ -121,18 +121,18 @@ function DoctorVerification() {
     <AdminLayout activeTab="verification">
       <div className="space-y-6 max-w-7xl mx-auto">
         {/* HEADER */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-sm border border-pink-100">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white/80 backdrop-blur-2xl p-6 sm:p-8 rounded-3xl shadow-xl border border-white/70">
           <div>
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-sky-400 flex items-center justify-center text-white text-xl shadow-md">
                 <FaShieldAlt />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-                  Doctor Certificate Verification
+                <h1 className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-gray-900 via-pink-600 to-sky-600 bg-clip-text text-transparent">
+                  Clinical License Verification
                 </h1>
-                <p className="text-sm text-gray-500 mt-0.5">
-                  AI + ML + OCR Intelligent Document Verification Dashboard
+                <p className="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">
+                  AI-Assisted OCR Credential Validation & Telemedicine Licensing Console
                 </p>
               </div>
             </div>
@@ -144,9 +144,9 @@ function DoctorVerification() {
               <button
                 key={tab}
                 onClick={() => setFilter(tab)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all capitalize ${filter === tab
-                  ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-md"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all capitalize ${filter === tab
+                  ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-md shadow-pink-200/50 scale-105"
+                  : "bg-white/70 text-gray-600 border border-pink-100 hover:bg-pink-50/80"
                   }`}
               >
                 {tab.replace(/_/g, " ")} ({tab === "all" ? doctors.length : tab === "needs_review" ? doctors.filter((d) => d.verification_status !== "approved" && d.verification_status !== "rejected").length : doctors.filter((d) => d.verification_status === tab).length})
@@ -154,7 +154,7 @@ function DoctorVerification() {
             ))}
             <button
               onClick={fetchPendingDoctors}
-              className="p-2 rounded-full text-gray-500 hover:bg-pink-50 hover:text-pink-600 transition"
+              className="p-2.5 rounded-2xl bg-white/70 border border-pink-100 text-gray-500 hover:text-pink-600 hover:bg-pink-50/80 shadow-sm transition-all"
               title="Refresh"
             >
               <FaRedoAlt className={loading ? "animate-spin" : ""} />

@@ -289,76 +289,43 @@ function Appointments() {
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Glass Overlay */}
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+      {/* Glass Overlay with gentle pastel gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"></div>
 
       {/* Floating Blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-20 animate-pulse"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse"></div>
       <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse"
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
       <div
-        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-10 animate-pulse"
+        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-15 animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
 
       <UserSidebar />
-      <div className="hidden">
-        <Link to="/dashboard" className="block">
-          <h1 className="text-2xl font-bold text-pink-500">GlowCare</h1>
-          <p className="text-sm text-gray-500">Maternal Health System</p>
-        </Link>
-
-        <div className="mt-8 space-y-2 flex-1 overflow-y-auto">
-          <NavItem label="Dashboard" icon={<FaHeartbeat />} to="/dashboard"/>
-          <NavItem label="Reports" icon={<FaFileMedical />} to="/reports" />
-          <NavItem label="Prescriptions" icon={<FaFileMedical />} to="/prescriptions" />
-          <NavItem label="Pregnancy Toolkit" icon={<FaBaby />} to="/toolkit" />
-          <NavItem label="Symptoms" icon={<FaNotesMedical />} to="/symptoms" />
-          <NavItem label="Suggestions" icon={<FaLightbulb />} to="/suggestions" />
-          <NavItem label="Prediction" icon={<FaChartLine />} to="/prediction" />
-          <NavItem label="Alerts" icon={<FaBell />} to="/alerts" />
-          <NavItem label="Appointments" icon={<FaCalendarAlt />} to="/appointment" active />
-          <NavItem label="Reminders" icon={<FaBell />} to="/reminders" />
-          <NavItem label="Feedback" icon={<FaLightbulb />} to="/share-feedback" />
-          <NavItem label="Profile" icon={<FaUser />} to="/profile" />
-          <NavItem label="Settings" icon={<FaShieldAlt />} to="/settings" />
-        </div>
-
-        <div className="pt-4 border-t border-pink-100/50">
-          <button
-            onClick={() => {
-              localStorage.removeItem("currentUser");
-              window.location.href = "/login";
-            }}
-            className="w-full bg-pink-100 text-pink-600 px-5 py-2 rounded-xl hover:bg-pink-200 transition-all duration-300 text-sm font-semibold"
-          >
-            Logout
-          </button>
-        </div>
-      </div>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen">
+      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto">
         {/* Top Bar */}
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/30 backdrop-blur-sm py-3 px-4 rounded-2xl -mx-4 z-20">
+        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div>
-            <h2 className="text-2xl font-extrabold text-gray-800 flex items-center gap-2">
-              <FaCalendarAlt className="text-pink-500" />
-              Find a Doctor
+            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex items-center gap-2">
+              <FaCalendarAlt className="text-pink-500 animate-bounce" />
+              Find & Book Specialists
             </h2>
-            <p className="text-sm text-gray-500 mt-1">
-              Connect with verified maternal health specialists
+            <p className="text-xs text-gray-500 mt-0.5">
+              Connect with verified obstetricians, gynecologists & maternal health experts
             </p>
           </div>
-          <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-pink-100">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow-lg">
+          <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/80">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-pink-200">
               {user?.name?.charAt(0).toUpperCase() || "U"}
             </div>
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-xs font-bold text-gray-700">
               {user?.name?.split(" ")[0] || "User"}
             </span>
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-600">Patient</span>
           </div>
         </div>
 
@@ -637,17 +604,17 @@ const StatCard = ({ title, value, icon, color }) => {
     pink: "bg-pink-100 text-pink-600",
     sky: "bg-sky-100 text-sky-600",
     purple: "bg-purple-100 text-purple-600",
-    yellow: "bg-yellow-100 text-yellow-600",
+    yellow: "bg-amber-100 text-amber-700 border-amber-200",
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-4 border border-pink-100/50 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+    <div className="bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-5 border border-white/70 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-gray-500">{title}</p>
-          <p className="text-2xl font-bold text-gray-800">{value}</p>
+          <p className="text-xs font-semibold text-gray-500">{title}</p>
+          <p className="text-2xl font-extrabold text-gray-800 mt-1">{value}</p>
         </div>
-        <div className={`${colorClasses[color]} p-3 rounded-full`}>
+        <div className={`${colorClasses[color]} p-3 rounded-2xl text-lg shadow-xs border`}>
           {icon}
         </div>
       </div>
@@ -670,12 +637,12 @@ const DoctorCard = ({ doctor, onBook, userEmail }) => {
   };
 
   return (
-    <div className="group bg-white/60 backdrop-blur-md border border-gray-100/70 rounded-2xl p-5 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+    <div className="group bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl border border-white/75 rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 shadow-[0_8px_32px_rgba(244,114,182,0.06)]">
       <div className="flex flex-col xl:flex-row justify-between xl:items-center gap-5">
         {/* Doctor Details */}
         <div className="flex items-start gap-4 flex-1">
           <div
-            className={`${doctor.badgeBg} w-14 h-14 rounded-2xl flex items-center justify-center text-xl shrink-0 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500`}
+            className={`${doctor.badgeBg} w-14 h-14 rounded-2xl flex items-center justify-center text-xl shrink-0 group-hover:rotate-6 group-hover:scale-105 transition-all duration-500 shadow-md`}
           >
             <FaUserMd/>
           </div>
@@ -686,40 +653,40 @@ const DoctorCard = ({ doctor, onBook, userEmail }) => {
                 {doctor.name}
               </h4>
               <span
-                className={`text-xs font-bold px-3 py-1 rounded-full border ${doctor.statusBg}`}
+                className={`text-xs font-bold px-3 py-0.5 rounded-full border shadow-xs ${doctor.statusBg}`}
               >
                 {doctor.status}
               </span>
             </div>
 
-            <p className="text-sm md:text-base font-semibold text-pink-500 mt-1">
+            <p className="text-sm font-bold text-pink-600 mt-1">
               {doctor.specialty}
             </p>
 
-            <div className="flex flex-col gap-2 mt-3 text-sm text-gray-500">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-xs text-gray-600">
+              <div className="flex items-center gap-1.5">
                 <FaHospital className="text-pink-400"/>
-                <span>{doctor.hospitalName}</span>
+                <span className="font-medium">{doctor.hospitalName}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <FaCheckCircle className="text-sky-400"/>
-                <span>{doctor.experience}</span>
+              <div className="flex items-center gap-1.5">
+                <FaCheckCircle className="text-sky-500"/>
+                <span className="font-medium">{doctor.experience}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <FaMapMarkerAlt className="text-sky-400"/>
-                <span>{doctor.location}</span>
+              <div className="flex items-center gap-1.5">
+                <FaMapMarkerAlt className="text-purple-400"/>
+                <span className="font-medium">{doctor.location}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <FaClock className="text-pink-400"/>
-                <span>{doctor.availability}</span>
+                <span className="font-medium">{doctor.availability}</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1 mt-3 text-yellow-500 text-sm">
+            <div className="flex items-center gap-1.5 mt-3 text-amber-500 text-xs font-bold">
               <FaStar/>
-              {doctor.rating}
-              <span className="text-gray-400">
-                ({doctor.reviews} reviews)
+              <span>{doctor.rating}</span>
+              <span className="text-gray-400 font-normal">
+                ({doctor.reviews} patient reviews)
               </span>
             </div>
           </div>
@@ -730,14 +697,14 @@ const DoctorCard = ({ doctor, onBook, userEmail }) => {
           <button
             onClick={onBook}
             disabled={hasPendingRequest()}
-            className={`w-full xl:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 ${
+            className={`w-full xl:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-xs shadow-md transition-all duration-300 ${
               hasPendingRequest()
-                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-pink-500 to-sky-400 text-white hover:shadow-lg hover:scale-105"
+                ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+                : "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-pink-200/70 hover:scale-105"
             }`}
           >
             <FaCalendarCheck/>
-            {hasPendingRequest() ? "Request Pending" : "Book Appointment"}
+            {hasPendingRequest() ? "Consultation Pending" : "Schedule Consultation"}
           </button>
         </div>
       </div>

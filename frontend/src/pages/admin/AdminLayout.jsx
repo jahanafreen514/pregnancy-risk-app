@@ -13,6 +13,8 @@ import {
   LogOut,
   Menu,
   X,
+  ChevronRight,
+  Activity,
 } from "lucide-react";
 import bg from "../../assets/images/bg.png";
 import api from "../../services/api";
@@ -71,31 +73,31 @@ const AdminLayout = ({ children, activeTab: propActiveTab }) => {
 
   // Navigation items
   const navItems = [
-    { id: "dashboard", label: "Dashboard", icon: <Home className="w-5 h-5" />, path: "/admin-dashboard" },
-    { id: "verification", label: "Doctor Verification", icon: <ShieldCheck className="w-5 h-5" />, path: "/admin/doctor-verification" },
-    { id: "doctors", label: "All Doctors", icon: <UserCog className="w-5 h-5" />, path: "/admin-doctors", badge: stats.totalDoctors },
-    { id: "users", label: "Users", icon: <Users className="w-5 h-5" />, path: "/admin-users", badge: stats.totalUsers },
-    { id: "reports", label: "Reports", icon: <FileText className="w-5 h-5" />, path: "/admin-reports", badge: stats.totalReports },
-    { id: "feedback", label: "Feedback", icon: <MessageSquare className="w-5 h-5" />, path: "/feedback", badge: stats.totalFeedbacks },
-    { id: "systemstatus", label: "System Status", icon: <Server className="w-5 h-5" />, path: "/admin-systemstatus" },
-    { id: "settings", label: "Settings", icon: <Settings className="w-5 h-5" />, path: "/admin-settings" },
+    { id: "dashboard", label: "Dashboard", icon: <Home className="w-4 h-4" />, path: "/admin-dashboard" },
+    { id: "doctor-verification", label: "Doctor Verification", icon: <ShieldCheck className="w-4 h-4" />, path: "/admin/doctor-verification" },
+    { id: "admin-doctors", label: "All Doctors", icon: <UserCog className="w-4 h-4" />, path: "/admin-doctors", badge: stats.totalDoctors },
+    { id: "admin-users", label: "Users & Patients", icon: <Users className="w-4 h-4" />, path: "/admin-users", badge: stats.totalUsers },
+    { id: "admin-reports", label: "Clinical Reports", icon: <FileText className="w-4 h-4" />, path: "/admin-reports", badge: stats.totalReports },
+    { id: "feedback", label: "Feedback & Reviews", icon: <MessageSquare className="w-4 h-4" />, path: "/feedback", badge: stats.totalFeedbacks },
+    { id: "admin-systemstatus", label: "System Status", icon: <Server className="w-4 h-4" />, path: "/admin-systemstatus" },
+    { id: "admin-settings", label: "Settings", icon: <Settings className="w-4 h-4" />, path: "/admin-settings" },
   ];
 
   return (
     <div
-      className="relative min-h-screen bg-cover bg-center flex"
+      className="relative min-h-screen bg-cover bg-center flex text-slate-700"
       style={{ backgroundImage: `url(${bg})` }}
     >
-      {/* Glass Overlay */}
-      <div className="fixed inset-0 bg-white/70 backdrop-blur-sm z-0"></div>
+      {/* Translucent Frosted Glass Overlay */}
+      <div className="fixed inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px] z-0"></div>
 
       {/* Floating Blobs */}
-      <div className="fixed top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-20 animate-pulse z-0"></div>
-      <div className="fixed bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse z-0" style={{ animationDelay: "2s" }}></div>
-      <div className="fixed top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-10 animate-pulse z-0" style={{ animationDelay: "1s" }}></div>
+      <div className="fixed top-0 left-0 w-96 h-96 rounded-full bg-pink-300/20 blur-[140px] opacity-20 animate-pulse z-0"></div>
+      <div className="fixed bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300/20 blur-[150px] opacity-20 animate-pulse z-0" style={{ animationDelay: "2s" }}></div>
+      <div className="fixed top-1/2 left-1/2 w-80 h-80 rounded-full bg-purple-300/15 blur-[120px] opacity-15 animate-pulse z-0" style={{ animationDelay: "1s" }}></div>
 
       {/* Mobile & Tablet Top Bar */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-xl border-b border-pink-100/70 z-40 px-3 sm:px-4 flex items-center justify-between shadow-sm">
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-xl border-b border-pink-100/70 z-40 px-3 sm:px-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -108,14 +110,13 @@ const AdminLayout = ({ children, activeTab: propActiveTab }) => {
             <span className="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 bg-clip-text text-transparent">
               GlowCare
             </span>
-            <span className="text-[10px] sm:text-xs bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded-full">
+            <span className="text-[10px] sm:text-xs bg-sky-100 text-sky-800 font-extrabold px-2 py-0.5 rounded-full border border-sky-200">
               Admin
             </span>
           </Link>
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Mobile visible logout button */}
           <button
             onClick={handleLogout}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 text-pink-600 hover:bg-pink-100 active:scale-95 transition-all text-xs font-bold border border-pink-200/70 shadow-sm"
@@ -138,107 +139,148 @@ const AdminLayout = ({ children, activeTab: propActiveTab }) => {
           className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm lg:hidden transition-opacity"
         />
       )}
-      {/* SIDEBAR */}
-      <div
+
+      {/* ADMIN SIDEBAR */}
+      <aside
         id="admin-shared-sidebar"
-        className={`fixed left-0 top-0 h-screen w-72 bg-white/95 backdrop-blur-2xl border-r border-pink-100/50 flex flex-col z-50 overflow-y-auto transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed left-0 top-0 h-screen w-72 bg-gradient-to-b from-white/90 via-pink-50/40 to-sky-50/40 backdrop-blur-2xl border-r border-white/60 flex flex-col z-50 overflow-y-auto transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="p-5 border-b border-pink-100/50 flex-shrink-0">
           <Link to="/admin-dashboard" className="block">
-            <h1 className="text-2xl font-bold text-pink-500">GlowCare</h1>
-            <p className="text-xs text-gray-500">Admin Panel</p>
+            <div className="flex items-center gap-2">
+              <span className="text-xl font-extrabold bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 bg-clip-text text-transparent">
+                GlowCare
+              </span>
+              <span className="text-[10px] bg-purple-100 text-purple-700 font-extrabold px-2 py-0.5 rounded-full border border-purple-200">
+                HQ Admin
+              </span>
+            </div>
+            <p className="text-[10px] text-slate-400 font-medium mt-0.5">Central Management</p>
           </Link>
-          <div className="mt-4 flex items-center gap-3 p-3 bg-gradient-to-r from-pink-50 to-sky-50 rounded-2xl border border-pink-100/30">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+
+          {/* Admin Profile Mini */}
+          <div className="mt-3 flex items-center gap-3 p-3 bg-gradient-to-r from-pink-50/80 via-white/70 to-sky-50/80 rounded-2xl border border-white/80 shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 via-pink-400 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-pink-200">
               {admin?.name?.charAt(0).toUpperCase() || "A"}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-800 truncate">{admin?.name || "Admin"}</p>
-              <p className="text-xs text-gray-500 truncate">{admin?.email || "admin@glowcare.com"}</p>
+              <p className="text-xs font-bold text-slate-800 truncate">{admin?.name || "Administrator"}</p>
+              <p className="text-[10px] text-slate-500 truncate">{admin?.email || "admin@glowcare.com"}</p>
             </div>
-            <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Online</span>
+            <span className="text-[9px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded-full border border-emerald-200">
+              Online
+            </span>
           </div>
         </div>
 
         {/* Live database totals */}
-        <div className="px-4 py-2 border-b border-pink-100/50 bg-pink-50/30 flex-shrink-0">
-          <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-1">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-              <span className="text-gray-600">Live records</span>
+        <div className="px-4 py-2 border-b border-pink-100/50 bg-white/40 flex-shrink-0">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+              <span>Live System</span>
             </span>
-            <span className="text-gray-500">
-              👤 {stats.totalUsers} users | 👨‍⚕️ {stats.totalDoctors} doctors
+            <span className="text-slate-500 text-[10px]">
+              {stats.totalUsers} users • {stats.totalDoctors} doctors
             </span>
           </div>
         </div>
 
+        {/* Category Header */}
+        <div className="mt-3 mb-1 px-4">
+          <p className="text-[10px] font-extrabold tracking-wider text-pink-400/80 uppercase">
+            Administration Console
+          </p>
+        </div>
+
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.id}
-              to={item.path}
-              onClick={() => { setActiveTab(item.id); setSidebarOpen(false); }}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 text-sm ${
-                activeTab === item.id
-                  ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg"
-                  : "text-gray-600 hover:bg-pink-50 hover:text-pink-500"
-              }`}
-            >
-              <span className="text-lg">{item.icon}</span>
-              <span className="font-medium flex-1">{item.label}</span>
-              {item.badge > 0 && (
-                <span className={`text-xs px-2 py-0.5 rounded-full ${activeTab === item.id ? "bg-white/30 text-white" : "bg-red-500 text-white"}`}>
-                  {item.badge}
-                </span>
-              )}
-            </Link>
-          ))}
+        <nav className="flex-1 overflow-y-auto px-3 py-1 space-y-1">
+          {navItems.map((item) => {
+            const isActive = activeTab === item.id || location.pathname === item.path;
+            return (
+              <Link
+                key={item.id}
+                to={item.path}
+                onClick={() => { setActiveTab(item.id); setSidebarOpen(false); }}
+                className={`group flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all duration-200 text-xs font-semibold ${
+                  isActive
+                    ? "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white shadow-md shadow-pink-200/60 font-bold"
+                    : "text-slate-600 hover:bg-pink-50/80 hover:text-pink-600"
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <ChevronRight
+                    className={`w-3.5 h-3.5 transition-transform ${
+                      isActive
+                        ? "text-white"
+                        : "text-slate-300 group-hover:translate-x-0.5 group-hover:text-pink-400"
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {item.badge > 0 && (
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      isActive ? "bg-white/30 text-white" : "bg-pink-100 text-pink-700"
+                    }`}>
+                      {item.badge}
+                    </span>
+                  )}
+                  <span className={isActive ? "text-white" : "text-slate-400 group-hover:text-pink-500"}>
+                    {item.icon}
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Logout */}
-        <div className="p-3 border-t border-pink-100/50 flex-shrink-0">
+        {/* Ambient Glow */}
+        <div className="w-32 h-32 rounded-full bg-pink-300/20 blur-2xl pointer-events-none absolute bottom-12 left-6"></div>
+
+        {/* Logout Footer */}
+        <div className="p-3 border-t border-pink-100/50 flex-shrink-0 relative z-10">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 bg-pink-50 text-pink-600 px-4 py-2.5 rounded-xl hover:bg-pink-100 transition-all duration-300 text-sm font-semibold"
+            className="w-full flex items-center justify-center gap-2 bg-pink-50 text-pink-600 px-4 py-2.5 rounded-xl hover:bg-pink-100 transition-all duration-200 text-xs font-bold shadow-xs"
           >
-            <LogOut className="w-4 h-4" />
-            Logout
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Logout System</span>
           </button>
         </div>
-      </div>
+      </aside>
 
       {/* MAIN CONTENT */}
       <div className="flex-1 relative z-10 lg:ml-72 flex flex-col">
-        {/* Desktop Top Header Bar with prominent Logout */}
-        <header className="hidden lg:flex items-center justify-between px-8 py-3.5 bg-white/80 backdrop-blur-md border-b border-pink-100/60 sticky top-0 z-30 shadow-sm">
+        {/* Desktop Top Header Bar with Control Indicators */}
+        <header className="hidden lg:flex items-center justify-between px-8 py-3.5 bg-white/70 backdrop-blur-xl border-b border-pink-100/60 sticky top-0 z-30 shadow-xs">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-              Control Panel
+            <span className="text-[11px] font-extrabold text-pink-500 uppercase tracking-wider flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-pink-500 animate-pulse" />
+              Central Control HQ
             </span>
-            <span className="text-xs text-gray-300">•</span>
-            <span className="text-xs text-gray-600">
-              Welcome back, <strong className="text-pink-600 font-bold">{admin?.name || "Administrator"}</strong>
+            <span className="text-xs text-slate-300">•</span>
+            <span className="text-xs text-slate-600 font-medium">
+              Administrator: <strong className="text-slate-800 font-bold">{admin?.name || "Admin"}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-4">
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 hover:text-pink-700 transition-all text-xs font-bold border border-pink-200/60 shadow-sm hover:shadow"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 hover:text-pink-700 transition-all text-xs font-bold border border-pink-200/60 shadow-xs hover:shadow"
               title="Logout from Admin Panel"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5" />
               <span>Logout</span>
             </button>
             <div className="flex items-center gap-2.5 pl-2 border-l border-pink-100">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-xs shadow-xs">
                 {admin?.name?.charAt(0).toUpperCase() || "A"}
               </div>
-              <span className="text-xs font-bold text-gray-700">{admin?.name || "Admin"}</span>
+              <span className="text-xs font-bold text-slate-800">{admin?.name || "Admin"}</span>
             </div>
           </div>
         </header>

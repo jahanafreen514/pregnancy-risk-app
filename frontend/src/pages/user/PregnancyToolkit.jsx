@@ -689,17 +689,17 @@ const PregnancyToolkit = () => {
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Glass Overlay */}
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+      {/* Glass Overlay with gentle pastel gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"></div>
 
       {/* Floating Blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-20 animate-pulse"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse"></div>
       <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse"
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
       <div
-        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-10 animate-pulse"
+        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-15 animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
 
@@ -708,84 +708,27 @@ const PregnancyToolkit = () => {
       <canvas ref={canvasRef} className="hidden" />
 
       <UserSidebar />
-      <div className="hidden">
-        <Link to="/dashboard" className="block">
-          <h1 className="text-2xl font-bold text-pink-500">GlowCare</h1>
-          <p className="text-sm text-gray-500">Maternal Health System</p>
-        </Link>
-
-        <div className="mt-8 space-y-2 flex-1 overflow-y-auto">
-          <NavItem label="Dashboard" icon={<FaHeartbeat />} to="/dashboard"  />
-          <NavItem label="Reports" icon={<FaFileMedical />} to="/reports" />
-          <NavItem label="Prescriptions" icon={<FaFileMedical />} to="/prescriptions" />
-          <NavItem label="Pregnancy Toolkit" icon={<FaBaby />} to="/toolkit" active />
-          <NavItem label="Symptoms" icon={<FaNotesMedical />} to="/symptoms" />
-          <NavItem label="Suggestions" icon={<FaLightbulb />} to="/suggestions" />
-          <NavItem label="Prediction" icon={<FaChartLine />} to="/prediction" />
-          <NavItem label="Alerts" icon={<FaBell />} to="/alerts" />
-          <NavItem label="Appointments" icon={<FaCalendarAlt />} to="/appointment" />
-          <NavItem label="Reminders" icon={<FaBell />} to="/reminders" />
-          <NavItem label="Feedback" icon={<FaLightbulb />} to="/share-feedback" />
-          <NavItem label="Profile" icon={<FaUser />} to="/profile" />
-          <NavItem label="Settings" icon={<FaShieldAlt />} to="/settings" />
-        </div>
-
-        <div className="pt-4 border-t border-pink-100/50">
-          <button
-            onClick={() => {
-              localStorage.removeItem("currentUser");
-              window.location.href = "/login";
-            }}
-            className="w-full bg-pink-100 text-pink-600 px-5 py-2 rounded-xl hover:bg-pink-200 transition-all duration-300 text-sm font-semibold"
-          >
-            Logout
-          </button>
-        </div>
-      </div>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen">
+      <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto">
         {/* Top Bar */}
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/30 backdrop-blur-sm py-3 px-4 rounded-2xl -mx-4 z-20">
+        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div className="relative">
-            <h2 className="text-2xl font-extrabold text-gray-800 flex items-center gap-2">
-              <FaBaby className="text-pink-500" />
+            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex items-center gap-2">
+              <FaBaby className="text-pink-500 animate-bounce" />
               Pregnancy Toolkit
-              <button
-                onClick={() => setShowWeekSelector(!showWeekSelector)}
-                className="text-sm font-normal text-gray-500 bg-pink-50 px-3 py-1 rounded-full flex items-center gap-1 pointer-events-none"
-              >
+              <span className="text-xs font-bold text-pink-600 bg-pink-100/80 px-3 py-1 rounded-full border border-pink-200">
                 Week {currentWeek} {trimester.emoji}
-                <span className="text-xs">▼</span>
-              </button>
+              </span>
             </h2>
-            {false && showWeekSelector && (
-              <div className="absolute mt-2 bg-white rounded-2xl shadow-2xl p-4 border border-pink-100 w-80 z-50">
-                <div className="grid grid-cols-4 gap-2">
-                  {Array.from({ length: 20 }, (_, i) => i + 20).map((week) => (
-                    <button
-                      key={week}
-                      onClick={() => updateWeek(week)}
-                      className={`p-2 rounded-xl text-sm font-medium transition-all ${
-                        currentWeek === week
-                          ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white"
-                          : "hover:bg-pink-50 text-gray-700"
-                      }`}
-                    >
-                      {week}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
-          <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-pink-100">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow-lg">
+          <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/80">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-pink-200">
               M
             </div>
-            <span className="text-sm font-medium text-gray-700">Mom</span>
-            <div className="w-px h-6 bg-pink-200"></div>
-            <span className="text-sm text-gray-500">{trimester.name} Trimester</span>
+            <span className="text-xs font-bold text-gray-700">Mom</span>
+            <div className="w-px h-4 bg-pink-200"></div>
+            <span className="text-xs font-medium text-gray-500">{trimester.name} Trimester</span>
           </div>
         </div>
 
@@ -805,8 +748,8 @@ const PregnancyToolkit = () => {
           />
           <QuickStat 
             icon={<FaCalendarAlt />} 
-            label="Weeks" 
-            value={`${currentWeek}`} 
+            label="Gestational Age" 
+            value={`${currentWeek} Weeks`} 
             color="purple" 
           />
           <QuickStat 
@@ -818,12 +761,14 @@ const PregnancyToolkit = () => {
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-2 mb-6 bg-white/60 backdrop-blur-sm p-2 rounded-2xl border border-white/70">
+        <div className="flex flex-wrap gap-2 mb-6 bg-gradient-to-r from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-md p-2 rounded-2xl border border-white/70 shadow-sm">
           <TabButton label="Overview" icon={<FaBaby />} active={activeTab === "overview"} onClick={() => setActiveTab("overview")} />
           <TabButton label="Contractions" icon={<FaStopwatch />} active={activeTab === "contractions"} onClick={() => setActiveTab("contractions")} />
           <TabButton label="Heart Rate" icon={<FaHeartbeat />} active={activeTab === "heartrate"} onClick={() => setActiveTab("heartrate")} />
-          <TabButton label="Water" icon={<FaTint />} active={activeTab === "water"} onClick={() => setActiveTab("water")} />
+          <TabButton label="Hydration" icon={<FaTint />} active={activeTab === "water"} onClick={() => setActiveTab("water")} />
+          <TabButton label="Medicines" icon={<FaPills />} active={activeTab === "medicines"} onClick={() => setActiveTab("medicines")} />
           <TabButton label="Reminders" icon={<FaBell />} active={activeTab === "reminders"} onClick={() => setActiveTab("reminders")} />
+          <TabButton label="Checklist" icon={<FaCheckCircle />} active={activeTab === "checklist"} onClick={() => setActiveTab("checklist")} />
         </div>
 
         {/* Tab Content */}
@@ -831,34 +776,34 @@ const PregnancyToolkit = () => {
           {/* OVERVIEW TAB */}
           {activeTab === "overview" && (
             <>
-              <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+              <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-[0_8px_32px_rgba(244,114,182,0.06)] border border-white/70">
                 <div className="flex justify-between items-start mb-4">
                   <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
                     <FaCalendarAlt className="text-pink-500" />
-                    Week {currentWeek} Overview
+                    Week {currentWeek} Overview & Development
                   </h3>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-500">Risk Level:</span>
-                    <span className={`font-bold ${getRiskColor(riskLevel)}`}>
+                  <div className="flex items-center gap-2 bg-white/70 px-3 py-1 rounded-full border border-pink-100">
+                    <span className="text-xs text-gray-500">Risk Level:</span>
+                    <span className={`text-xs font-bold ${getRiskColor(riskLevel)}`}>
                       {getRiskEmoji(riskLevel)} {riskLevel}
                     </span>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-gradient-to-r from-pink-50 to-pink-100/50 rounded-2xl p-4">
-                    <p className="text-sm text-gray-500">Trimester</p>
-                    <p className="text-lg font-bold text-gray-800">{trimester.name} {trimester.emoji}</p>
-                    <p className="text-xs text-gray-400">Week {currentWeek}</p>
+                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 border border-white/80 shadow-xs">
+                    <p className="text-xs text-gray-500 font-medium">Trimester Status</p>
+                    <p className="text-lg font-bold text-gray-800 mt-0.5">{trimester.name} {trimester.emoji}</p>
+                    <p className="text-xs text-pink-600 font-semibold mt-1">Week {currentWeek} of 40</p>
                   </div>
-                  <div className="bg-gradient-to-r from-sky-50 to-sky-100/50 rounded-2xl p-4">
-                    <p className="text-sm text-gray-500">Health Score</p>
-                    <p className="text-lg font-bold text-gray-800">{healthScore}%</p>
-                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                  <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 border border-white/80 shadow-xs">
+                    <p className="text-xs text-gray-500 font-medium">Health Vitality Score</p>
+                    <p className="text-lg font-bold text-gray-800 mt-0.5">{healthScore}%</p>
+                    <div className="w-full bg-gray-200/80 rounded-full h-2 mt-2">
                       <div 
                         className={`h-2 rounded-full transition-all duration-1000 ${
-                          healthScore >= 80 ? "bg-green-500" :
-                          healthScore >= 60 ? "bg-yellow-500" :
-                          "bg-red-500"
+                          healthScore >= 80 ? "bg-gradient-to-r from-emerald-400 to-green-500" :
+                          healthScore >= 60 ? "bg-gradient-to-r from-amber-400 to-yellow-500" :
+                          "bg-gradient-to-r from-rose-400 to-red-500"
                         }`}
                         style={{ width: `${healthScore}%` }}
                       />
@@ -866,13 +811,13 @@ const PregnancyToolkit = () => {
                   </div>
                   <div 
                     onClick={() => setShowMoodSelector(prev => !prev)} 
-                    className="bg-gradient-to-r from-purple-50 to-purple-100/50 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all relative"
+                    className="bg-white/60 backdrop-blur-md rounded-2xl p-4 border border-white/80 shadow-xs cursor-pointer hover:bg-white/80 hover:shadow-md transition-all relative"
                   >
-                    <p className="text-sm text-gray-500">Current Mood</p>
-                    <p className="text-lg font-bold text-gray-800">{getMoodEmoji(mood)} {mood}</p>
-                    <p className="text-xs text-gray-400">Tap mood to change</p>
+                    <p className="text-xs text-gray-500 font-medium">Daily Mood Reflection</p>
+                    <p className="text-lg font-bold text-gray-800 mt-0.5">{getMoodEmoji(mood)} {mood}</p>
+                    <p className="text-xs text-purple-600 font-semibold mt-1">Tap to change mood</p>
                     {showMoodSelector && (
-                      <div className="absolute top-full left-0 mt-2 z-20 bg-white shadow-xl rounded-2xl p-3 border border-purple-100 flex gap-2 flex-wrap">
+                      <div className="absolute top-full left-0 mt-2 z-30 bg-white/95 backdrop-blur-xl shadow-xl rounded-2xl p-3 border border-purple-100 flex gap-2 flex-wrap">
                         {["Happy", "Calm", "Tired", "Anxious", "Excited", "Relaxed"].map((m) => (
                           <button
                             key={m}
@@ -892,30 +837,51 @@ const PregnancyToolkit = () => {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 rounded-3xl p-6 text-white shadow-xl">
+              {/* Weekly AI Insight Card */}
+              <div className="relative overflow-hidden bg-gradient-to-r from-pink-500/90 via-pink-400/90 to-sky-400/90 backdrop-blur-xl rounded-3xl p-6 text-white shadow-xl shadow-pink-500/15 border border-white/30">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                    <FaLightbulb className="text-2xl" />
+                  <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center flex-shrink-0 shadow-inner">
+                    <FaLightbulb className="text-2xl text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-lg">Weekly Tip</h4>
-                    <p className="text-white/90 mt-1">Stay hydrated, get plenty of rest, and track your baby's movements! 💕</p>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/25 text-xs font-semibold uppercase tracking-wider">Weekly Maternal Tip</span>
+                    <h4 className="font-bold text-xl mt-1">Baby's Sensory Milestones</h4>
+                    <p className="text-white/95 text-sm mt-1 leading-relaxed">
+                      At week {currentWeek}, your baby is reacting to sounds and voices. Talk, sing, and stay well hydrated with at least 8-10 glasses of water. Remember to track resting kick counts! 💕
+                    </p>
                   </div>
                 </div>
               </div>
 
+              {/* Quick Launchpad Buttons */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <button onClick={() => setActiveTab("contractions")} className="bg-white/80 backdrop-blur-2xl p-4 rounded-2xl shadow-md border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
-                  <FaStopwatch className="text-2xl text-pink-500 mx-auto mb-2" />
-                  <p className="text-sm font-medium text-gray-700">Contractions</p>
+                <button onClick={() => setActiveTab("contractions")} className="bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-2xl p-4 rounded-2xl shadow-sm border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+                  <div className="w-10 h-10 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center mx-auto mb-2 text-xl border border-pink-100">
+                    <FaStopwatch />
+                  </div>
+                  <p className="text-sm font-bold text-gray-800">Contraction Timer</p>
+                  <p className="text-xs text-gray-500">Track intervals</p>
                 </button>
-                <button onClick={() => setActiveTab("heartrate")} className="bg-white/80 backdrop-blur-2xl p-4 rounded-2xl shadow-md border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
-                  <FaHeartbeat className="text-2xl text-red-500 mx-auto mb-2" />
-                  <p className="text-sm font-medium text-gray-700">Heart Rate</p>
+                <button onClick={() => setActiveTab("heartrate")} className="bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-2xl p-4 rounded-2xl shadow-sm border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+                  <div className="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center mx-auto mb-2 text-xl border border-red-100">
+                    <FaHeartbeat />
+                  </div>
+                  <p className="text-sm font-bold text-gray-800">Heart Rate Cam</p>
+                  <p className="text-xs text-gray-500">Instant BPM check</p>
                 </button>
-                <button onClick={() => setActiveTab("water")} className="bg-white/80 backdrop-blur-2xl p-4 rounded-2xl shadow-md border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
-                  <FaTint className="text-2xl text-sky-500 mx-auto mb-2" />
-                  <p className="text-sm font-medium text-gray-700">Water</p>
+                <button onClick={() => setActiveTab("water")} className="bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-2xl p-4 rounded-2xl shadow-sm border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center mx-auto mb-2 text-xl border border-sky-100">
+                    <FaTint />
+                  </div>
+                  <p className="text-sm font-bold text-gray-800">Water Hydration</p>
+                  <p className="text-xs text-gray-500">Daily intake tracker</p>
+                </button>
+                <button onClick={() => setActiveTab("checklist")} className="bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-2xl p-4 rounded-2xl shadow-sm border border-white/70 hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center mx-auto mb-2 text-xl border border-purple-100">
+                    <FaCheckCircle />
+                  </div>
+                  <p className="text-sm font-bold text-gray-800">Wellness Checklist</p>
+                  <p className="text-xs text-gray-500">Daily routines</p>
                 </button>
               </div>
             </>
@@ -923,52 +889,68 @@ const PregnancyToolkit = () => {
 
           {/* CONTRACTIONS TAB */}
           {activeTab === "contractions" && (
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-sm border border-white/70">
               <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
                 <FaStopwatch className="text-pink-500" />
-                Contraction Timer
+                Contraction Frequency & Duration Timer
               </h3>
               
-              <div className="text-center mb-6">
-                <div className="text-6xl font-bold text-pink-500 mb-4 font-mono">
-                  {Math.floor(timerSeconds / 60)}:{(timerSeconds % 60).toString().padStart(2, '0')}
+              <div className="text-center mb-8">
+                {/* Glowing stopwatch dial */}
+                <div className="relative w-52 h-52 mx-auto mb-6 flex items-center justify-center">
+                  <div className={`absolute inset-0 rounded-full border-4 ${
+                    isTimerRunning ? "border-pink-500 animate-ping opacity-30" : "border-pink-200"
+                  }`}></div>
+                  <div className="w-48 h-48 rounded-full bg-gradient-to-br from-pink-500/10 via-white/80 to-sky-500/10 backdrop-blur-xl border border-white/80 shadow-lg flex flex-col items-center justify-center">
+                    <span className="text-xs font-bold uppercase tracking-widest text-pink-500 mb-1">Duration</span>
+                    <span className="text-4xl font-extrabold text-gray-800 font-mono tracking-wider">
+                      {Math.floor(timerSeconds / 60)}:{(timerSeconds % 60).toString().padStart(2, '0')}
+                    </span>
+                    <span className="text-[11px] text-gray-400 mt-1">mm:ss</span>
+                  </div>
                 </div>
+
                 <div className="flex justify-center gap-4">
                   {!isTimerRunning ? (
-                    <button onClick={startTimer} className="bg-gradient-to-r from-green-500 to-emerald-400 text-white px-8 py-3 rounded-2xl font-semibold hover:scale-105 transition-all flex items-center gap-2">
-                      <FaPlay /> Start
+                    <button onClick={startTimer} className="bg-gradient-to-r from-emerald-500 to-green-500 text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 shadow-md shadow-emerald-200 transition-all flex items-center gap-2">
+                      <FaPlay /> Start Contraction
                     </button>
                   ) : (
-                    <button onClick={stopTimer} className="bg-gradient-to-r from-red-500 to-pink-500 text-white px-8 py-3 rounded-2xl font-semibold hover:scale-105 transition-all flex items-center gap-2">
+                    <button onClick={stopTimer} className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 shadow-md shadow-pink-200 transition-all flex items-center gap-2">
                       <FaPause /> Stop & Record
                     </button>
                   )}
-                  <button onClick={resetTimer} className="bg-gray-200 text-gray-700 px-6 py-3 rounded-2xl font-semibold hover:bg-gray-300 transition-all flex items-center gap-2">
+                  <button onClick={resetTimer} className="bg-white/80 text-gray-700 px-6 py-3 rounded-2xl font-semibold hover:bg-white border border-gray-200 transition-all flex items-center gap-2">
                     <FaRedo /> Reset
                   </button>
                 </div>
               </div>
 
               {contractionDuration > 0 && (
-                <div className="bg-pink-50 rounded-xl p-4 mb-4 text-center">
-                  <p className="text-gray-600">Last contraction duration: <span className="font-bold text-pink-500">{contractionDuration} seconds</span></p>
+                <div className="bg-pink-50/70 border border-pink-100 rounded-2xl p-4 mb-4 text-center">
+                  <p className="text-gray-700 font-medium">Last recorded contraction duration: <span className="font-extrabold text-pink-600">{contractionDuration} seconds</span></p>
                 </div>
               )}
 
               <div className="mt-6">
-                <h4 className="font-semibold text-gray-700 mb-3">Contraction History</h4>
+                <h4 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                  <span>Logged Contractions</span>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-pink-100 text-pink-600">{contractions.length}</span>
+                </h4>
                 {contractions.length === 0 ? (
-                  <p className="text-center text-gray-400 py-4">No contractions recorded yet</p>
+                  <p className="text-center text-gray-400 py-6 bg-white/40 rounded-2xl border border-dashed border-pink-100">No contractions recorded yet. Press Start when you feel a wave.</p>
                 ) : (
-                  <div className="space-y-2 max-h-60 overflow-y-auto">
+                  <div className="space-y-2.5 max-h-60 overflow-y-auto">
                     {contractions.slice().reverse().map((c) => (
-                      <div key={c.id} className="flex justify-between items-center bg-gray-50 p-3 rounded-xl">
-                        <div>
-                          <span className="font-medium text-gray-700">{c.duration}s</span>
-                          <span className="text-sm text-gray-400 ml-3">{c.time}</span>
-                          <span className="text-xs text-gray-400 ml-2">{c.date}</span>
+                      <div key={c.id} className="flex justify-between items-center bg-white/60 backdrop-blur-md p-3.5 rounded-2xl border border-white/70">
+                        <div className="flex items-center gap-3">
+                          <span className="w-8 h-8 rounded-xl bg-pink-50 text-pink-500 font-extrabold text-xs flex items-center justify-center border border-pink-100">{c.duration}s</span>
+                          <div>
+                            <span className="text-sm font-bold text-gray-800">{c.time}</span>
+                            <span className="text-xs text-gray-400 ml-2">{c.date}</span>
+                          </div>
                         </div>
-                        <button onClick={() => deleteContraction(c.id)} className="text-red-400 hover:text-red-600 transition-colors">
+                        <button onClick={() => deleteContraction(c.id)} className="text-red-400 hover:text-red-600 p-2 transition-colors">
                           <FaTrash />
                         </button>
                       </div>
@@ -981,81 +963,77 @@ const PregnancyToolkit = () => {
 
           {/* HEART RATE TAB */}
           {activeTab === "heartrate" && (
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-sm border border-white/70">
               <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
                 <FaHeartbeat className="text-red-500" />
-                Heart Rate Monitor
+                Optical Camera Heart Rate Sensor
               </h3>
               
               <div className="text-center mb-6">
-                <div className="text-6xl font-bold text-red-500 mb-2">
+                <div className="text-6xl font-extrabold text-red-500 mb-1 tracking-tight font-mono">
                   {heartRate > 0 ? heartRate : "—"}
                 </div>
-                <p className="text-gray-500">BPM</p>
-                <p className="text-sm text-gray-400 mt-2">{heartRateStatus}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Beats Per Minute (BPM)</p>
+                <p className="text-sm font-medium text-gray-600 mt-2">{heartRateStatus}</p>
                 {cameraError && (
-                  <p className="text-sm text-red-500 mt-2">{cameraError}</p>
+                  <p className="text-sm font-semibold text-red-500 mt-2">{cameraError}</p>
                 )}
                 {isMonitoringHeart && heartRateHistory.length > 0 && (
-                  <p className="text-xs text-green-500 mt-1">
+                  <p className="text-xs font-bold text-emerald-600 mt-1">
                     📊 {heartRateHistory.length} readings captured
                   </p>
                 )}
               </div>
 
               {isMonitoringHeart && (
-                <div className="bg-gray-900 rounded-2xl p-4 mb-4">
-                  <div className="flex items-center justify-center">
-                    <div className="text-white text-center">
-                      <FaCamera className="text-4xl mb-2 animate-pulse mx-auto" />
-                      <p className="text-sm">📸 {isCameraReady ? "Camera active" : "Preparing camera..."}</p>
-                      <p className="text-xs text-gray-400 mt-1">Place finger on lens & hold steady</p>
-                      <p className="text-xs text-green-400 mt-2">
-                        {heartRate > 0 ? `❤️ ${heartRate} BPM detected` : "Waiting for signal..."}
-                      </p>
-                      {heartRateHistory.length > 0 && (
-                        <p className="text-xs text-blue-400 mt-1">
-                          Auto-stopping in 3 seconds after stable reading...
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                <div className="bg-gray-900/90 backdrop-blur-xl rounded-3xl p-6 mb-4 text-center border border-white/20">
+                  <FaCamera className="text-4xl text-pink-400 mb-3 animate-pulse mx-auto" />
+                  <p className="text-sm font-bold text-white">📸 {isCameraReady ? "Optical Camera Active" : "Initializing camera sensor..."}</p>
+                  <p className="text-xs text-gray-300 mt-1">Place index fingertip gently over lens & hold steady for 10-15s</p>
+                  <p className="text-xs font-semibold text-emerald-400 mt-2">
+                    {heartRate > 0 ? `❤️ ${heartRate} BPM detected` : "Searching for pulse rhythm..."}
+                  </p>
+                  {heartRateHistory.length > 0 && (
+                    <p className="text-xs text-sky-400 mt-1">
+                      Auto-stabilizing reading...
+                    </p>
+                  )}
                 </div>
               )}
 
               <div className="flex gap-3">
                 <button
                   onClick={toggleHeartMonitor}
-                  className={`flex-1 py-3 rounded-2xl font-semibold transition-all ${
+                  className={`flex-1 py-3.5 rounded-2xl font-bold transition-all shadow-md ${
                     isMonitoringHeart
-                      ? "bg-red-500 text-white hover:bg-red-600"
-                      : "bg-gradient-to-r from-pink-500 to-sky-400 text-white hover:scale-105"
+                      ? "bg-rose-500 text-white hover:bg-rose-600 shadow-rose-200"
+                      : "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white hover:scale-105 shadow-pink-200"
                   }`}
                 >
                   {isMonitoringHeart ? (
                     <>
-                      <FaStop className="inline mr-2" /> Stop Monitoring
+                      <FaStop className="inline mr-2" /> Stop Sensor
                     </>
                   ) : (
                     <>
-                      <FaCamera className="inline mr-2" /> Start Camera Monitor
+                      <FaCamera className="inline mr-2" /> Start Optical Heart Rate Check
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="mt-4 text-sm text-gray-500 bg-blue-50 p-3 rounded-xl">
-                <p className="flex items-center gap-2">💡 <span>Place your finger gently over the camera lens. Keep steady for 10-15 seconds. Auto-stops after getting stable readings.</span></p>
+              <div className="mt-4 text-xs text-gray-600 bg-sky-50/70 border border-sky-100 p-3.5 rounded-2xl">
+                <p className="flex items-center gap-2">💡 <span>Place your index fingertip gently over the camera lens. Keep still for 10-15 seconds while the optical pulse detection stabilizes.</span></p>
               </div>
 
               {heartRateHistory.length > 0 && (
                 <div className="mt-6">
-                  <h4 className="font-semibold text-gray-700 mb-3">Heart Rate History</h4>
-                  <div className="flex gap-2 flex-wrap">
+                  <h4 className="font-bold text-gray-800 mb-3">Heart Rate History</h4>
+                  <div className="flex gap-2.5 flex-wrap">
                     {heartRateHistory.map((rate, index) => (
-                      <div key={index} className="bg-pink-50 px-4 py-2 rounded-xl text-center">
-                        <div className="text-sm font-bold text-pink-500">{rate}</div>
-                        <div className="text-xs text-gray-400">Reading {index + 1}</div>
+                      <div key={index} className="bg-white/70 border border-white/80 px-4 py-2 rounded-2xl text-center shadow-xs">
+                        <div className="text-base font-extrabold text-pink-600">{rate} <span className="text-xs font-normal text-gray-400">bpm</span></div>
+                        <div className="text-[10px] text-gray-400">Reading {index + 1}</div>
                       </div>
                     ))}
                   </div>
@@ -1066,25 +1044,28 @@ const PregnancyToolkit = () => {
 
           {/* WATER TAB */}
           {activeTab === "water" && (
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-sm border border-white/70">
               <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
                 <FaTint className="text-sky-500" />
-                Water Intake Tracker
+                Maternal Hydration Tracker
               </h3>
               
               <div className="text-center mb-6">
-                <div className="text-6xl font-bold text-sky-500 mb-2">{waterIntake}</div>
-                <p className="text-gray-500">out of {waterGoal} glasses</p>
-                <div className="w-full bg-gray-200 rounded-full h-4 mt-4">
-                  <div className="bg-gradient-to-r from-sky-400 to-sky-600 h-4 rounded-full transition-all duration-500" style={{ width: `${(waterIntake / waterGoal) * 100}%` }}></div>
+                <div className="text-6xl font-extrabold text-sky-500 mb-1 font-mono">{waterIntake}</div>
+                <p className="text-sm font-medium text-gray-500">out of {waterGoal} recommended glasses (2.5L)</p>
+                <div className="w-full bg-sky-100/70 rounded-full h-4 mt-4 overflow-hidden p-0.5 border border-sky-200">
+                  <div 
+                    className="bg-gradient-to-r from-sky-400 to-sky-600 h-full rounded-full transition-all duration-500 shadow-sm" 
+                    style={{ width: `${Math.min(100, (waterIntake / waterGoal) * 100)}%` }}
+                  ></div>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <button onClick={addWater} className="flex-1 bg-gradient-to-r from-sky-400 to-sky-600 text-white py-3 rounded-2xl font-semibold hover:scale-105 transition-all">
-                  💧 Add Glass
+                <button onClick={addWater} className="flex-1 bg-gradient-to-r from-sky-400 to-sky-600 text-white py-3.5 rounded-2xl font-bold hover:scale-105 shadow-md shadow-sky-200 transition-all flex items-center justify-center gap-2">
+                  <FaTint /> Log 1 Glass of Water
                 </button>
-                <button onClick={resetWater} className="bg-gray-200 text-gray-700 px-6 py-3 rounded-2xl font-semibold hover:bg-gray-300 transition-all">
+                <button onClick={resetWater} className="bg-white/80 text-gray-700 px-6 py-3.5 rounded-2xl font-semibold hover:bg-white border border-gray-200 transition-all">
                   Reset
                 </button>
               </div>
@@ -1093,46 +1074,46 @@ const PregnancyToolkit = () => {
 
           {/* MEDICINES TAB */}
           {activeTab === "medicines" && (
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-sm border border-white/70">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
                   <FaPills className="text-purple-500" />
-                  Medicines Tracker
+                  Medicines & Vitamins Tracker
                 </h3>
                 <button
                   onClick={() => setShowMedicineForm(!showMedicineForm)}
-                  className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:scale-105 transition-all flex items-center gap-2"
+                  className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-4 py-2 rounded-2xl text-xs font-bold hover:scale-105 shadow-sm transition-all flex items-center gap-2"
                 >
                   <FaPlus /> Add Medicine
                 </button>
               </div>
 
               {showMedicineForm && (
-                <div className="bg-pink-50 p-4 rounded-xl mb-4">
+                <div className="bg-white/80 backdrop-blur-md p-4 rounded-2xl mb-4 border border-pink-100">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input
                       type="text"
                       placeholder="Medicine name"
                       value={newMedicine.name}
                       onChange={(e) => setNewMedicine({...newMedicine, name: e.target.value})}
-                      className="rounded-xl border border-pink-200 px-4 py-2 outline-none focus:border-sky-300"
+                      className="rounded-xl border border-pink-100 bg-white px-4 py-2 text-sm outline-none focus:border-pink-400"
                     />
                     <input
                       type="text"
-                      placeholder="Dosage"
+                      placeholder="Dosage (e.g. 1 tab)"
                       value={newMedicine.dosage}
                       onChange={(e) => setNewMedicine({...newMedicine, dosage: e.target.value})}
-                      className="rounded-xl border border-pink-200 px-4 py-2 outline-none focus:border-sky-300"
+                      className="rounded-xl border border-pink-100 bg-white px-4 py-2 text-sm outline-none focus:border-pink-400"
                     />
                     <input
                       type="text"
-                      placeholder="Time"
+                      placeholder="Time (e.g. 8:00 AM)"
                       value={newMedicine.time}
                       onChange={(e) => setNewMedicine({...newMedicine, time: e.target.value})}
-                      className="rounded-xl border border-pink-200 px-4 py-2 outline-none focus:border-sky-300"
+                      className="rounded-xl border border-pink-100 bg-white px-4 py-2 text-sm outline-none focus:border-pink-400"
                     />
                   </div>
-                  <button onClick={addMedicine} className="mt-3 bg-green-500 text-white px-6 py-2 rounded-xl font-semibold hover:bg-green-600 transition-all">
+                  <button onClick={addMedicine} className="mt-3 bg-gradient-to-r from-pink-500 to-sky-400 text-white px-6 py-2 rounded-xl text-xs font-bold hover:opacity-90 transition-all">
                     Save Medicine
                   </button>
                 </div>
@@ -1140,24 +1121,24 @@ const PregnancyToolkit = () => {
 
               <div className="space-y-3">
                 {medicines.map((med) => (
-                  <div key={med.id} className={`flex items-center gap-4 p-4 rounded-xl transition-all ${med.taken ? "bg-green-50 border border-green-200" : "bg-gray-50/50 border border-gray-100"}`}>
-                    <button onClick={() => toggleMedicine(med.id)} className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${med.taken ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-pink-500"}`}>
-                      {med.taken && <FaCheckCircle className="text-white text-sm" />}
+                  <div key={med.id} className={`flex items-center gap-4 p-4 rounded-2xl transition-all border ${med.taken ? "bg-emerald-50/70 border-emerald-200" : "bg-white/60 border-white/80"}`}>
+                    <button onClick={() => toggleMedicine(med.id)} className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${med.taken ? "bg-emerald-500 border-emerald-500 text-white" : "border-gray-300 hover:border-pink-500"}`}>
+                      {med.taken && <FaCheckCircle className="text-white text-xs" />}
                     </button>
                     <div className="flex-1">
-                      <p className={`font-medium ${med.taken ? "text-gray-400 line-through" : "text-gray-700"}`}>{med.name}</p>
-                      <div className="flex gap-3 text-xs text-gray-400">
+                      <p className={`font-bold text-sm ${med.taken ? "text-gray-400 line-through" : "text-gray-800"}`}>{med.name}</p>
+                      <div className="flex gap-3 text-xs text-gray-500 mt-0.5">
                         <span>💊 {med.dosage}</span>
                         <span>⏰ {med.time}</span>
                       </div>
                     </div>
-                    <button onClick={() => deleteMedicine(med.id)} className="text-red-400 hover:text-red-600 transition-colors">
-                      <FaTrash />
+                    <button onClick={() => deleteMedicine(med.id)} className="text-red-400 hover:text-red-600 transition-colors p-2">
+                      <FaTrash className="text-xs" />
                     </button>
                   </div>
                 ))}
                 {medicines.length === 0 && (
-                  <p className="text-center text-gray-400 py-4">No medicines added yet</p>
+                  <p className="text-center text-gray-400 py-6 bg-white/40 rounded-2xl border border-dashed border-pink-100">No medicines added yet</p>
                 )}
               </div>
             </div>
@@ -1165,16 +1146,16 @@ const PregnancyToolkit = () => {
 
           {/* REMINDERS TAB */}
           {activeTab === "reminders" && (
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-sm border border-white/70">
               <div className="flex flex-wrap gap-3 mb-6">
-                <input type="text" value={newReminder} onChange={(e) => setNewReminder(e.target.value)} placeholder={editingReminder ? "Edit reminder..." : "Add reminder..."} className="flex-1 min-w-[200px] rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 transition-all" />
-                <input type="text" value={newReminderTime} onChange={(e) => setNewReminderTime(e.target.value)} placeholder="Time" className="w-40 rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 transition-all" />
+                <input type="text" value={newReminder} onChange={(e) => setNewReminder(e.target.value)} placeholder={editingReminder ? "Edit reminder..." : "Add reminder..."} className="flex-1 min-w-[200px] rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 text-sm transition-all" />
+                <input type="text" value={newReminderTime} onChange={(e) => setNewReminderTime(e.target.value)} placeholder="Time" className="w-36 rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 text-sm transition-all" />
                 {editingReminder ? (
-                  <button onClick={saveEditReminder} className="bg-gradient-to-r from-green-500 to-emerald-400 text-white px-6 py-3 rounded-xl font-semibold hover:scale-105 transition-all flex items-center gap-2">
+                  <button onClick={saveEditReminder} className="bg-gradient-to-r from-emerald-500 to-green-500 text-white px-6 py-3 rounded-2xl font-bold text-xs hover:scale-105 transition-all flex items-center gap-2">
                     <FaEdit /> Save
                   </button>
                 ) : (
-                  <button onClick={addReminder} disabled={isLoading} className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-6 py-3 rounded-xl font-semibold hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50">
+                  <button onClick={addReminder} disabled={isLoading} className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-6 py-3 rounded-2xl font-bold text-xs hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50 shadow-md shadow-pink-200">
                     {isLoading ? <FaSpinner className="animate-spin" /> : <FaPlus />}
                     {isLoading ? "Adding..." : "Add"}
                   </button>
@@ -1182,39 +1163,39 @@ const PregnancyToolkit = () => {
               </div>
               <div className="space-y-3">
                 {reminders.map((reminder) => (
-                  <div key={reminder.id} className={`flex items-center gap-4 p-4 rounded-xl transition-all ${reminder.done ? "bg-green-50 border border-green-200" : "bg-pink-50/50 border border-pink-100"}`}>
-                    <button onClick={() => toggleReminder(reminder.id)} className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${reminder.done ? "bg-green-500 border-green-500 text-white" : "border-pink-300 hover:border-pink-500"}`}>
-                      {reminder.done && <FaCheckCircle className="text-white text-sm" />}
+                  <div key={reminder.id} className={`flex items-center gap-4 p-4 rounded-2xl transition-all border ${reminder.done ? "bg-emerald-50/70 border-emerald-200" : "bg-white/60 border-white/80"}`}>
+                    <button onClick={() => toggleReminder(reminder.id)} className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${reminder.done ? "bg-emerald-500 border-emerald-500 text-white" : "border-pink-300 hover:border-pink-500"}`}>
+                      {reminder.done && <FaCheckCircle className="text-white text-xs" />}
                     </button>
-                    <span className={`flex-1 font-medium ${reminder.done ? "text-gray-400 line-through" : "text-gray-700"}`}>{reminder.text}</span>
-                    <span className="text-sm text-gray-400 flex items-center gap-1"><FaClock className="text-pink-400" /> {reminder.time}</span>
-                    <button onClick={() => editReminder(reminder.id)} className="text-sky-400 hover:text-sky-600 transition-colors"><FaEdit /></button>
-                    <button onClick={() => deleteReminder(reminder.id)} className="text-red-400 hover:text-red-600 transition-colors"><FaTrash /></button>
+                    <span className={`flex-1 font-bold text-sm ${reminder.done ? "text-gray-400 line-through" : "text-gray-800"}`}>{reminder.text}</span>
+                    <span className="text-xs text-gray-500 flex items-center gap-1"><FaClock className="text-pink-400" /> {reminder.time}</span>
+                    <button onClick={() => editReminder(reminder.id)} className="text-sky-500 hover:text-sky-700 p-2"><FaEdit className="text-xs" /></button>
+                    <button onClick={() => deleteReminder(reminder.id)} className="text-red-400 hover:text-red-600 p-2"><FaTrash className="text-xs" /></button>
                   </div>
                 ))}
-                {reminders.length === 0 && <p className="text-center text-gray-400 py-8">No reminders yet. Add one above! ✨</p>}
+                {reminders.length === 0 && <p className="text-center text-gray-400 py-8 bg-white/40 rounded-2xl border border-dashed border-pink-100">No reminders yet. Add one above! ✨</p>}
               </div>
             </div>
           )}
 
           {/* CHECKLIST TAB */}
           {activeTab === "checklist" && (
-            <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-lg border border-white/70">
+            <div className="bg-gradient-to-br from-pink-500/10 via-white/75 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 shadow-sm border border-white/70">
               <div className="flex flex-wrap gap-3 mb-6">
-                <input type="text" value={newChecklistItem} onChange={(e) => setNewChecklistItem(e.target.value)} placeholder="Add checklist item..." className="flex-1 min-w-[200px] rounded-xl border border-pink-100 bg-white/90 px-4 py-3 outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 transition-all" />
-                <button onClick={addChecklistItem} className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-6 py-3 rounded-xl font-semibold hover:scale-105 transition-all flex items-center gap-2"><FaPlus /> Add</button>
+                <input type="text" value={newChecklistItem} onChange={(e) => setNewChecklistItem(e.target.value)} placeholder="Add checklist item..." className="flex-1 min-w-[200px] rounded-2xl border border-pink-100 bg-white/90 px-4 py-3 outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-100 text-sm transition-all" />
+                <button onClick={addChecklistItem} className="bg-gradient-to-r from-pink-500 to-sky-400 text-white px-6 py-3 rounded-2xl font-bold text-xs hover:scale-105 transition-all flex items-center gap-2 shadow-md shadow-pink-200"><FaPlus /> Add</button>
               </div>
               <div className="space-y-3">
                 {checklist.map((item) => (
-                  <div key={item.id} className={`flex items-center gap-3 p-4 rounded-xl transition-all ${item.done ? "bg-green-50 border border-green-200" : "bg-gray-50/50 border border-gray-100"}`}>
-                    <button onClick={() => toggleChecklist(item.id)} className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${item.done ? "bg-green-500 border-green-500" : "border-gray-300 hover:border-pink-500"}`}>
+                  <div key={item.id} className={`flex items-center gap-3 p-4 rounded-2xl transition-all border ${item.done ? "bg-emerald-50/70 border-emerald-200" : "bg-white/60 border-white/80"}`}>
+                    <button onClick={() => toggleChecklist(item.id)} className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${item.done ? "bg-emerald-500 border-emerald-500" : "border-gray-300 hover:border-pink-500"}`}>
                       {item.done && <FaCheckCircle className="text-white text-xs" />}
                     </button>
-                    <span className={`flex-1 ${item.done ? "text-gray-400 line-through" : "text-gray-700"}`}>{item.text}</span>
-                    <button onClick={() => deleteChecklistItem(item.id)} className="text-red-400 hover:text-red-600 transition-colors"><FaTrash /></button>
+                    <span className={`flex-1 text-sm font-semibold ${item.done ? "text-gray-400 line-through" : "text-gray-800"}`}>{item.text}</span>
+                    <button onClick={() => deleteChecklistItem(item.id)} className="text-red-400 hover:text-red-600 p-2"><FaTrash className="text-xs" /></button>
                   </div>
                 ))}
-                {checklist.length === 0 && <p className="text-center text-gray-400 py-8">No items yet. Add one above! ✨</p>}
+                {checklist.length === 0 && <p className="text-center text-gray-400 py-8 bg-white/40 rounded-2xl border border-dashed border-pink-100">No items yet. Add one above! ✨</p>}
               </div>
             </div>
           )}
@@ -1248,28 +1229,34 @@ const PregnancyToolkit = () => {
 
 /* ===== COMPONENTS ===== */
 
-const NavItem = ({ label, icon, to, active }) => (
-  <Link to={to} className={`flex items-center gap-3 p-3 rounded-xl transition-all duration-300 ${active ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg" : "hover:bg-pink-100 text-gray-700 hover:translate-x-2"}`}>
-    {icon}
-    <span className="text-sm font-medium">{label}</span>
-  </Link>
-);
-
 const TabButton = ({ label, icon, active, onClick }) => (
-  <button onClick={onClick} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all duration-300 ${active ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-lg" : "bg-white/60 text-gray-600 hover:bg-white hover:shadow-md"}`}>
-    {icon}
-    <span className="text-sm">{label}</span>
+  <button onClick={onClick} className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold transition-all duration-300 text-xs ${active ? "bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow-md shadow-pink-200" : "bg-white/60 text-gray-600 hover:bg-white hover:text-gray-900"}`}>
+    <span className="text-sm">{icon}</span>
+    <span>{label}</span>
   </button>
 );
 
-const QuickStat = ({ icon, label, value, color }) => (
-  <div className="bg-white/80 backdrop-blur-2xl rounded-2xl p-4 shadow-md border border-white/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-    <div className="flex items-center gap-2">
-      <span className={`text-2xl text-${color}-500`}>{icon}</span>
-      <p className="text-xs text-gray-500">{label}</p>
+const QuickStat = ({ icon, label, value, color }) => {
+  const colorMap = {
+    pink: "text-pink-500 bg-pink-50 border-pink-100",
+    sky: "text-sky-500 bg-sky-50 border-sky-100",
+    purple: "text-purple-500 bg-purple-50 border-purple-100",
+    green: "text-emerald-500 bg-emerald-50 border-emerald-100",
+    red: "text-rose-500 bg-rose-50 border-rose-100",
+    orange: "text-amber-500 bg-amber-50 border-amber-100",
+  };
+
+  return (
+    <div className="bg-gradient-to-br from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-2xl rounded-2xl p-4 shadow-sm border border-white/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+      <div className="flex items-center gap-2.5">
+        <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-base border shadow-xs ${colorMap[color] || "text-pink-500 bg-pink-50 border-pink-100"}`}>
+          {icon}
+        </div>
+        <p className="text-xs font-semibold text-gray-500">{label}</p>
+      </div>
+      <p className="text-xl font-extrabold text-gray-800 mt-2">{value}</p>
     </div>
-    <p className="text-xl font-bold text-gray-800 mt-1">{value}</p>
-  </div>
-);
+  );
+};
 
 export default PregnancyToolkit;

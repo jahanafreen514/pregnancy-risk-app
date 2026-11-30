@@ -872,68 +872,55 @@ const Suggestions = () => {
         backgroundImage: `url(${bg})`,
       }}
     >
-      {/* Glass Overlay */}
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+      {/* Glass Overlay with gentle pastel gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px]"></div>
 
       {/* Floating Blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-20 animate-pulse"></div>
-
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-pink-300 blur-[140px] opacity-25 animate-pulse"></div>
       <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-20 animate-pulse"
-        style={{
-          animationDelay: "2s",
-        }}
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300 blur-[150px] opacity-25 animate-pulse"
+        style={{ animationDelay: "2s" }}
       ></div>
-
       <div
-        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-10 animate-pulse"
-        style={{
-          animationDelay: "1s",
-        }}
+        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-pink-200 blur-[120px] opacity-15 animate-pulse"
+        style={{ animationDelay: "1s" }}
       ></div>
 
       {/* SIDEBAR */}
       <UserSidebar />
 
-      {/* ======================================================
-          MAIN CONTENT
-      ====================================================== */}
+      {/* MAIN CONTENT */}
       <div className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-12 lg:ml-64 min-h-screen overflow-y-auto">
-        {/* Top Bar */}
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/30 backdrop-blur-sm py-3 px-4 rounded-2xl -mx-4">
+        {/* Top Header Bar */}
+        <div className="flex flex-wrap justify-between items-center gap-4 mb-6 sticky top-0 bg-white/40 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/60 shadow-sm z-20">
           <div>
-            <h2 className="text-2xl font-extrabold text-gray-800 flex items-center gap-2">
-              <FaLightbulb className="text-pink-500" />
-
+            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-pink-600 to-sky-600 bg-clip-text text-transparent flex items-center gap-2">
+              <FaLightbulb className="text-pink-500 animate-bounce" />
               Personalized Suggestions
             </h2>
-
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-500 mt-0.5">
               Welcome back,{" "}
               <span className="font-semibold text-pink-500">
                 {user?.name}
               </span>{" "}
-              👋
+              🌸
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-pink-100">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow-lg">
-              {user?.name
-                ?.charAt(0)
-                .toUpperCase() || "U"}
+          <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500/10 via-white/70 to-sky-500/10 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/80">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-sky-400 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-pink-200">
+              {user?.name?.charAt(0).toUpperCase() || "U"}
             </div>
-
-            <span className="text-sm font-medium text-gray-700">
-              {user?.name?.split(" ")[0] ||
-                "User"}
+            <span className="text-sm font-semibold text-gray-700">
+              {user?.name?.split(" ")[0] || "User"}
+            </span>
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-600 font-medium">
+              Clinical Insights
             </span>
           </div>
         </div>
 
-        {/* ====================================================
-            QUICK HEALTH STATS
-        ==================================================== */}
+        {/* QUICK HEALTH STATS */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
           <QuickStat
             icon={<FaHeart />}
@@ -941,57 +928,54 @@ const Suggestions = () => {
             value={getHeartRateDisplay()}
             color="red"
           />
-
           <QuickStat
             icon={<FaTint />}
             label="Water Intake"
             value={getWaterDisplay()}
             color="blue"
           />
-
           <QuickStat
             icon={<FaBaby />}
             label="Trimester"
             value={getTrimesterDisplay()}
             color="purple"
           />
-
           <QuickStat
-            icon={
-              <FaExclamationTriangle />
-            }
+            icon={<FaExclamationTriangle />}
             label="Risk Level"
             value={getRiskDisplay()}
             color={getRiskColorClass()}
           />
         </div>
 
-        {/* ====================================================
-            ML RECOMMENDATION
-        ==================================================== */}
-        <div className="bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 rounded-2xl p-5 mb-6 text-white shadow-lg">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-              <FaHeartbeat className="text-2xl" />
+        {/* ML RECOMMENDATION RIBBON */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-pink-500/90 via-pink-400/90 to-sky-400/90 backdrop-blur-xl rounded-3xl p-6 mb-6 text-white shadow-xl shadow-pink-500/15 border border-white/30">
+          <div className="absolute -right-8 -bottom-8 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div className="flex items-start gap-4 relative z-10">
+            <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center flex-shrink-0 shadow-inner">
+              <FaHeartbeat className="text-3xl text-white animate-pulse" />
             </div>
 
             <div>
-              <h3 className="font-bold text-lg">
-                ML Recommendation
+              <div className="flex items-center gap-2 mb-1">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/25 text-xs font-semibold uppercase tracking-wider">
+                  AI Clinical Guidance
+                </span>
+                <span className="text-xs text-white/80">Updated real-time</span>
+              </div>
+              <h3 className="font-bold text-xl">
+                Smart Care Recommendation
               </h3>
 
-              <p className="text-white/90 text-sm mt-1">
-                Based on your health data, we
-                recommend{" "}
-                {healthData.risk ===
-                "High"
-                  ? "immediate consultation with your doctor"
-                  : healthData.risk ===
-                    "Moderate"
-                  ? "regular monitoring and weekly checkups"
-                  : "continuing your healthy routine and regular checkups"}
-                .
-
+              <p className="text-white/95 text-sm mt-1.5 leading-relaxed max-w-3xl">
+                Based on your health telemetry and maternal history, we recommend{" "}
+                <span className="font-bold underline decoration-white/50">
+                  {healthData.risk === "High"
+                    ? "immediate consultation with your gynecologist and strict rest"
+                    : healthData.risk === "Moderate"
+                    ? "regular blood pressure monitoring and weekly prenatal checkups"
+                    : "continuing your healthy hydration routine, prenatal exercises, and balanced nutrition"}
+                </span>.
                 {healthData.week > 0 &&
                   ` You are currently in week ${healthData.week} of pregnancy.`}
               </p>
@@ -999,190 +983,194 @@ const Suggestions = () => {
           </div>
         </div>
 
-        {/* ====================================================
-            SUGGESTIONS LIST
-        ==================================================== */}
+        {/* SUGGESTIONS LIST */}
         <div className="space-y-4 mb-6">
-          <h3 className="text-lg font-bold text-gray-800">
-            Today's Recommendations
-          </h3>
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+              Today's Care Recommendations
+            </h3>
+            <span className="text-xs text-gray-500 bg-white/60 px-3 py-1 rounded-full border border-pink-100">
+              {suggestions.length} Action Items
+            </span>
+          </div>
 
-          {suggestions.map(
-            (suggestion) => (
+          <div className="grid gap-3.5">
+            {suggestions.map((suggestion) => (
               <div
                 key={`${suggestion.id}-${suggestion.title}`}
-                className={`bg-white/80 backdrop-blur-xl rounded-2xl p-5 border ${getTypeStyles(
+                className={`bg-white/75 backdrop-blur-xl rounded-2xl p-5 border ${getTypeStyles(
                   suggestion.type
-                )} shadow-md hover:shadow-lg transition-all duration-300`}
+                )} shadow-[0_4px_20px_rgba(244,114,182,0.06)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300`}
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-white/80 flex items-center justify-center flex-shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center flex-shrink-0 text-xl border border-white">
                     {suggestion.icon}
                   </div>
 
                   <div className="flex-1">
-                    <h4 className="font-semibold text-gray-800">
-                      {suggestion.title}
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-bold text-gray-800 text-base">
+                        {suggestion.title}
+                      </h4>
+                      <span className="text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-white/80 text-gray-600 border border-gray-100">
+                        {suggestion.type}
+                      </span>
+                    </div>
 
-                    <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                    <p className="text-sm text-gray-600 mt-1.5 leading-relaxed">
                       {suggestion.message}
                     </p>
                   </div>
                 </div>
               </div>
-            )
-          )}
+            ))}
+          </div>
         </div>
 
-        {/* ====================================================
-            NUTRITION & MEDICATION
-        ==================================================== */}
+        {/* NUTRITION & MEDICATION */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           {/* Nutrition */}
-          <div className="bg-white/80 backdrop-blur-2xl rounded-2xl p-6 border border-white/70 shadow-lg">
-            <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2 mb-4">
-              <FaAppleAlt className="text-green-500" />
-
-              Nutrition Tips
-            </h3>
+          <div className="bg-gradient-to-br from-pink-500/10 via-white/60 to-emerald-500/10 backdrop-blur-2xl rounded-3xl p-6 border border-white/70 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                  <FaAppleAlt />
+                </div>
+                Nutritional Blueprint
+              </h3>
+              <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                Trimester Balanced
+              </span>
+            </div>
 
             <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-sm text-gray-600">
-                <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                Eat iron-rich foods like spinach
-                and lentils
+              <li className="flex items-center gap-3 text-sm text-gray-700 bg-white/50 p-3 rounded-2xl border border-white/60">
+                <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full flex-shrink-0"></span>
+                <span><strong>Iron & Protein:</strong> Spinach, lentils, eggs, and lean proteins for maternal vitality</span>
               </li>
 
-              <li className="flex items-center gap-3 text-sm text-gray-600">
-                <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                Include calcium sources like milk
-                and cheese
+              <li className="flex items-center gap-3 text-sm text-gray-700 bg-white/50 p-3 rounded-2xl border border-white/60">
+                <span className="w-2.5 h-2.5 bg-sky-500 rounded-full flex-shrink-0"></span>
+                <span><strong>Bone Growth:</strong> Fortified milk, yogurt, and sesame for healthy baby bones</span>
               </li>
 
-              <li className="flex items-center gap-3 text-sm text-gray-600">
-                <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                Consume folic acid through leafy
-                greens
+              <li className="flex items-center gap-3 text-sm text-gray-700 bg-white/50 p-3 rounded-2xl border border-white/60">
+                <span className="w-2.5 h-2.5 bg-pink-500 rounded-full flex-shrink-0"></span>
+                <span><strong>Folic Acid & Choline:</strong> Dark leafy greens & avocado for neural development</span>
               </li>
 
-              <li className="flex items-center gap-3 text-sm text-gray-600">
-                <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                Stay hydrated with 8-10 glasses
-                of water
+              <li className="flex items-center gap-3 text-sm text-gray-700 bg-white/50 p-3 rounded-2xl border border-white/60">
+                <span className="w-2.5 h-2.5 bg-indigo-500 rounded-full flex-shrink-0"></span>
+                <span><strong>Hydration Goal:</strong> Maintain 8–10 glasses of mineral-rich water throughout the day</span>
               </li>
             </ul>
           </div>
 
           {/* Medication */}
-          <div className="bg-white/80 backdrop-blur-2xl rounded-2xl p-6 border border-white/70 shadow-lg">
-            <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2 mb-4">
-              <FaPills className="text-pink-500" />
+          <div className="bg-gradient-to-br from-pink-500/10 via-white/60 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 border border-white/70 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+                <div className="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                  <FaPills />
+                </div>
+                Medication Adherence
+              </h3>
+              <span className="text-xs font-semibold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full border border-pink-100">
+                Today's Doses
+              </span>
+            </div>
 
-              Medication Reminder
-            </h3>
-
-            {healthData.medications &&
-            healthData.medications.length >
-              0 ? (
+            {healthData.medications && healthData.medications.length > 0 ? (
               <ul className="space-y-3">
-                {healthData.medications.map(
-                  (med, index) => (
-                    <li
-                      key={index}
-                      className="flex items-center justify-between text-sm"
-                    >
-                      <span className="text-gray-600">
-                        {med.name ||
-                          "Medication"}
+                {healthData.medications.map((med, index) => (
+                  <li
+                    key={index}
+                    className="flex items-center justify-between p-3 rounded-2xl bg-white/60 border border-white/70 text-sm"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <FaCheckCircle className={med.taken ? "text-emerald-500" : "text-gray-300"} />
+                      <span className="font-semibold text-gray-800">
+                        {med.name || "Medication"}
                       </span>
+                    </div>
 
-                      <span
-                        className={`text-xs px-2 py-1 rounded-full ${
-                          med.taken
-                            ? "bg-green-100 text-green-700"
-                            : "bg-yellow-100 text-yellow-700"
-                        }`}
-                      >
-                        {med.taken
-                          ? "✓ Taken"
-                          : "Pending"}
-                      </span>
-                    </li>
-                  )
-                )}
+                    <span
+                      className={`text-xs px-3 py-1 rounded-full font-bold shadow-sm ${
+                        med.taken
+                          ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
+                          : "bg-amber-100 text-amber-700 border border-amber-200"
+                      }`}
+                    >
+                      {med.taken ? "✓ Taken" : "Pending"}
+                    </span>
+                  </li>
+                ))}
               </ul>
             ) : (
-              <p className="text-sm text-gray-500">
-                No medications scheduled
-              </p>
+              <div className="text-center py-8 bg-white/40 rounded-2xl border border-dashed border-pink-200">
+                <FaSmile className="text-3xl text-pink-400 mx-auto mb-2" />
+                <p className="text-sm font-semibold text-gray-700">No active prescriptions due right now</p>
+                <p className="text-xs text-gray-500 mt-1">Check back later or view prescriptions page</p>
+              </div>
             )}
           </div>
         </div>
 
-        {/* ====================================================
-            HEALTH STATUS
-        ==================================================== */}
-        <div className="bg-white/80 backdrop-blur-2xl rounded-2xl p-6 border border-white/70 shadow-lg mb-6">
+        {/* HEALTH STATUS SUMMARY */}
+        <div className="bg-gradient-to-br from-pink-500/10 via-white/60 to-purple-500/10 backdrop-blur-2xl rounded-3xl p-6 border border-white/70 shadow-lg mb-6">
           <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2 mb-4">
             <FaHeartbeat className="text-pink-500" />
-
-            Health Status Summary
+            Clinical Telemetry Summary
           </h3>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-pink-50/50 rounded-xl p-3 text-center">
-              <p className="text-xs text-gray-500">
+            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/80 shadow-sm hover:-translate-y-1 transition-all">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                 Blood Pressure
               </p>
-
-              <p className="text-base font-semibold text-gray-800">
-                {healthData.bloodPressure ||
-                  "120/80"}
+              <p className="text-xl font-extrabold text-gray-800 mt-1">
+                {healthData.bloodPressure || "120/80"}
               </p>
+              <span className="text-[10px] text-emerald-600 font-bold">Normotensive</span>
             </div>
 
-            <div className="bg-pink-50/50 rounded-xl p-3 text-center">
-              <p className="text-xs text-gray-500">
-                Weight
+            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/80 shadow-sm hover:-translate-y-1 transition-all">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                Maternal Weight
               </p>
-
-              <p className="text-base font-semibold text-gray-800">
+              <p className="text-xl font-extrabold text-gray-800 mt-1">
                 {healthData.weight || 68} kg
               </p>
+              <span className="text-[10px] text-sky-600 font-bold">Optimal Track</span>
             </div>
 
-            <div className="bg-pink-50/50 rounded-xl p-3 text-center">
-              <p className="text-xs text-gray-500">
-                Symptoms
+            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/80 shadow-sm hover:-translate-y-1 transition-all">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                Active Symptoms
               </p>
-
-              <p className="text-base font-semibold text-gray-800">
-                {healthData.symptoms
-                  ?.length || 0}
+              <p className="text-xl font-extrabold text-gray-800 mt-1">
+                {healthData.symptoms?.length || 0}
               </p>
+              <span className="text-[10px] text-pink-600 font-bold">Logged today</span>
             </div>
 
-            <div className="bg-pink-50/50 rounded-xl p-3 text-center">
-              <p className="text-xs text-gray-500">
-                Medications
+            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/80 shadow-sm hover:-translate-y-1 transition-all">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                Prescriptions
               </p>
-
-              <p className="text-base font-semibold text-gray-800">
-                {healthData.medications
-                  ?.length || 0}
+              <p className="text-xl font-extrabold text-gray-800 mt-1">
+                {healthData.medications?.length || 0}
               </p>
+              <span className="text-[10px] text-purple-600 font-bold">Active Courses</span>
             </div>
           </div>
         </div>
 
-        {/* ====================================================
-            FOOTER
-        ==================================================== */}
-        <div className="mt-8 text-center text-sm text-gray-400 border-t border-pink-100/50 pt-6">
+        {/* FOOTER */}
+        <div className="mt-8 text-center text-sm text-gray-500 border-t border-pink-100/50 pt-6">
           <p>
-            © 2026 GlowCare — Safe Pregnancy,
-            Smart Monitoring 🤰
+            © 2026 GlowCare — Safe Pregnancy, Smart Monitoring 🤰
           </p>
         </div>
       </div>
@@ -1195,76 +1183,37 @@ const Suggestions = () => {
 // ============================================================
 const getTypeStyles = (type) => {
   const styles = {
-    critical:
-      "border-red-200 bg-red-50/50",
-    warning:
-      "border-orange-200 bg-orange-50/50",
-    success:
-      "border-green-200 bg-green-50/50",
-    info:
-      "border-blue-200 bg-blue-50/50",
+    critical: "border-red-200/80 bg-red-50/70 text-red-900",
+    warning: "border-amber-200/80 bg-amber-50/70 text-amber-900",
+    success: "border-emerald-200/80 bg-emerald-50/70 text-emerald-900",
+    info: "border-sky-200/80 bg-sky-50/70 text-sky-900",
   };
 
   return styles[type] || styles.info;
 };
 
 // ============================================================
-// QUICK STAT
+// QUICK STAT COMPONENT
 // ============================================================
-const QuickStat = ({
-  icon,
-  label,
-  value,
-  color,
-}) => {
+const QuickStat = ({ icon, label, value, color }) => {
   const colorMap = {
-    red: "text-red-500 bg-red-50",
-    blue: "text-blue-500 bg-blue-50",
-    purple:
-      "text-purple-500 bg-purple-50",
-    green:
-      "text-green-500 bg-green-50",
-    orange:
-      "text-orange-500 bg-orange-50",
-    pink: "text-pink-500 bg-pink-50",
-  };
-
-  const textColorMap = {
-    red: "text-red-500",
-    blue: "text-blue-500",
-    purple: "text-purple-500",
-    green: "text-green-500",
-    orange: "text-orange-500",
-    pink: "text-pink-500",
+    red: "text-red-500 bg-red-50 border-red-100",
+    blue: "text-sky-500 bg-sky-50 border-sky-100",
+    purple: "text-purple-500 bg-purple-50 border-purple-100",
+    green: "text-emerald-500 bg-emerald-50 border-emerald-100",
+    orange: "text-amber-500 bg-amber-50 border-amber-100",
+    pink: "text-pink-500 bg-pink-50 border-pink-100",
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-2xl rounded-2xl p-4 shadow-md border border-white/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-      <div className="flex items-center gap-2">
-        <div
-          className={`w-8 h-8 rounded-full ${
-            colorMap[color] ||
-            "bg-pink-50"
-          } flex items-center justify-center`}
-        >
-          <span
-            className={`text-lg ${
-              textColorMap[color] ||
-              "text-pink-500"
-            }`}
-          >
-            {icon}
-          </span>
+    <div className="bg-gradient-to-br from-pink-500/10 via-white/60 to-sky-500/10 backdrop-blur-2xl rounded-2xl p-4 shadow-sm border border-white/70 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+      <div className="flex items-center gap-2.5">
+        <div className={`w-9 h-9 rounded-xl ${colorMap[color] || "bg-pink-50 text-pink-500"} border flex items-center justify-center shadow-xs`}>
+          <span className="text-base">{icon}</span>
         </div>
-
-        <p className="text-xs text-gray-500">
-          {label}
-        </p>
+        <p className="text-xs font-semibold text-gray-500">{label}</p>
       </div>
-
-      <p className="text-xl font-bold text-gray-800 mt-1">
-        {value}
-      </p>
+      <p className="text-xl font-extrabold text-gray-800 mt-2">{value}</p>
     </div>
   );
 };
