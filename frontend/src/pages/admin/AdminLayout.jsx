@@ -84,17 +84,19 @@ const AdminLayout = ({ children, activeTab: propActiveTab }) => {
   ];
 
   return (
-    <div
-      className="relative min-h-screen bg-cover bg-center flex text-slate-700"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
+    <div className="relative min-h-screen flex text-slate-700 overflow-x-hidden">
+      {/* Animated GlowCare Background Layer */}
+      <div
+        className="fixed inset-0 bg-cover bg-center animate-bgMove z-0 pointer-events-none"
+        style={{ backgroundImage: `url(${bg})` }}
+      />
       {/* Translucent Frosted Glass Overlay */}
-      <div className="fixed inset-0 bg-gradient-to-br from-pink-100/40 via-purple-50/25 to-sky-100/40 backdrop-blur-[2px] z-0"></div>
+      <div className="fixed inset-0 bg-gradient-to-br from-pink-100/45 via-purple-50/30 to-sky-100/45 backdrop-blur-[3px] z-0 pointer-events-none"></div>
 
       {/* Floating Blobs */}
-      <div className="fixed top-0 left-0 w-96 h-96 rounded-full bg-pink-300/20 blur-[140px] opacity-20 animate-pulse z-0"></div>
-      <div className="fixed bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300/20 blur-[150px] opacity-20 animate-pulse z-0" style={{ animationDelay: "2s" }}></div>
-      <div className="fixed top-1/2 left-1/2 w-80 h-80 rounded-full bg-purple-300/15 blur-[120px] opacity-15 animate-pulse z-0" style={{ animationDelay: "1s" }}></div>
+      <div className="fixed top-0 left-0 w-96 h-96 rounded-full bg-pink-300/25 blur-[140px] opacity-25 animate-pulse z-0 pointer-events-none"></div>
+      <div className="fixed bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-sky-300/25 blur-[150px] opacity-25 animate-pulse z-0 pointer-events-none" style={{ animationDelay: "2s" }}></div>
+      <div className="fixed top-1/2 left-1/2 w-80 h-80 rounded-full bg-purple-300/20 blur-[120px] opacity-20 animate-pulse z-0 pointer-events-none" style={{ animationDelay: "1s" }}></div>
 
       {/* Mobile & Tablet Top Bar */}
       <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-xl border-b border-pink-100/70 z-40 px-3 sm:px-4 flex items-center justify-between shadow-sm">

@@ -53,6 +53,27 @@ const symptomsList = [
   "Reduced Baby Movement",
 ];
 
+const VITAL_FIELD_ORDER = [
+  "age",
+  "week",
+  "weight",
+  "height",
+  "prePregnancyWeight",
+  "heartRate",
+  "bpSystolic",
+  "bpDiastolic",
+  "sugar",
+  "temperature",
+  "babyCount",
+  "babyWeight",
+  "babyHeartRate",
+  "cervicalLength",
+  "previousComplications",
+  "preexistingDiabetes",
+  "gestationalDiabetes",
+  "mentalHealth",
+];
+
 function Symptoms() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -61,6 +82,7 @@ function Symptoms() {
   const [customSymptoms, setCustomSymptoms] = useState([{ id: "sym-1", value: "" }]);
   const [symptomNotice, setSymptomNotice] = useState("");
   const symptomInputRefs = useRef({});
+  const vitalRefs = useRef({});
   const pendingFocusIdRef = useRef(null);
   const symptomIdCounterRef = useRef(2);
 
@@ -118,6 +140,85 @@ function Symptoms() {
       ...prev,
       [field]: value,
     }));
+  };
+
+  const registerVitalRef = (field) => (el) => {
+    if (el) vitalRefs.current[field] = el;
+    else delete vitalRefs.current[field];
+  };
+
+  const focusVitalElement = (el) => {
+    if (!el) return;
+    el.focus();
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (el.tagName === "INPUT" && el.type !== "number") {
+      const len = el.value?.length || 0;
+      try {
+        el.setSelectionRange(len, len);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const focusNextVitalField = (currentField, overrides = {}) => {
+    const mergedForm = { ...form, ...overrides };
+    const idx = VITAL_FIELD_ORDER.indexOf(currentField);
+    if (idx === -1) return;
+
+    // 1. Prefer the next EMPTY vital/history field after the current one
+    let nextField = VITAL_FIELD_ORDER.slice(idx + 1).find((key) => {
+      const val = mergedForm[key];
+      return val === "" || val === null || val === undefined;
+    });
+
+    // 2. If all remaining fields already have values, step to the immediate next field
+    if (!nextField && idx + 1 < VITAL_FIELD_ORDER.length) {
+      nextField = VITAL_FIELD_ORDER[idx + 1];
+    }
+
+    if (nextField && vitalRefs.current[nextField]) {
+      focusVitalElement(vitalRefs.current[nextField]);
+      return;
+    }
+
+    // 3. Past the last vital/history field — jump straight to the first empty symptom input
+    const emptySymptom =
+      customSymptoms.find((s) => !s.value.trim()) || customSymptoms[0];
+    if (emptySymptom && symptomInputRefs.current[emptySymptom.id]) {
+      focusVitalElement(symptomInputRefs.current[emptySymptom.id]);
+    }
+  };
+
+  const focusPrevVitalField = (currentField) => {
+    const idx = VITAL_FIELD_ORDER.indexOf(currentField);
+    if (idx > 0) {
+      const prevField = VITAL_FIELD_ORDER[idx - 1];
+      focusVitalElement(vitalRefs.current[prevField]);
+    }
+  };
+
+  const handleVitalKeyDown = (field) => (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      focusNextVitalField(field);
+    } else if (e.key === "ArrowUp" && e.ctrlKey) {
+      e.preventDefault();
+      focusPrevVitalField(field);
+    } else if (e.key === "ArrowDown" && e.ctrlKey) {
+      e.preventDefault();
+      focusNextVitalField(field);
+    }
+  };
+
+  const handleSelectVitalChange = (field) => (val) => {
+    updateField(field, val);
+    if (val !== "") {
+      // Auto-advance cursor right after choosing Yes or No
+      setTimeout(() => {
+        focusNextVitalField(field, { [field]: val });
+      }, 40);
+    }
   };
 
   const syncAllSymptoms = (pills, customs) => {
@@ -464,82 +565,107 @@ function Symptoms() {
 
         {/* Section 1: Maternal Vitals in Frosted Glass */}
         <section className="bg-gradient-to-br from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.06)] space-y-4">
-          <div className="flex items-center gap-2 border-b border-white/60 pb-3">
-            <FaUserMd className="text-pink-500 text-lg" />
-            <h2 className="text-base font-extrabold text-slate-900">
-              1. Maternal Physiological Metrics
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/60 pb-3">
+            <div className="flex items-center gap-2">
+              <FaUserMd className="text-pink-500 text-lg" />
+              <h2 className="text-base font-extrabold text-slate-900">
+                1. Maternal Physiological Metrics
+              </h2>
+            </div>
+            <span className="text-[11px] font-semibold text-slate-500 bg-white/70 px-3 py-1 rounded-full border border-white/80">
+              Press <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-bold text-slate-700">Enter ↵</kbd> to jump to the next vital
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <ModernInput
+              inputRef={registerVitalRef("age")}
               label="Age (years)"
               value={form.age}
               icon={<FaUser />}
               onChange={(e) => updateField("age", e.target.value)}
+              onKeyDown={handleVitalKeyDown("age")}
               placeholder="28"
             />
             <ModernInput
+              inputRef={registerVitalRef("week")}
               label="Pregnancy Week"
               value={form.week}
               icon={<FaCalendarAlt />}
               onChange={(e) => updateField("week", e.target.value)}
+              onKeyDown={handleVitalKeyDown("week")}
               placeholder="24"
             />
             <ModernInput
+              inputRef={registerVitalRef("weight")}
               label="Current Weight (kg)"
               value={form.weight}
               icon={<FaWeight />}
               onChange={(e) => updateField("weight", e.target.value)}
+              onKeyDown={handleVitalKeyDown("weight")}
               placeholder="68"
             />
             <ModernInput
+              inputRef={registerVitalRef("height")}
               label="Height (cm)"
               value={form.height}
               icon={<FaRuler />}
               onChange={(e) => updateField("height", e.target.value)}
+              onKeyDown={handleVitalKeyDown("height")}
               placeholder="165"
             />
             <ModernInput
+              inputRef={registerVitalRef("prePregnancyWeight")}
               label="Pre-Pregnancy Weight (kg)"
               value={form.prePregnancyWeight}
               icon={<FaWeight />}
               onChange={(e) => updateField("prePregnancyWeight", e.target.value)}
+              onKeyDown={handleVitalKeyDown("prePregnancyWeight")}
               placeholder="55"
             />
             <ModernInput
+              inputRef={registerVitalRef("heartRate")}
               label="Heart Rate (bpm)"
               value={form.heartRate}
               icon={<FaHeart />}
               onChange={(e) => updateField("heartRate", e.target.value)}
+              onKeyDown={handleVitalKeyDown("heartRate")}
               placeholder="78"
             />
             <ModernInput
+              inputRef={registerVitalRef("bpSystolic")}
               label="Systolic BP (mmHg)"
               value={form.bpSystolic}
               icon={<FaTint />}
               onChange={(e) => updateField("bpSystolic", e.target.value)}
+              onKeyDown={handleVitalKeyDown("bpSystolic")}
               placeholder="120"
             />
             <ModernInput
+              inputRef={registerVitalRef("bpDiastolic")}
               label="Diastolic BP (mmHg)"
               value={form.bpDiastolic}
               icon={<FaTint />}
               onChange={(e) => updateField("bpDiastolic", e.target.value)}
+              onKeyDown={handleVitalKeyDown("bpDiastolic")}
               placeholder="80"
             />
             <ModernInput
+              inputRef={registerVitalRef("sugar")}
               label="Blood Sugar (mg/dL)"
               value={form.sugar}
               icon={<FaTint />}
               onChange={(e) => updateField("sugar", e.target.value)}
+              onKeyDown={handleVitalKeyDown("sugar")}
               placeholder="120"
             />
             <ModernInput
+              inputRef={registerVitalRef("temperature")}
               label="Body Temperature (°C)"
               value={form.temperature}
               icon={<FaThermometerHalf />}
               onChange={(e) => updateField("temperature", e.target.value)}
+              onKeyDown={handleVitalKeyDown("temperature")}
               placeholder="36.5"
             />
           </div>
@@ -556,31 +682,39 @@ function Symptoms() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <ModernInput
+              inputRef={registerVitalRef("babyCount")}
               label="Number of Babies"
               value={form.babyCount}
               icon={<FaBaby />}
               onChange={(e) => updateField("babyCount", e.target.value)}
+              onKeyDown={handleVitalKeyDown("babyCount")}
               placeholder="1"
             />
             <ModernInput
+              inputRef={registerVitalRef("babyWeight")}
               label="Estimated Baby Weight (g)"
               value={form.babyWeight}
               icon={<FaWeight />}
               onChange={(e) => updateField("babyWeight", e.target.value)}
+              onKeyDown={handleVitalKeyDown("babyWeight")}
               placeholder="2500"
             />
             <ModernInput
+              inputRef={registerVitalRef("babyHeartRate")}
               label="Fetal Heart Rate (bpm)"
               value={form.babyHeartRate}
               icon={<FaHeartbeat />}
               onChange={(e) => updateField("babyHeartRate", e.target.value)}
+              onKeyDown={handleVitalKeyDown("babyHeartRate")}
               placeholder="140"
             />
             <ModernInput
+              inputRef={registerVitalRef("cervicalLength")}
               label="Cervical Length (mm)"
               value={form.cervicalLength}
               icon={<FaRuler />}
               onChange={(e) => updateField("cervicalLength", e.target.value)}
+              onKeyDown={handleVitalKeyDown("cervicalLength")}
               placeholder="35"
             />
           </div>
@@ -600,24 +734,32 @@ function Symptoms() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <YesNoSelector
+              selectRef={registerVitalRef("previousComplications")}
               label="Previous Pregnancy Complications"
               value={form.previousComplications}
-              onChange={(val) => updateField("previousComplications", val)}
+              onChange={handleSelectVitalChange("previousComplications")}
+              onKeyDown={handleVitalKeyDown("previousComplications")}
             />
             <YesNoSelector
+              selectRef={registerVitalRef("preexistingDiabetes")}
               label="Pre-existing Diabetes"
               value={form.preexistingDiabetes}
-              onChange={(val) => updateField("preexistingDiabetes", val)}
+              onChange={handleSelectVitalChange("preexistingDiabetes")}
+              onKeyDown={handleVitalKeyDown("preexistingDiabetes")}
             />
             <YesNoSelector
+              selectRef={registerVitalRef("gestationalDiabetes")}
               label="Gestational Diabetes"
               value={form.gestationalDiabetes}
-              onChange={(val) => updateField("gestationalDiabetes", val)}
+              onChange={handleSelectVitalChange("gestationalDiabetes")}
+              onKeyDown={handleVitalKeyDown("gestationalDiabetes")}
             />
             <YesNoSelector
+              selectRef={registerVitalRef("mentalHealth")}
               label="Receiving Mental-Health Support"
               value={form.mentalHealth}
-              onChange={(val) => updateField("mentalHealth", val)}
+              onChange={handleSelectVitalChange("mentalHealth")}
+              onKeyDown={handleVitalKeyDown("mentalHealth")}
             />
           </div>
         </section>
@@ -864,7 +1006,7 @@ function Symptoms() {
 
 /* ===== REUSABLE PASTEL COMPONENTS ===== */
 
-function ModernInput({ label, value, onChange, icon, placeholder }) {
+function ModernInput({ inputRef, label, value, onChange, onKeyDown, icon, placeholder }) {
   return (
     <div className="space-y-1.5">
       <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -872,24 +1014,30 @@ function ModernInput({ label, value, onChange, icon, placeholder }) {
         {label}
       </label>
       <input
+        ref={inputRef}
         type="number"
+        inputMode="decimal"
+        enterKeyHint="next"
         value={value}
         onChange={onChange}
+        onKeyDown={onKeyDown}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-100/60 text-slate-800 placeholder-slate-400"
+        className="w-full rounded-2xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none transition-all focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 text-slate-800 placeholder-slate-400"
       />
     </div>
   );
 }
 
-function YesNoSelector({ label, value, onChange }) {
+function YesNoSelector({ selectRef, label, value, onChange, onKeyDown }) {
   return (
     <div className="space-y-1.5">
       <label className="text-xs font-bold text-slate-700 truncate block">{label}</label>
       <select
+        ref={selectRef}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-2xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none focus:border-pink-300 focus:ring-4 focus:ring-pink-100/60 text-slate-800 cursor-pointer"
+        onKeyDown={onKeyDown}
+        className="w-full rounded-2xl border border-pink-100/70 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 text-slate-800 cursor-pointer"
       >
         <option value="">Select option</option>
         <option value="0">No (None)</option>

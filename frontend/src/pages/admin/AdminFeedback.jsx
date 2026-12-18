@@ -81,7 +81,7 @@ const AdminFeedback = () => {
     <AdminLayout activeTab="feedback">
       <div className="space-y-8">
         {/* Header Ribbon */}
-        <div className="flex flex-wrap justify-between items-center gap-4 bg-white/80 backdrop-blur-2xl p-6 sm:p-8 rounded-3xl shadow-xl border border-white/70">
+        <div className="flex flex-wrap justify-between items-center gap-4 bg-gradient-to-br from-pink-500/10 via-white/55 to-sky-500/10 backdrop-blur-2xl p-6 sm:p-8 rounded-3xl shadow-[0_8px_32px_rgba(244,114,182,0.1)] border border-white/75">
           <div>
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-sky-400 flex items-center justify-center text-white text-xl shadow-md">
@@ -114,7 +114,7 @@ const AdminFeedback = () => {
         </div>
 
         {/* Search Bar */}
-        <div className="bg-white/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-5 border border-white/70 shadow-xl flex items-center">
+        <div className="bg-gradient-to-r from-pink-500/10 via-white/55 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-4 sm:p-5 border border-white/75 shadow-[0_8px_32px_rgba(244,114,182,0.08)] flex items-center">
           <div className="flex-1 relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
             <input
@@ -134,7 +134,7 @@ const AdminFeedback = () => {
         )}
 
         {/* Feedback List */}
-        <div className="bg-white/80 backdrop-blur-2xl rounded-3xl shadow-xl border border-white/70 p-6 sm:p-8">
+        <div className="bg-gradient-to-br from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-3xl rounded-3xl shadow-[0_12px_40px_rgba(244,114,182,0.1)] border border-white/75 p-6 sm:p-8">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-16 text-slate-400">
               <div className="w-10 h-10 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mb-3"></div>
@@ -145,7 +145,7 @@ const AdminFeedback = () => {
               {filteredFeedbacks.map((feedback) => (
                 <div 
                   key={feedback.id} 
-                  className="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/75 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 hover:border-pink-200 flex flex-col justify-between"
+                  className="group relative overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-br from-white/70 via-pink-50/40 to-sky-50/45 p-5 shadow-lg backdrop-blur-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 hover:border-pink-200 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex justify-between items-start gap-3">
