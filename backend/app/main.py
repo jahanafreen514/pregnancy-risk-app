@@ -23,6 +23,7 @@ from app.routes import (
     reminder_routes,
     feedback_routes,
     contact_routes,
+    ai_routes,
 )
 
 
@@ -130,6 +131,7 @@ for router in (
     reminder_routes.router,
     feedback_routes.router,
     contact_routes.router,
+    ai_routes.router,
 ):
     app.include_router(
         router,

@@ -58,8 +58,33 @@ function Symptoms() {
   const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState(null);
   const [selectedPills, setSelectedPills] = useState([]);
-  const [customSymptoms, setCustomSymptoms] = useState([""]);
-  const symptomInputRefs = useRef([]);
+  const [customSymptoms, setCustomSymptoms] = useState([{ id: "sym-1", value: "" }]);
+  const [symptomNotice, setSymptomNotice] = useState("");
+  const symptomInputRefs = useRef({});
+  const pendingFocusIdRef = useRef(null);
+  const symptomIdCounterRef = useRef(2);
+
+  useEffect(() => {
+    if (pendingFocusIdRef.current) {
+      const targetEl = symptomInputRefs.current[pendingFocusIdRef.current];
+      if (targetEl) {
+        targetEl.focus();
+        // Place cursor at end of existing text if navigating with arrows
+        const len = targetEl.value?.length || 0;
+        try {
+          targetEl.setSelectionRange(len, len);
+        } catch {
+          // ignore
+        }
+        pendingFocusIdRef.current = null;
+      }
+    }
+  }, [customSymptoms]);
+
+  const createSymptomRow = (value = "") => {
+    const id = `sym-${symptomIdCounterRef.current++}`;
+    return { id, value };
+  };
 
   const [form, setForm] = useState({
     age: "",
@@ -96,9 +121,18 @@ function Symptoms() {
   };
 
   const syncAllSymptoms = (pills, customs) => {
-    const validCustoms = customs.map(c => c.trim()).filter(Boolean);
-    const combined = Array.from(new Set([...pills, ...validCustoms]));
-    setForm(prev => ({ ...prev, symptoms: combined }));
+    const seen = new Set();
+    const combined = [];
+    for (const item of [...pills, ...customs.map((c) => (typeof c === "string" ? c : c.value))]) {
+      const trimmed = item.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        combined.push(trimmed);
+      }
+    }
+    setForm((prev) => ({ ...prev, symptoms: combined }));
   };
 
   const toggleSymptom = (symptom) => {
@@ -112,58 +146,147 @@ function Symptoms() {
     syncAllSymptoms(nextPills, customSymptoms);
   };
 
-  const handleCustomSymptomChange = (index, value) => {
-    const updated = [...customSymptoms];
-    updated[index] = value;
+  const handleCustomSymptomChange = (id, value) => {
+    if (symptomNotice) setSymptomNotice("");
+    const updated = customSymptoms.map((item) =>
+      item.id === id ? { ...item, value } : item
+    );
     setCustomSymptoms(updated);
     syncAllSymptoms(selectedPills, updated);
   };
 
+  const focusSymptomById = (id) => {
+    const el = symptomInputRefs.current[id];
+    if (el) {
+      el.focus();
+      const len = el.value?.length || 0;
+      try {
+        el.setSelectionRange(len, len);
+      } catch {
+        // ignore
+      }
+    } else {
+      pendingFocusIdRef.current = id;
+    }
+  };
+
   const handleCustomSymptomKeyDown = (e, index) => {
+    const currentItem = customSymptoms[index];
+    if (!currentItem) return;
+
     if (e.key === "Enter") {
       e.preventDefault();
-      const currentVal = customSymptoms[index]?.trim();
-      if (!currentVal) return;
+      const currentVal = currentItem.value.trim();
 
-      // Find next empty input or create one
-      const nextIndex = index + 1;
-      if (nextIndex < customSymptoms.length) {
-        symptomInputRefs.current[nextIndex]?.focus();
-      } else {
-        // Prevent duplicate empty inputs
-        if (customSymptoms[customSymptoms.length - 1]?.trim() === "") return;
-        
-        const updated = [...customSymptoms, ""];
-        setCustomSymptoms(updated);
-        syncAllSymptoms(selectedPills, updated);
-
-        // Auto-focus the newly created blank input
-        setTimeout(() => {
-          symptomInputRefs.current[nextIndex]?.focus();
-        }, 50);
+      if (!currentVal) {
+        setSymptomNotice("Please enter a symptom before moving to the next field.");
+        return;
       }
+
+      // Check for duplicate symptom (case-insensitive) across pills and other custom fields
+      const lowerVal = currentVal.toLowerCase();
+      const isDuplicateCustom = customSymptoms.some(
+        (item, i) => i !== index && item.value.trim().toLowerCase() === lowerVal
+      );
+      const isDuplicatePill = selectedPills.some(
+        (pill) => pill.trim().toLowerCase() === lowerVal
+      );
+      if (isDuplicateCustom || isDuplicatePill) {
+        setSymptomNotice(`"${currentVal}" is already added.`);
+      } else {
+        setSymptomNotice("");
+      }
+
+      // Normalize whitespace on the current field without disrupting typing flow
+      const normalized =
+        currentItem.value !== currentVal
+          ? customSymptoms.map((item, i) => (i === index ? { ...item, value: currentVal } : item))
+          : customSymptoms;
+
+      // 1) Look for the next EMPTY symptom input field after the current index
+      let targetEmpty = normalized.slice(index + 1).find((item) => !item.value.trim());
+
+      // 2) If none after current index, check if there is an earlier empty input
+      if (!targetEmpty) {
+        targetEmpty = normalized.slice(0, index).find((item) => !item.value.trim());
+      }
+
+      if (targetEmpty) {
+        if (normalized !== customSymptoms) {
+          setCustomSymptoms(normalized);
+          syncAllSymptoms(selectedPills, normalized);
+          pendingFocusIdRef.current = targetEmpty.id;
+        } else {
+          focusSymptomById(targetEmpty.id);
+        }
+        return;
+      }
+
+      // 3) No empty field exists anywhere — append a fresh empty input and focus it
+      const newRow = createSymptomRow("");
+      const updated = [...normalized, newRow];
+      pendingFocusIdRef.current = newRow.id;
+      setCustomSymptoms(updated);
+      syncAllSymptoms(selectedPills, updated);
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      if (index + 1 < customSymptoms.length) {
+        e.preventDefault();
+        focusSymptomById(customSymptoms[index + 1].id);
+      }
+      return;
+    }
+
+    if (e.key === "ArrowUp") {
+      if (index - 1 >= 0) {
+        e.preventDefault();
+        focusSymptomById(customSymptoms[index - 1].id);
+      }
+      return;
+    }
+
+    if (e.key === "Backspace" && currentItem.value === "" && customSymptoms.length > 1) {
+      e.preventDefault();
+      const targetIdx = index > 0 ? index - 1 : 0;
+      const updated = customSymptoms.filter((item) => item.id !== currentItem.id);
+      const nextTarget = updated[targetIdx];
+      setSymptomNotice("");
+      if (nextTarget) pendingFocusIdRef.current = nextTarget.id;
+      setCustomSymptoms(updated);
+      syncAllSymptoms(selectedPills, updated);
     }
   };
 
   const addCustomSymptomField = () => {
-    if (customSymptoms[customSymptoms.length - 1]?.trim() === "") {
-      symptomInputRefs.current[customSymptoms.length - 1]?.focus();
+    const existingEmpty = customSymptoms.find((item) => !item.value.trim());
+    if (existingEmpty) {
+      setSymptomNotice("An empty symptom field is already ready for input.");
+      focusSymptomById(existingEmpty.id);
       return;
     }
-    const updated = [...customSymptoms, ""];
+    setSymptomNotice("");
+    const newRow = createSymptomRow("");
+    pendingFocusIdRef.current = newRow.id;
+    const updated = [...customSymptoms, newRow];
     setCustomSymptoms(updated);
-    setTimeout(() => {
-      symptomInputRefs.current[updated.length - 1]?.focus();
-    }, 50);
+    syncAllSymptoms(selectedPills, updated);
   };
 
-  const removeCustomSymptom = (index) => {
+  const removeCustomSymptom = (id) => {
+    setSymptomNotice("");
     if (customSymptoms.length === 1) {
-      setCustomSymptoms([""]);
-      syncAllSymptoms(selectedPills, [""]);
+      const resetRow = createSymptomRow("");
+      pendingFocusIdRef.current = resetRow.id;
+      setCustomSymptoms([resetRow]);
+      syncAllSymptoms(selectedPills, [resetRow]);
       return;
     }
-    const updated = customSymptoms.filter((_, i) => i !== index);
+    const idx = customSymptoms.findIndex((item) => item.id === id);
+    const updated = customSymptoms.filter((item) => item.id !== id);
+    const fallback = updated[Math.max(0, idx - 1)];
+    if (fallback) pendingFocusIdRef.current = fallback.id;
     setCustomSymptoms(updated);
     syncAllSymptoms(selectedPills, updated);
   };
@@ -214,6 +337,11 @@ function Symptoms() {
           : NaN;
       if (!Number.isFinite(bmi)) throw new Error("Enter a valid height and weight to calculate BMI.");
 
+      const cleanSymptoms = form.symptoms.map((s) => String(s).trim()).filter(Boolean);
+      if (cleanSymptoms.length === 0) {
+        throw new Error("Please select or enter at least one valid (non-empty) symptom.");
+      }
+
       const payload = {
         age: Number(form.age),
         systolic_bp: Number(form.bpSystolic),
@@ -237,9 +365,9 @@ function Symptoms() {
         swelling: form.symptoms.includes("Swelling") ? 1 : 0,
         blurred_vision: form.symptoms.includes("Blurred Vision") ? 1 : 0,
         bleeding: form.symptoms.includes("Bleeding") ? 1 : 0,
-        abdominal_pain: form.symptoms.includes("Abdominal Pain") ? 1 : 0,
-        reduced_baby_movement: form.symptoms.includes("Reduced Baby Movement") ? 1 : 0,
-        symptoms: form.symptoms,
+        abdominal_pain: cleanSymptoms.includes("Abdominal Pain") ? 1 : 0,
+        reduced_baby_movement: cleanSymptoms.includes("Reduced Baby Movement") ? 1 : 0,
+        symptoms: cleanSymptoms,
       };
 
       const predictionRequest = (token) =>
@@ -301,7 +429,7 @@ function Symptoms() {
       <UserSidebar />
 
       {/* MAIN CONTENT */}
-      <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 lg:pt-6 pb-16 lg:ml-64 min-h-screen space-y-6">
+      <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 xl:px-10 pt-20 lg:pt-6 pb-16 lg:ml-64 min-h-screen space-y-6 max-w-[1600px]">
         
         {/* Top Header */}
         <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -542,13 +670,13 @@ function Symptoms() {
 
           {/* Dynamic Symptom Entry with Auto-Next-Focus on Enter */}
           <div className="pt-2 border-t border-white/60">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-800">
                   Additional Symptoms Entry (Continuous Typing)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Type a symptom and press <kbd className="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600">Enter ↵</kbd> to jump automatically to the next empty input.
+                  Type a symptom and press <kbd className="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600">Enter ↵</kbd> to jump automatically to the next empty input. Use <kbd className="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600">↑</kbd> / <kbd className="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600">↓</kbd> to navigate fields.
                 </p>
               </div>
               <button
@@ -560,25 +688,44 @@ function Symptoms() {
               </button>
             </div>
 
+            {symptomNotice && (
+              <div className="mb-3 px-3.5 py-2 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs font-semibold text-amber-700 flex items-center gap-2">
+                <Info className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>{symptomNotice}</span>
+              </div>
+            )}
+
             <div className="space-y-2.5">
-              {customSymptoms.map((symptomVal, idx) => (
-                <div key={idx} className="flex items-center gap-2">
+              {customSymptoms.map((item, idx) => (
+                <div key={item.id} className="flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-full bg-white/80 border border-pink-100 text-[11px] font-extrabold text-pink-500 flex items-center justify-center flex-shrink-0">
+                    {idx + 1}
+                  </span>
                   <div className="relative flex-1">
                     <input
-                      ref={(el) => (symptomInputRefs.current[idx] = el)}
+                      ref={(el) => {
+                        if (el) symptomInputRefs.current[item.id] = el;
+                        else delete symptomInputRefs.current[item.id];
+                      }}
                       type="text"
-                      value={symptomVal}
-                      onChange={(e) => handleCustomSymptomChange(idx, e.target.value)}
+                      value={item.value}
+                      onChange={(e) => handleCustomSymptomChange(item.id, e.target.value)}
                       onKeyDown={(e) => handleCustomSymptomKeyDown(e, idx)}
-                      placeholder={idx === 0 ? "Enter symptom (e.g. Mild cramping, lower back ache) and hit Enter ↵" : `Symptom ${idx + 1}...`}
-                      className="w-full rounded-2xl border border-pink-100 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-100/60 text-slate-800 placeholder-slate-400"
+                      aria-label={`Symptom input ${idx + 1}`}
+                      placeholder={
+                        idx === 0
+                          ? "Enter symptom (e.g. Mild cramping, lower back ache) and press Enter ↵"
+                          : `Enter symptom ${idx + 1} and press Enter ↵`
+                      }
+                      className="w-full rounded-2xl border border-pink-100 bg-white/80 backdrop-blur-md px-4 py-3 text-sm font-semibold outline-none transition-all focus:border-pink-400 focus:ring-4 focus:ring-pink-100/70 text-slate-800 placeholder-slate-400"
                     />
                   </div>
-                  {customSymptoms.length > 1 && (
+                  {(customSymptoms.length > 1 || item.value.trim() !== "") && (
                     <button
                       type="button"
-                      onClick={() => removeCustomSymptom(idx)}
-                      title="Remove symptom field"
+                      onClick={() => removeCustomSymptom(item.id)}
+                      title={customSymptoms.length === 1 ? "Clear symptom" : "Delete symptom"}
+                      aria-label={customSymptoms.length === 1 ? "Clear symptom" : `Delete symptom ${idx + 1}`}
                       className="p-3 rounded-2xl bg-white/70 text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors border border-white/80"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -587,6 +734,60 @@ function Symptoms() {
                 </div>
               ))}
             </div>
+
+            {form.symptoms.length > 0 && (
+              <div className="mt-4 pt-3 border-t border-white/60">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  Ready to Submit ({form.symptoms.length})
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {form.symptoms.map((sym) => {
+                    const customMatch = customSymptoms.find(
+                      (c) => c.value.trim().toLowerCase() === sym.toLowerCase()
+                    );
+                    const isPill = selectedPills.some(
+                      (p) => p.toLowerCase() === sym.toLowerCase()
+                    );
+                    return (
+                      <span
+                        key={sym}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-pink-200/70 text-xs font-semibold text-slate-700 shadow-xs"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (customMatch) {
+                              focusSymptomById(customMatch.id);
+                            }
+                          }}
+                          title={customMatch ? "Click to edit symptom" : "Selected symptom"}
+                          className={customMatch ? "hover:text-pink-600 cursor-pointer" : "cursor-default"}
+                        >
+                          {sym}
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Remove ${sym}`}
+                          onClick={() => {
+                            if (isPill) {
+                              toggleSymptom(
+                                selectedPills.find((p) => p.toLowerCase() === sym.toLowerCase())
+                              );
+                            }
+                            if (customMatch) {
+                              removeCustomSymptom(customMatch.id);
+                            }
+                          }}
+                          className="text-slate-400 hover:text-rose-500 transition-colors font-bold leading-none"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -613,7 +814,9 @@ function Symptoms() {
           <button
             onClick={() => {
               setSelectedPills([]);
-              setCustomSymptoms([""]);
+              const fresh = createSymptomRow("");
+              setCustomSymptoms([fresh]);
+              setSymptomNotice("");
               setForm({
                 age: "",
                 week: "",

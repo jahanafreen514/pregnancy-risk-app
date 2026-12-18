@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 /* Global Styles */
+html {
+  font-size: 17px; /* +1px base typography bump for improved readability */
+}
+
 body {
   margin: 0;
   font-family: "Poppins", sans-serif;

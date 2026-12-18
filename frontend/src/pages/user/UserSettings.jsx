@@ -3,54 +3,54 @@ import { Link } from "react-router-dom";
 import UserSidebar from "../../components/UserSidebar";
 import bg from "../../assets/images/bg.png";
 import { apiUrl } from "../../config/runtime";
-import { 
-  FaCog, 
-  FaLanguage, 
-  FaBell, 
-  FaEnvelope, 
-  FaKey, 
-  FaCheckCircle, 
+import {
+  FaCog,
+  FaLanguage,
+  FaBell,
+  FaEnvelope,
+  FaKey,
+  FaCheckCircle,
   FaShieldAlt,
   FaSave
 } from "react-icons/fa";
 
 export default function UserSettings() {
-  const [settings, setSettings] = useState({ 
-    notificationsEnabled: true, 
-    emailNotificationsEnabled: true, 
-    language: "en" 
+  const [settings, setSettings] = useState({
+    notificationsEnabled: true,
+    emailNotificationsEnabled: true,
+    language: "en"
   });
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
 
   const headers = useMemo(
-    () => ({ 
-      "Content-Type": "application/json", 
-      Authorization: `Bearer ${localStorage.getItem("token") || ""}` 
-    }), 
+    () => ({
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token") || ""}`
+    }),
     []
   );
 
-  useEffect(() => { 
+  useEffect(() => {
     fetch(apiUrl("/users/me"), { headers })
       .then(response => response.ok ? response.json() : null)
-      .then(user => user && setSettings({ 
-        notificationsEnabled: user.notifications_enabled !== false, 
-        emailNotificationsEnabled: user.email_notifications_enabled !== false, 
-        language: user.language || "en" 
+      .then(user => user && setSettings({
+        notificationsEnabled: user.notifications_enabled !== false,
+        emailNotificationsEnabled: user.email_notifications_enabled !== false,
+        language: user.language || "en"
       }))
-      .catch(() => setMessage("Unable to load settings.")); 
+      .catch(() => setMessage("Unable to load settings."));
   }, [headers]);
 
-  const save = async event => { 
-    event.preventDefault(); 
+  const save = async event => {
+    event.preventDefault();
     setSaving(true);
     try {
-      const response = await fetch(apiUrl("/users/me"), { 
-        method: "PATCH", 
-        headers, 
-        body: JSON.stringify(settings) 
-      }); 
+      const response = await fetch(apiUrl("/users/me"), {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify(settings)
+      });
       setMessage(response.ok ? "Account preferences updated successfully." : "Unable to save settings. Please retry.");
     } catch {
       setMessage("Network error saving settings.");
@@ -60,8 +60,8 @@ export default function UserSettings() {
   };
 
   return (
-    <main 
-      className="relative min-h-screen bg-cover bg-center bg-fixed flex" 
+    <main
+      className="relative min-h-screen bg-cover bg-center bg-fixed flex"
       style={{ backgroundImage: `url(${bg})` }}
     >
       {/* Background Pastel Overlays */}
@@ -96,9 +96,9 @@ export default function UserSettings() {
                 <span className="font-bold text-gray-800 text-sm">Preferred Language</span>
               </div>
               <p className="text-xs text-gray-500 mb-2.5">Select your primary communication and notification dialect</p>
-              <select 
-                value={settings.language} 
-                onChange={e => setSettings({ ...settings, language: e.target.value })} 
+              <select
+                value={settings.language}
+                onChange={e => setSettings({ ...settings, language: e.target.value })}
                 className="w-full rounded-xl border border-pink-100 bg-white/90 p-3 text-sm font-semibold text-gray-700 shadow-inner focus:outline-none focus:ring-2 focus:ring-pink-400"
               >
                 <option value="en">English (US / UK)</option>
@@ -118,10 +118,10 @@ export default function UserSettings() {
                   <p className="text-xs text-gray-500">Live alerts for critical risk changes, appointment responses, and daily vitals</p>
                 </div>
               </div>
-              <input 
-                type="checkbox" 
-                checked={settings.notificationsEnabled} 
-                onChange={e => setSettings({ ...settings, notificationsEnabled: e.target.checked })} 
+              <input
+                type="checkbox"
+                checked={settings.notificationsEnabled}
+                onChange={e => setSettings({ ...settings, notificationsEnabled: e.target.checked })}
                 className="h-5 w-5 accent-pink-500 cursor-pointer rounded"
               />
             </div>
@@ -137,15 +137,15 @@ export default function UserSettings() {
                   <p className="text-xs text-gray-500">Daily wellness schedule, appointment reminders, and lab report receipts</p>
                 </div>
               </div>
-              <input 
-                type="checkbox" 
-                checked={settings.emailNotificationsEnabled} 
-                onChange={e => setSettings({ ...settings, emailNotificationsEnabled: e.target.checked })} 
+              <input
+                type="checkbox"
+                checked={settings.emailNotificationsEnabled}
+                onChange={e => setSettings({ ...settings, emailNotificationsEnabled: e.target.checked })}
                 className="h-5 w-5 accent-sky-500 cursor-pointer rounded"
               />
             </div>
 
-            <button 
+            <button
               type="submit"
               disabled={saving}
               className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 p-3.5 font-bold text-white shadow-md shadow-pink-200/70 hover:from-pink-600 hover:to-sky-500 hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2 mt-4"
@@ -161,8 +161,8 @@ export default function UserSettings() {
               <FaShieldAlt className="text-emerald-500" />
               <span>Two-factor & OTP secured account</span>
             </div>
-            <Link 
-              to="/forgot-password" 
+            <Link
+              to="/forgot-password"
               className="rounded-xl bg-sky-50 hover:bg-sky-100 px-4 py-2 text-xs font-bold text-sky-700 border border-sky-100 transition-all flex items-center gap-1.5"
             >
               <FaKey className="text-[10px]" />

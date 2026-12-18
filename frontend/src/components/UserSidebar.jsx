@@ -15,11 +15,15 @@ import {
   FaTimes,
   FaSignOutAlt,
   FaChevronRight,
+  FaFileAlt,
+  FaRobot,
 } from "react-icons/fa";
 
 const links = [
   ["Dashboard", "/dashboard", FaHeartbeat],
   ["Reports", "/reports", FaFileMedical],
+  ["AI Doc Explainer", "/document-explainer", FaFileAlt],
+  ["AI Assistant", "/ai-assistant", FaRobot],
   ["Prescriptions", "/prescriptions", FaFileMedical],
   ["Pregnancy Toolkit", "/toolkit", FaBaby],
   ["Symptoms", "/symptoms", FaNotesMedical],

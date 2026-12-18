@@ -264,9 +264,8 @@ const Suggestions = () => {
         list.push({
           id: 4,
           title: "💧 Hydration Reminder",
-          message: `Drink ${
-            8 - water
-          } more glasses of water today. Stay hydrated for a healthy pregnancy.`,
+          message: `Drink ${8 - water
+            } more glasses of water today. Stay hydrated for a healthy pregnancy.`,
           type: "info",
           icon: <FaTint className="text-blue-500" />,
         });
@@ -371,15 +370,12 @@ const Suggestions = () => {
           list.push({
             id: 7,
             title: "💊 Medication Reminder",
-            message: `You have ${
-              pendingMeds.length
-            } medication${
-              pendingMeds.length > 1 ? "s" : ""
-            } pending${
-              medicationNames
+            message: `You have ${pendingMeds.length
+              } medication${pendingMeds.length > 1 ? "s" : ""
+              } pending${medicationNames
                 ? `: ${medicationNames}`
                 : ""
-            }. Please take them on time.`,
+              }. Please take them on time.`,
             type: "warning",
             icon: <FaPills className="text-pink-500" />,
           });
@@ -409,13 +405,11 @@ const Suggestions = () => {
           title: "📝 Tracked Symptoms",
           message: `You've reported: ${riskData.symptoms
             .slice(0, 3)
-            .join(", ")}${
-            riskData.symptoms.length > 3
-              ? ` and ${
-                  riskData.symptoms.length - 3
-                } more`
+            .join(", ")}${riskData.symptoms.length > 3
+              ? ` and ${riskData.symptoms.length - 3
+              } more`
               : ""
-          }. Keep monitoring and report any new symptoms.`,
+            }. Keep monitoring and report any new symptoms.`,
           type: "info",
           icon: (
             <FaNotesMedical className="text-purple-500" />
@@ -446,11 +440,9 @@ const Suggestions = () => {
         list.push({
           id: 9,
           title: "📅 Upcoming Appointment",
-          message: `Your next appointment is scheduled for ${
-            upcoming.date || "N/A"
-          } at ${upcoming.time || "N/A"} with ${
-            upcoming.doctor || "your doctor"
-          }.`,
+          message: `Your next appointment is scheduled for ${upcoming.date || "N/A"
+            } at ${upcoming.time || "N/A"} with ${upcoming.doctor || "your doctor"
+            }.`,
           type: "info",
           icon: (
             <FaCalendarAlt className="text-blue-500" />
@@ -568,7 +560,7 @@ const Suggestions = () => {
 
       bloodPressure:
         vitals.bpSystolic &&
-        vitals.bpDiastolic
+          vitals.bpDiastolic
           ? `${vitals.bpSystolic}/${vitals.bpDiastolic}`
           : "120/80",
 
@@ -753,7 +745,7 @@ const Suggestions = () => {
 
           bloodPressure:
             apiRisk.vitals.bpSystolic &&
-            apiRisk.vitals.bpDiastolic
+              apiRisk.vitals.bpDiastolic
               ? `${apiRisk.vitals.bpSystolic}/${apiRisk.vitals.bpDiastolic}`
               : "Not recorded",
 
@@ -790,7 +782,7 @@ const Suggestions = () => {
           ) || 0,
           medications,
           apiRisk.vitals.heartRate ||
-            0,
+          0,
           appointments,
           apiRisk.vitals
         );
@@ -973,8 +965,8 @@ const Suggestions = () => {
                   {healthData.risk === "High"
                     ? "immediate consultation with your gynecologist and strict rest"
                     : healthData.risk === "Moderate"
-                    ? "regular blood pressure monitoring and weekly prenatal checkups"
-                    : "continuing your healthy hydration routine, prenatal exercises, and balanced nutrition"}
+                      ? "regular blood pressure monitoring and weekly prenatal checkups"
+                      : "continuing your healthy hydration routine, prenatal exercises, and balanced nutrition"}
                 </span>.
                 {healthData.week > 0 &&
                   ` You are currently in week ${healthData.week} of pregnancy.`}
@@ -1096,11 +1088,10 @@ const Suggestions = () => {
                     </div>
 
                     <span
-                      className={`text-xs px-3 py-1 rounded-full font-bold shadow-sm ${
-                        med.taken
-                          ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
-                          : "bg-amber-100 text-amber-700 border border-amber-200"
-                      }`}
+                      className={`text-xs px-3 py-1 rounded-full font-bold shadow-sm ${med.taken
+                        ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
+                        : "bg-amber-100 text-amber-700 border border-amber-200"
+                        }`}
                     >
                       {med.taken ? "✓ Taken" : "Pending"}
                     </span>

@@ -36,7 +36,7 @@ const PregnancyToolkit = () => {
   const [activeTab, setActiveTab] = useState("overview");
   const [currentWeek, setCurrentWeek] = useState(24);
   const [showWeekSelector, setShowWeekSelector] = useState(false);
-  
+
   // ===== CONTRACTION TIMER =====
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(0);
@@ -52,7 +52,7 @@ const PregnancyToolkit = () => {
   const [isCameraReady, setIsCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState(null);
   const [isStopping, setIsStopping] = useState(false);
-  
+
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -84,7 +84,7 @@ const PregnancyToolkit = () => {
   const [newReminder, setNewReminder] = useState("");
   const [newReminderTime, setNewReminderTime] = useState("");
   const [editingReminder, setEditingReminder] = useState(null);
-  
+
   // ===== CHECKLIST =====
   const [checklist, setChecklist] = useState([
     { id: 1, text: "Take prenatal vitamins", done: false },
@@ -93,7 +93,7 @@ const PregnancyToolkit = () => {
     { id: 4, text: "Track fetal movements", done: false },
   ]);
   const [newChecklistItem, setNewChecklistItem] = useState("");
-  
+
   // ===== MOOD =====
   const [mood, setMood] = useState("Happy");
   const [showMoodSelector, setShowMoodSelector] = useState(false);
@@ -105,7 +105,7 @@ const PregnancyToolkit = () => {
   // ===== CALCULATE HEALTH SCORE =====
   const calculateHealthScore = useCallback((risk, score) => {
     let baseScore = 100;
-    
+
     if (risk === "High") {
       baseScore = 100 - (score || 0) * 0.7;
     } else if (risk === "Moderate" || risk === "Medium") {
@@ -113,14 +113,14 @@ const PregnancyToolkit = () => {
     } else if (risk === "Low") {
       baseScore = 100 - (score || 0) * 0.2;
     }
-    
+
     return Math.min(100, Math.max(0, Math.round(baseScore)));
   }, []);
 
   // ===== LOAD ALL DATA =====
   const loadAllData = useCallback(() => {
     const currentUser = JSON.parse(localStorage.getItem("currentUser")) || {};
-    
+
     // 1. Load week from localStorage (set by Symptoms page)
     const savedWeek = localStorage.getItem("pregnancyWeek");
     if (savedWeek) {
@@ -129,7 +129,7 @@ const PregnancyToolkit = () => {
         setCurrentWeek(week);
       }
     }
-    
+
     // 2. Load risk data
     const riskData = JSON.parse(
       localStorage.getItem(`riskData_${currentUser.email}`)
@@ -173,7 +173,7 @@ const PregnancyToolkit = () => {
 
   // ===== GET RISK COLOR =====
   const getRiskColor = (risk) => {
-    switch(risk) {
+    switch (risk) {
       case "High": return "text-red-500";
       case "Moderate": return "text-orange-500";
       case "Medium": return "text-orange-500";
@@ -183,7 +183,7 @@ const PregnancyToolkit = () => {
   };
 
   const getRiskEmoji = (risk) => {
-    switch(risk) {
+    switch (risk) {
       case "High": return "🔴";
       case "Moderate": return "🟠";
       case "Medium": return "🟠";
@@ -197,22 +197,22 @@ const PregnancyToolkit = () => {
     try {
       setCameraError(null);
       setHeartRateStatus("📸 Starting camera...");
-      
+
       if (streamRef.current) {
         stopHeartRateMonitoring();
       }
-      
+
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { 
+        video: {
           facingMode: "environment",
           width: { ideal: 640 },
           height: { ideal: 480 }
         },
         audio: false,
       });
-      
+
       streamRef.current = stream;
-      
+
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         videoRef.current.onloadedmetadata = () => {
@@ -236,29 +236,29 @@ const PregnancyToolkit = () => {
   const processFrames = () => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
-    
+
     if (!video || !canvas || !isMonitoringHeart) return;
-    
+
     const ctx = canvas.getContext("2d");
     canvas.width = 160;
     canvas.height = 120;
-    
+
     const values = [];
     const peaks = [];
     let lastPeakTime = 0;
     let stableReadings = 0;
     let lastValidBpm = 0;
-    
+
     const processFrame = () => {
       if (!isMonitoringHeart || isStopping) {
         return;
       }
-      
+
       try {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const data = imageData.data;
-        
+
         let total = 0;
         let count = 0;
         for (let i = 0; i < data.length; i += 4) {
@@ -266,38 +266,38 @@ const PregnancyToolkit = () => {
           count++;
         }
         const avg = total / count;
-        
+
         values.push(avg);
         if (values.length > 100) values.shift();
-        
+
         if (values.length > 20) {
           const current = values[values.length - 1];
           const prev = values[values.length - 2];
           const prevPrev = values[values.length - 3];
-          
+
           const recentAvg = values.slice(-20).reduce((a, b) => a + b, 0) / Math.min(values.length, 20);
           const threshold = recentAvg * 0.05 + 5;
-          
+
           if (current > prev && prev > prevPrev && current > threshold + 10) {
             const now = Date.now();
             const timeSinceLastPeak = now - lastPeakTime;
-            
+
             if (timeSinceLastPeak > 300 && timeSinceLastPeak < 2000) {
               peaks.push(now);
               if (peaks.length > 20) peaks.shift();
-              
+
               if (peaks.length >= 4) {
                 const totalTime = peaks[peaks.length - 1] - peaks[0];
                 const avgInterval = totalTime / (peaks.length - 1);
                 const bpm = Math.round(60000 / avgInterval);
-                
+
                 if (bpm >= 40 && bpm <= 200) {
                   if (Math.abs(bpm - lastValidBpm) < 5) {
                     stableReadings++;
                     if (stableReadings >= 3) {
                       setHeartRate(bpm);
                       setHeartRateStatus(`❤️ ${bpm} BPM`);
-                      
+
                       setHeartRateHistory(prev => {
                         const newHistory = [...prev, bpm];
                         if (newHistory.length > 10) newHistory.shift();
@@ -308,7 +308,7 @@ const PregnancyToolkit = () => {
                     stableReadings = 0;
                     lastValidBpm = bpm;
                   }
-                  
+
                   if (heartRateHistory.length >= 5 && stableReadings >= 3) {
                     setHeartRateStatus(`✅ ${heartRateHistory.length} readings captured`);
                     if (stopTimeoutRef.current) clearTimeout(stopTimeoutRef.current);
@@ -328,12 +328,12 @@ const PregnancyToolkit = () => {
       } catch (e) {
         console.error("Frame processing error:", e);
       }
-      
+
       if (isMonitoringHeart && !isStopping) {
         animationFrameRef.current = requestAnimationFrame(processFrame);
       }
     };
-    
+
     if (isMonitoringHeart && !isStopping) {
       animationFrameRef.current = requestAnimationFrame(processFrame);
     }
@@ -355,17 +355,17 @@ const PregnancyToolkit = () => {
   const stopHeartRateMonitoring = () => {
     setIsStopping(true);
     setHeartRateStatus("⏹️ Stopping...");
-    
+
     if (stopTimeoutRef.current) {
       clearTimeout(stopTimeoutRef.current);
       stopTimeoutRef.current = null;
     }
-    
+
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
     }
-    
+
     if (streamRef.current) {
       try {
         streamRef.current.getTracks().forEach(track => {
@@ -377,12 +377,12 @@ const PregnancyToolkit = () => {
         console.error("Error stopping stream:", e);
       }
     }
-    
+
     if (videoRef.current) {
       videoRef.current.srcObject = null;
       videoRef.current.onloadedmetadata = null;
     }
-    
+
     setIsMonitoringHeart(false);
     setIsCameraReady(false);
     setIsStopping(false);
@@ -390,7 +390,7 @@ const PregnancyToolkit = () => {
     valuesRef.current = [];
     peaksRef.current = [];
     lastPeakTimeRef.current = 0;
-    
+
     setHeartRateStatus("⏹️ Monitoring stopped");
     showNotification("Heart rate monitoring stopped ⏹️");
   };
@@ -434,9 +434,9 @@ const PregnancyToolkit = () => {
     }
     const duration = timerSeconds;
     setContractionDuration(duration);
-    setContractions([...contractions, { 
-      id: Date.now(), 
-      duration: duration, 
+    setContractions([...contractions, {
+      id: Date.now(),
+      duration: duration,
       time: new Date().toLocaleTimeString(),
       date: new Date().toLocaleDateString()
     }]);
@@ -482,10 +482,10 @@ const PregnancyToolkit = () => {
     if (newMedicine.name && newMedicine.dosage && newMedicine.time) {
       setMedicines([
         ...medicines,
-        { 
-          id: Date.now(), 
-          ...newMedicine, 
-          taken: false 
+        {
+          id: Date.now(),
+          ...newMedicine,
+          taken: false
         }
       ]);
       setNewMedicine({ name: "", dosage: "", time: "" });
@@ -496,7 +496,7 @@ const PregnancyToolkit = () => {
 
   const toggleMedicine = (id) => {
     setMedicines(
-      medicines.map(m => 
+      medicines.map(m =>
         m.id === id ? { ...m, taken: !m.taken } : m
       )
     );
@@ -611,7 +611,7 @@ const PregnancyToolkit = () => {
     // Save week to localStorage so other pages can access it
     localStorage.setItem("pregnancyWeek", week.toString());
     showNotification(`Updated to week ${week} 📅`);
-    
+
     // Recalculate health score
     const newScore = Math.min(95, Math.max(70, 85 + (week - 24) * 0.5));
     let adjustedScore = newScore;
@@ -660,7 +660,7 @@ const PregnancyToolkit = () => {
             track.stop();
             track.enabled = false;
           });
-        } catch (e) {}
+        } catch (e) { }
       }
     };
   }, [intervalId]);
@@ -676,7 +676,7 @@ const PregnancyToolkit = () => {
   useEffect(() => {
     loadAllData();
     refreshPregnancyTiming();
-    
+
     const interval = setInterval(() => { loadAllData(); refreshPregnancyTiming(); }, 60000);
     window.addEventListener("pregnancyTimingUpdated", refreshPregnancyTiming);
     return () => { clearInterval(interval); window.removeEventListener("pregnancyTimingUpdated", refreshPregnancyTiming); };
@@ -734,29 +734,29 @@ const PregnancyToolkit = () => {
 
         {/* Quick Stats - DYNAMIC */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          <QuickStat 
-            icon={<FaHeartbeat />} 
-            label="Heart Rate" 
-            value={heartRate > 0 ? `${heartRate} bpm` : "—"} 
-            color="pink" 
+          <QuickStat
+            icon={<FaHeartbeat />}
+            label="Heart Rate"
+            value={heartRate > 0 ? `${heartRate} bpm` : "—"}
+            color="pink"
           />
-          <QuickStat 
-            icon={<FaWeight />} 
-            label="Weight" 
-            value={userWeight || "68 kg"} 
-            color="sky" 
+          <QuickStat
+            icon={<FaWeight />}
+            label="Weight"
+            value={userWeight || "68 kg"}
+            color="sky"
           />
-          <QuickStat 
-            icon={<FaCalendarAlt />} 
-            label="Gestational Age" 
-            value={`${currentWeek} Weeks`} 
-            color="purple" 
+          <QuickStat
+            icon={<FaCalendarAlt />}
+            label="Gestational Age"
+            value={`${currentWeek} Weeks`}
+            color="purple"
           />
-          <QuickStat 
-            icon={<FaHeart />} 
-            label="Risk Level" 
-            value={riskLevel || "Low"} 
-            color={riskLevel === "High" ? "red" : riskLevel === "Moderate" ? "orange" : "green"} 
+          <QuickStat
+            icon={<FaHeart />}
+            label="Risk Level"
+            value={riskLevel || "Low"}
+            color={riskLevel === "High" ? "red" : riskLevel === "Moderate" ? "orange" : "green"}
           />
         </div>
 
@@ -799,18 +799,17 @@ const PregnancyToolkit = () => {
                     <p className="text-xs text-gray-500 font-medium">Health Vitality Score</p>
                     <p className="text-lg font-bold text-gray-800 mt-0.5">{healthScore}%</p>
                     <div className="w-full bg-gray-200/80 rounded-full h-2 mt-2">
-                      <div 
-                        className={`h-2 rounded-full transition-all duration-1000 ${
-                          healthScore >= 80 ? "bg-gradient-to-r from-emerald-400 to-green-500" :
+                      <div
+                        className={`h-2 rounded-full transition-all duration-1000 ${healthScore >= 80 ? "bg-gradient-to-r from-emerald-400 to-green-500" :
                           healthScore >= 60 ? "bg-gradient-to-r from-amber-400 to-yellow-500" :
-                          "bg-gradient-to-r from-rose-400 to-red-500"
-                        }`}
+                            "bg-gradient-to-r from-rose-400 to-red-500"
+                          }`}
                         style={{ width: `${healthScore}%` }}
                       />
                     </div>
                   </div>
-                  <div 
-                    onClick={() => setShowMoodSelector(prev => !prev)} 
+                  <div
+                    onClick={() => setShowMoodSelector(prev => !prev)}
                     className="bg-white/60 backdrop-blur-md rounded-2xl p-4 border border-white/80 shadow-xs cursor-pointer hover:bg-white/80 hover:shadow-md transition-all relative"
                   >
                     <p className="text-xs text-gray-500 font-medium">Daily Mood Reflection</p>
@@ -894,13 +893,12 @@ const PregnancyToolkit = () => {
                 <FaStopwatch className="text-pink-500" />
                 Contraction Frequency & Duration Timer
               </h3>
-              
+
               <div className="text-center mb-8">
                 {/* Glowing stopwatch dial */}
                 <div className="relative w-52 h-52 mx-auto mb-6 flex items-center justify-center">
-                  <div className={`absolute inset-0 rounded-full border-4 ${
-                    isTimerRunning ? "border-pink-500 animate-ping opacity-30" : "border-pink-200"
-                  }`}></div>
+                  <div className={`absolute inset-0 rounded-full border-4 ${isTimerRunning ? "border-pink-500 animate-ping opacity-30" : "border-pink-200"
+                    }`}></div>
                   <div className="w-48 h-48 rounded-full bg-gradient-to-br from-pink-500/10 via-white/80 to-sky-500/10 backdrop-blur-xl border border-white/80 shadow-lg flex flex-col items-center justify-center">
                     <span className="text-xs font-bold uppercase tracking-widest text-pink-500 mb-1">Duration</span>
                     <span className="text-4xl font-extrabold text-gray-800 font-mono tracking-wider">
@@ -968,7 +966,7 @@ const PregnancyToolkit = () => {
                 <FaHeartbeat className="text-red-500" />
                 Optical Camera Heart Rate Sensor
               </h3>
-              
+
               <div className="text-center mb-6">
                 <div className="text-6xl font-extrabold text-red-500 mb-1 tracking-tight font-mono">
                   {heartRate > 0 ? heartRate : "—"}
@@ -1004,11 +1002,10 @@ const PregnancyToolkit = () => {
               <div className="flex gap-3">
                 <button
                   onClick={toggleHeartMonitor}
-                  className={`flex-1 py-3.5 rounded-2xl font-bold transition-all shadow-md ${
-                    isMonitoringHeart
-                      ? "bg-rose-500 text-white hover:bg-rose-600 shadow-rose-200"
-                      : "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white hover:scale-105 shadow-pink-200"
-                  }`}
+                  className={`flex-1 py-3.5 rounded-2xl font-bold transition-all shadow-md ${isMonitoringHeart
+                    ? "bg-rose-500 text-white hover:bg-rose-600 shadow-rose-200"
+                    : "bg-gradient-to-r from-pink-500 via-pink-400 to-sky-400 text-white hover:scale-105 shadow-pink-200"
+                    }`}
                 >
                   {isMonitoringHeart ? (
                     <>
@@ -1049,13 +1046,13 @@ const PregnancyToolkit = () => {
                 <FaTint className="text-sky-500" />
                 Maternal Hydration Tracker
               </h3>
-              
+
               <div className="text-center mb-6">
                 <div className="text-6xl font-extrabold text-sky-500 mb-1 font-mono">{waterIntake}</div>
                 <p className="text-sm font-medium text-gray-500">out of {waterGoal} recommended glasses (2.5L)</p>
                 <div className="w-full bg-sky-100/70 rounded-full h-4 mt-4 overflow-hidden p-0.5 border border-sky-200">
-                  <div 
-                    className="bg-gradient-to-r from-sky-400 to-sky-600 h-full rounded-full transition-all duration-500 shadow-sm" 
+                  <div
+                    className="bg-gradient-to-r from-sky-400 to-sky-600 h-full rounded-full transition-all duration-500 shadow-sm"
                     style={{ width: `${Math.min(100, (waterIntake / waterGoal) * 100)}%` }}
                   ></div>
                 </div>
@@ -1095,21 +1092,21 @@ const PregnancyToolkit = () => {
                       type="text"
                       placeholder="Medicine name"
                       value={newMedicine.name}
-                      onChange={(e) => setNewMedicine({...newMedicine, name: e.target.value})}
+                      onChange={(e) => setNewMedicine({ ...newMedicine, name: e.target.value })}
                       className="rounded-xl border border-pink-100 bg-white px-4 py-2 text-sm outline-none focus:border-pink-400"
                     />
                     <input
                       type="text"
                       placeholder="Dosage (e.g. 1 tab)"
                       value={newMedicine.dosage}
-                      onChange={(e) => setNewMedicine({...newMedicine, dosage: e.target.value})}
+                      onChange={(e) => setNewMedicine({ ...newMedicine, dosage: e.target.value })}
                       className="rounded-xl border border-pink-100 bg-white px-4 py-2 text-sm outline-none focus:border-pink-400"
                     />
                     <input
                       type="text"
                       placeholder="Time (e.g. 8:00 AM)"
                       value={newMedicine.time}
-                      onChange={(e) => setNewMedicine({...newMedicine, time: e.target.value})}
+                      onChange={(e) => setNewMedicine({ ...newMedicine, time: e.target.value })}
                       className="rounded-xl border border-pink-100 bg-white px-4 py-2 text-sm outline-none focus:border-pink-400"
                     />
                   </div>

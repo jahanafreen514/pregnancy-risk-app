@@ -11,6 +11,7 @@ import { AnimatePresence } from "framer-motion";
 
 import Navbar from "./components/Navbar";
 import DoctorSidebar from "./components/DoctorSidebar";
+import FloatingChatbot from "./components/FloatingChatbot";
 import "./index.css";
 
 // Public Pages (Lazy Loaded)
@@ -41,6 +42,8 @@ const Reports = lazy(() => import("./pages/user/Reports"));
 const Reminders = lazy(() => import("./pages/user/Reminders"));
 const Prescriptions = lazy(() => import("./pages/user/Prescriptions"));
 const UserSettings = lazy(() => import("./pages/user/UserSettings"));
+const DocumentExplainer = lazy(() => import("./pages/user/DocumentExplainer"));
+const AIAssistant = lazy(() => import("./pages/user/AIAssistant"));
 
 // Extra Pages (Lazy Loaded)
 const Appointment = lazy(() => import("./pages/extra/Appointment"));
@@ -96,6 +99,30 @@ function AppLayout({ darkMode, setDarkMode }) {
   const location = useLocation();
   const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
   const showDoctorMobileNav = currentUser?.role === "doctor" && location.pathname.startsWith("/doctor-");
+  const isUserRole =
+    Boolean(currentUser) &&
+    Boolean(localStorage.getItem("token")) &&
+    (currentUser.role === "user" || currentUser.role === "patient");
+  const hideChatbotPaths = [
+    "/",
+    "/login",
+    "/register",
+    "/doctor-login",
+    "/doctor-register",
+    "/admin-login",
+    "/forgot-password",
+    "/verify-email",
+    "/starting",
+    "/home",
+    "/about",
+    "/contact",
+  ];
+  const showFloatingChatbot =
+    isUserRole &&
+    !hideChatbotPaths.includes(location.pathname) &&
+    !location.pathname.startsWith("/admin") &&
+    !location.pathname.startsWith("/doctor-") &&
+    !location.pathname.startsWith("/call/");
 
 
   const showNavbarPages = [
@@ -257,6 +284,8 @@ function AppLayout({ darkMode, setDarkMode }) {
             />
             <Route path="/reminders" element={<RoleRoute roles={["user", "patient"]}><Reminders /></RoleRoute>} />
             <Route path="/prescriptions" element={<RoleRoute roles={["user", "patient"]}><Prescriptions /></RoleRoute>} />
+            <Route path="/document-explainer" element={<RoleRoute roles={["user", "patient"]}><DocumentExplainer /></RoleRoute>} />
+            <Route path="/ai-assistant" element={<RoleRoute roles={["user", "patient"]}><AIAssistant /></RoleRoute>} />
             <Route path="/settings" element={<RoleRoute roles={["user", "patient"]}><UserSettings /></RoleRoute>} />
 
 
@@ -422,6 +451,7 @@ function AppLayout({ darkMode, setDarkMode }) {
 
       </div>
 
+      {showFloatingChatbot && <FloatingChatbot />}
 
     </>
   );

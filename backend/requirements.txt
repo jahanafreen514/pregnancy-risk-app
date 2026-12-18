@@ -27,3 +27,4 @@ pytesseract
 Pillow
 opencv-python-headless
 rapidfuzz
+pypdf

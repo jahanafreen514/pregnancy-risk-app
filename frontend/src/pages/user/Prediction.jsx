@@ -207,7 +207,7 @@ function Prediction() {
 
       {/* Main Content */}
       <main className="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 xl:px-10 pt-20 lg:pt-6 pb-16 lg:ml-64 min-h-screen space-y-6 max-w-[1600px]">
-        
+
         {/* Top Header */}
         <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
@@ -247,10 +247,10 @@ function Prediction() {
           </div>
         ) : (
           <div className="space-y-6">
-            
+
             {/* Top Row: Circular 3D Gauge & Summary */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              
+
               {/* Circular 3D Risk Score Gauge (lg:col-span-7) */}
               <section className="lg:col-span-7 bg-gradient-to-br from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.08)] hover:shadow-lg transition-all flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-44 h-44 rounded-full bg-pink-200/30 blur-3xl pointer-events-none"></div>
@@ -274,7 +274,7 @@ function Prediction() {
                   <div className="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center">
                     {/* Glowing outer pulse ring */}
                     <div className="absolute inset-0 rounded-full bg-gradient-to-br from-pink-300/30 to-sky-300/30 blur-xl animate-pulse"></div>
-                    
+
                     {/* SVG Radial Meter */}
                     <svg className="w-full h-full -rotate-90 transform overflow-visible" viewBox="0 0 100 100">
                       <circle
@@ -337,7 +337,7 @@ function Prediction() {
 
               {/* Patient Profile & Hospital Recommendation (lg:col-span-5) */}
               <section className="lg:col-span-5 space-y-6 flex flex-col justify-between">
-                
+
                 {/* Clinical Biomarkers Card */}
                 <div className="bg-gradient-to-br from-pink-500/10 via-white/50 to-sky-500/10 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 border border-white/60 shadow-[0_8px_32px_rgba(244,114,182,0.06)]">
                   <div className="flex items-center gap-2 mb-4">
@@ -384,8 +384,8 @@ function Prediction() {
                       (riskData.risk === "High"
                         ? "🚨 Immediate hospital consultation recommended."
                         : riskData.risk === "Medium"
-                        ? "📋 Consult your gynecologist within 24 hours."
-                        : "✅ Continue regular prenatal care and healthy lifestyle habits.")}
+                          ? "📋 Consult your gynecologist within 24 hours."
+                          : "✅ Continue regular prenatal care and healthy lifestyle habits.")}
                   </p>
                 </div>
               </section>
@@ -399,9 +399,8 @@ function Prediction() {
               onMouseLeave={() => setIsFlipActive(false)}
             >
               <div
-                className={`relative w-full h-full transition-transform duration-700 preserve-3d rounded-3xl shadow-md ${
-                  isFlipActive ? "rotate-y-180" : ""
-                }`}
+                className={`relative w-full h-full transition-transform duration-700 preserve-3d rounded-3xl shadow-md ${isFlipActive ? "rotate-y-180" : ""
+                  }`}
               >
                 {/* Front Side */}
                 <div className="absolute inset-0 w-full h-full backface-hidden rounded-3xl p-6 bg-gradient-to-br from-pink-500/15 via-white/50 to-sky-500/15 backdrop-blur-2xl border border-white/60 flex flex-col justify-between shadow-xs">

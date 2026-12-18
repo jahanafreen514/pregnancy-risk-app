@@ -9,6 +9,8 @@ from app.models.password_reset_model import PasswordResetToken
 from app.models.reminder_model import Reminder
 from app.models.feedback_model import Feedback
 from app.models.contact_message_model import ContactMessage
+from app.models.document_explanation_model import DocumentExplanation
+from app.models.chat_message_model import ChatMessage
 
 from app.config.settings import get_settings
 
@@ -108,6 +110,8 @@ async def init_db():
             Reminder,
             Feedback,
             ContactMessage,
+            DocumentExplanation,
+            ChatMessage,
         ],
     )
 

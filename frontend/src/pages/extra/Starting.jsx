@@ -195,11 +195,10 @@ const Starting = () => {
                 >
                   <TiltedCard maxTilt={5} scale={1.01} className="h-full flex flex-col">
                     <div
-                      className={`relative rounded-3xl p-3.5 sm:p-4 lg:p-5 backdrop-blur-2xl border-2 transition-all duration-300 shadow-xl flex flex-col justify-between h-full ${
-                        isSelected
-                          ? `${role.borderActive} scale-[1.01]`
-                          : `${role.pastelCardBg} hover:scale-[1.005]`
-                      }`}
+                      className={`relative rounded-3xl p-3.5 sm:p-4 lg:p-5 backdrop-blur-2xl border-2 transition-all duration-300 shadow-xl flex flex-col justify-between h-full ${isSelected
+                        ? `${role.borderActive} scale-[1.01]`
+                        : `${role.pastelCardBg} hover:scale-[1.005]`
+                        }`}
                     >
                       {/* Top Status */}
                       <div className="flex items-center justify-between mb-1.5">
@@ -210,11 +209,10 @@ const Starting = () => {
                         </span>
 
                         <div
-                          className={`w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 border ${
-                            isSelected
-                              ? "bg-slate-800 border-white text-white shadow-xs"
-                              : "bg-white/80 border-slate-300 text-transparent"
-                          }`}
+                          className={`w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 border ${isSelected
+                            ? "bg-slate-800 border-white text-white shadow-xs"
+                            : "bg-white/80 border-slate-300 text-transparent"
+                            }`}
                         >
                           <FaCheckCircle className="text-[10px]" />
                         </div>
@@ -278,11 +276,10 @@ const Starting = () => {
               <button
                 onClick={continueToLogin}
                 disabled={!selectedRole}
-                className={`px-8 sm:px-10 py-3 sm:py-3.5 rounded-full font-black text-sm sm:text-base transition-all duration-300 flex items-center gap-2.5 shadow-xl ${
-                  selectedRole
-                    ? "bg-gradient-to-r from-pink-500 via-rose-500 to-sky-400 text-white hover:shadow-pink-300 hover:scale-105 active:scale-95 cursor-pointer ring-4 ring-pink-200/50"
-                    : "bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed opacity-60"
-                }`}
+                className={`px-8 sm:px-10 py-3 sm:py-3.5 rounded-full font-black text-sm sm:text-base transition-all duration-300 flex items-center gap-2.5 shadow-xl ${selectedRole
+                  ? "bg-gradient-to-r from-pink-500 via-rose-500 to-sky-400 text-white hover:shadow-pink-300 hover:scale-105 active:scale-95 cursor-pointer ring-4 ring-pink-200/50"
+                  : "bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed opacity-60"
+                  }`}
               >
                 <AnimatePresence mode="wait">
                   {selectedRole ? (
@@ -294,11 +291,10 @@ const Starting = () => {
                       className="flex items-center gap-2"
                     >
                       <ShinyText
-                        text={`Continue as ${
-                          selectedRole === "user"
-                            ? "Mother"
-                            : selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)
-                        }`}
+                        text={`Continue as ${selectedRole === "user"
+                          ? "Mother"
+                          : selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)
+                          }`}
                         speed={3}
                         className="text-white font-black"
                       />

@@ -24,6 +24,14 @@ class Settings(BaseSettings):
     turn_url: str | None = None
     turn_username: str | None = None
     turn_credential: str | None = None
+    # Optional AI provider keys for AI Document Explainer & GlowCare AI Assistant
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-2.0-flash"
+    openai_api_key: str | None = None
+    openai_model: str = "gpt-4o-mini"
+    groq_api_key: str | None = None
+    groq_model: str = "llama-3.3-70b-versatile"
+    ai_max_upload_mb: int = 10
 
     model_config = SettingsConfigDict(
         env_file=".env",

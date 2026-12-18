@@ -114,234 +114,234 @@ const DoctorRegister = () => {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  setError("");
+    setError("");
 
-  if (formData.password !== formData.confirmPassword) {
-    setError("Passwords do not match");
-    return;
-  }
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match");
+      return;
+    }
 
-  if (formData.password.length < 8) {
-    setError("Password must be at least 8 characters");
-    return;
-  }
+    if (formData.password.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
 
-  if (!licenseImage || !hospitalIdImage) {
-    setError("Please upload license and hospital ID proof");
-    return;
-  }
+    if (!licenseImage || !hospitalIdImage) {
+      setError("Please upload license and hospital ID proof");
+      return;
+    }
 
 
-  try {
+    try {
 
-    // ==========================
-    // STEP 1: CREATE DOCTOR USER
-    // ==========================
+      // ==========================
+      // STEP 1: CREATE DOCTOR USER
+      // ==========================
 
-    const registerResponse = await fetch(
-      apiUrl("/auth/register"),
-      {
-        method: "POST",
+      const registerResponse = await fetch(
+        apiUrl("/auth/register"),
+        {
+          method: "POST",
 
-        headers: {
-          "Content-Type": "application/json",
-        },
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-        body: JSON.stringify({
+          body: JSON.stringify({
 
-          name: formData.fullName,
+            name: formData.fullName,
 
-          email: formData.email,
+            email: formData.email,
 
-          password: formData.password,
+            password: formData.password,
 
-          role: "doctor",
+            role: "doctor",
 
-          countryCode: formData.countryCode,
+            countryCode: formData.countryCode,
 
-          phone: formData.phone,
+            phone: formData.phone,
 
-        }),
+          }),
+        }
+      );
+
+
+      const registerData = await registerResponse.json();
+
+
+      if (!registerResponse.ok) {
+
+        throw new Error(
+          registerData.detail ||
+          "Doctor registration failed"
+        );
+
       }
-    );
 
 
-    const registerData = await registerResponse.json();
+
+      const token = registerData.access_token;
 
 
-    if (!registerResponse.ok) {
 
-      throw new Error(
-        registerData.detail ||
-        "Doctor registration failed"
+      localStorage.setItem(
+        "token",
+        token
+      );
+
+
+
+      // ==========================
+      // STEP 2: UPDATE DOCTOR PROFILE
+      // ==========================
+
+
+      const profileResponse = await fetch(
+
+        apiUrl("/doctors/me/profile"),
+
+        {
+
+          method: "PUT",
+
+          headers: {
+
+            "Content-Type": "application/json",
+
+            Authorization:
+              `Bearer ${token}`
+
+          },
+
+
+          body: JSON.stringify({
+
+            specialization:
+              formData.specialization,
+
+
+            license_number:
+              formData.licenseNumber,
+
+
+            hospital:
+              formData.hospital,
+            address: formData.address,
+            area: formData.area,
+            city: formData.city,
+            state: formData.state,
+            pincode: formData.pincode,
+            country: formData.country,
+            latitude: formData.latitude ? Number(formData.latitude) : null,
+            longitude: formData.longitude ? Number(formData.longitude) : null
+
+          })
+
+        }
+
+      );
+
+
+
+      if (!profileResponse.ok) {
+
+        throw new Error(
+          "Profile update failed"
+        );
+
+      }
+
+
+
+
+      // ==========================
+      // STEP 3: UPLOAD DOCUMENTS
+      // ==========================
+
+
+      const formDataUpload = new FormData();
+
+
+      formDataUpload.append(
+        "license_image",
+        licenseImage
+      );
+
+
+      formDataUpload.append(
+        "hospital_id_image",
+        hospitalIdImage
+      );
+
+
+
+      const uploadResponse = await fetch(
+
+        apiUrl("/doctors/me/verification"),
+
+        {
+
+          method: "POST",
+
+          headers: {
+
+            Authorization:
+              `Bearer ${token}`
+
+          },
+
+          body: formDataUpload
+
+        }
+
+      );
+
+
+
+      const uploadData =
+        await uploadResponse.json();
+
+
+
+      if (!uploadResponse.ok) {
+
+        throw new Error(
+          uploadData.detail ||
+          "Document upload failed"
+        );
+
+      }
+
+
+
+
+      setSuccess(true);
+
+
+
+      setTimeout(() => {
+
+        navigate("/doctor-login");
+
+      }, 1500);
+
+
+
+    }
+
+    catch (error) {
+
+      console.log(error);
+
+      setError(
+        error.message
       );
 
     }
 
-
-
-    const token = registerData.access_token;
-
-
-
-    localStorage.setItem(
-      "token",
-      token
-    );
-
-
-
-    // ==========================
-    // STEP 2: UPDATE DOCTOR PROFILE
-    // ==========================
-
-
-    const profileResponse = await fetch(
-
-    apiUrl("/doctors/me/profile"),
-
-      {
-
-        method:"PUT",
-
-        headers:{
-
-          "Content-Type":"application/json",
-
-          Authorization:
-          `Bearer ${token}`
-
-        },
-
-
-        body:JSON.stringify({
-
-          specialization:
-          formData.specialization,
-
-
-          license_number:
-          formData.licenseNumber,
-
-
-          hospital:
-          formData.hospital,
-          address: formData.address,
-          area: formData.area,
-          city: formData.city,
-          state: formData.state,
-          pincode: formData.pincode,
-          country: formData.country,
-          latitude: formData.latitude ? Number(formData.latitude) : null,
-          longitude: formData.longitude ? Number(formData.longitude) : null
-
-        })
-
-      }
-
-    );
-
-
-
-    if(!profileResponse.ok){
-
-      throw new Error(
-        "Profile update failed"
-      );
-
-    }
-
-
-
-
-    // ==========================
-    // STEP 3: UPLOAD DOCUMENTS
-    // ==========================
-
-
-    const formDataUpload = new FormData();
-
-
-    formDataUpload.append(
-      "license_image",
-      licenseImage
-    );
-
-
-    formDataUpload.append(
-      "hospital_id_image",
-      hospitalIdImage
-    );
-
-
-
-    const uploadResponse = await fetch(
-
-      apiUrl("/doctors/me/verification"),
-
-      {
-
-        method:"POST",
-
-        headers:{
-
-          Authorization:
-          `Bearer ${token}`
-
-        },
-
-        body:formDataUpload
-
-      }
-
-    );
-
-
-
-    const uploadData =
-    await uploadResponse.json();
-
-
-
-    if(!uploadResponse.ok){
-
-      throw new Error(
-        uploadData.detail ||
-        "Document upload failed"
-      );
-
-    }
-
-
-
-
-    setSuccess(true);
-
-
-
-    setTimeout(()=>{
-
-      navigate("/doctor-login");
-
-    },1500);
-
-
-
-  }
-
-  catch(error){
-
-    console.log(error);
-
-    setError(
-      error.message
-    );
-
-  }
-
-};
+  };
   return (
     <div
       className="relative min-h-screen overflow-y-auto bg-cover bg-center flex items-center justify-center px-4 py-8"
@@ -385,7 +385,7 @@ const DoctorRegister = () => {
               </div>
 
               {/* Floating 3D Glass Badge (Bottom Right) */}
-              <div 
+              <div
                 className="absolute -bottom-2 right-2 z-20 bg-white/90 backdrop-blur-2xl border-2 border-white/90 rounded-2xl px-4 py-2.5 shadow-2xl shadow-emerald-200/60 flex items-center gap-2.5 animate-float pointer-events-none"
                 style={{ animationDelay: "1.5s" }}
               >
@@ -399,7 +399,7 @@ const DoctorRegister = () => {
               </div>
 
               {/* Floating 3D Glass Pill (Top Right) */}
-              <div 
+              <div
                 className="absolute top-8 -right-2 z-20 bg-white/85 backdrop-blur-2xl border-2 border-white/90 rounded-full px-3.5 py-1.5 shadow-lg shadow-emerald-200/50 flex items-center gap-1.5 animate-float pointer-events-none"
                 style={{ animationDelay: "2.2s" }}
               >
